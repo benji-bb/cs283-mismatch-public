@@ -1,0 +1,5 @@
+statistic,measure,value,ci_low,ci_high,threshold,n,prevalence,result,n_boot_undefined,n_boot,boot_undefined_note,note
+Variable B level (none / check / read_or_quote),kappa (unweighted),0.5073891625615765,0.26436422144194377,0.7449195780006918,0.7,30,,FAIL,0,2000,,
+Variable A: fabricated,kappa,0.6031746031746033,0.2857142857142857,0.8700483091787413,0.7,30,0.7166666666666667,FAIL,0,2000,,
+Variable A: misrepresented,kappa,0.7333333333333334,0.45945945945945943,0.9333333333333333,0.7,30,0.4666666666666667,PASS,0,2000,,
+Variable A: false_quote,kappa,0.8,0.5569620253164557,1.0,0.7,30,0.45,PASS,0,2000,,

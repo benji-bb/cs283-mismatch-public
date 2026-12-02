@@ -1,0 +1,5 @@
+aj \ benji,none,check,read_or_quote,total
+none,1,0,0,1
+check,0,1,0,1
+read_or_quote,0,0,2,2
+total,1,1,2,4

@@ -1,0 +1,433 @@
+decision_id,set,category,charlotin_value,coder1_id,coder1_judgment,coder1_rationale,coder2_id,coder2_judgment,coder2_rationale,n_reject,final_value,overruled,supporting_sentence
+1090,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: In reviewing the briefs filed regarding the 
+motion to compel arbitration, the Court discovered that 
+Defendant's motion papers cited multiple non-existent 
+cases. | benji: In reviewing the briefs filed regarding the 
+motion to compel arbitration, the Court discovered that 
+Defendant's motion papers cited multiple non-existent 
+cases."
+1090,validation30,misrepresented,False,aj,accept,,benji,accept,,0,False,False,
+1090,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,
+1093,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: Those cases do not exist.  The Court pointed that out to Defendants in an Order 
+striking the first iteration of Defendants' motion to dismiss, which also cited to these non-existent 
+cases.  See [Dkt. 43 at 1].  Defendants nonetheless cited to the same non-existent cases again. | benji: The Court pointed that out to Defendants in an Order 
+striking the first iteration of Defendants' motion to dismiss, which also cited to these non-existent 
+cases.  See [Dkt. 43 at 1].  Defendants nonetheless cited to the same non-existent cases again."
+1093,validation30,misrepresented,False,aj,accept,,benji,accept,,0,False,False,benji: perhaps that should have been a clue that the legal principles cited to do not apply to resident defendants such as Salama and Hussein
+1093,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,"aj: While the Court's November 4 Order 
+observed that those cases ""do not exist in this district,"" they do in fact appear on 
+the Southern District of Indiana docket (or, alternatively, in related federal 
+jurisdictions proceeding on an identical factual record)."
+1131,validation30,fabricated,True,aj,accept,,benji,reject,"Counterclaim Defendants suggest that Mr. Van Norstrand and
+his counsel used artificial intelligence (“AI”) to draft the reply
+brief because it contains incorrect case citations, unusual
+grammatical errors",1,True,False,"aj: “Van Norstrand can and does attribute roles by individual
+actor [sic] in the proposed findings and. [sic]” (ECF No.
+268, at 27). There are no proposed findings."
+1131,validation30,misrepresented,False,aj,reject,Clearly stated that he misrepresented the Counterclaim Defendants,benji,accept,,1,False,False,"aj: “The [Counterclaim Defendants] erroneously argue that
+where there is no merger paper, there is no successor
+liability.” (ECF No. 268, at 17). They make no such
+argument."
+1131,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,
+1217,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: at least one case citation that d[id] not appear to exist. | benji: This case, however, does not appear to exist in the Eleventh Circuit or in any other"
+1217,validation30,misrepresented,True,aj,accept,,benji,accept,,0,True,False,"aj: Parker “alleges he was a line-level deputy with no policy-making authority or 
+confidential advisory role.”  [Doc. 24 at 18–19].  To support his argument, 
+Parker cites Moss v. City of Pembroke Pines, 782 F.3d 613 (11th Cir. 2015).  
+[Id. at 18].  Moss, however, did not involve a sheriff’s deputy or political 
+patronage; | benji: Nor does the case stand for what Parker claims it does"
+1217,validation30,false_quote,True,aj,accept,,benji,accept,,0,True,False,"aj: non-existent quotations | benji: Parker also states that Underwood v. Hawkins, 698 F.3d 1335 (11th Cir. 2012) 
+“reaffirmed that Branti requires an analysis of the ‘specific responsibilities of 
+the position in question.’”  [Doc. 24 at 18 (quoting Underwood, 698 F.3d at 
+1342–43)].  This quote does not appear in Underwood"
+13,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: it is evident that five of the six cases cited in his reply are either erroneous or
+nonexistent. | benji: Even without definitive proof that AI was used to prepare the reply, or an admission by
+Osborne's counsel, or in fact any acknowledgment by him of the allegations raised by Samuel's
+attorney whatsoever, it is evident that five of the six cases cited in his reply are either erroneous or
+nonexistent."
+13,validation30,misrepresented,True,aj,accept,,benji,accept,,0,True,False,
+13,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,
+1357,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: Mayeaux cited several incorrect quotations and to cases
+that did not exist. | benji: Mayeaux cited several incorrect quotations and to cases
+that did not exist."
+1357,validation30,misrepresented,False,aj,accept,,benji,accept,,0,False,False,
+1357,validation30,false_quote,True,aj,accept,,benji,accept,,0,True,False,"aj: Mayeaux cited several incorrect quotations and to cases
+that did not exist. | benji: Mayeaux cited several incorrect quotations and to cases
+that did not exist."
+1389,validation30,fabricated,True,aj,reject,court found no error,benji,accept,,1,True,False,
+1389,validation30,misrepresented,True,aj,reject,court found no error,benji,accept,,1,True,False,
+1389,validation30,false_quote,True,aj,reject,court found no error,benji,accept,,1,True,False,
+1421,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: Citation to nonexistent legal authority | benji: The Court agrees that the “Allen v. Bayshore Mall” case cited
+by Plaintiffs cannot be located online and that circumstances
+suggest, but do not prove, the possibility of improper
+oversight of generative artificial intelligence or another tool
+generating text from a large language mode"
+1421,validation30,misrepresented,False,aj,accept,,benji,accept,,0,False,False,
+1421,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,
+15,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: hey also cite two cases that do not appear to 
+exist. See Smith v. City of Oakland, 731 F.3d 1222, 1231 
+(11th Cir. 2013); Jones v. Williams, 791 F.2d 1024 (9th Cir. 
+1986). | benji: but they also cite two cases that do not appear to 
+exist. See Smith v. City of Oakland, 731 F.3d 1222, 1231 
+(11th Cir. 2013); Jones v. Williams, 791 F.2d 1024 (9th Cir. 
+1986)"
+15,validation30,misrepresented,True,aj,accept,,benji,accept,,0,True,False,"aj: For example, the 
+brief states that Hydrick v. Hunter, 669 F.3d 937 (9th Cir. 
+2012), “examined a claim of false imprisonment brought by 
+a parent whose child was unlawfully removed from the home 
+by government officials.” Hydrick, however, discusses no 
+such claim. | benji: Here, Appellants filed an opening brief replete with 
+misrepresentations and fabricated case law. For example, the 
+brief states that Hydrick v. Hunter, 669 F.3d 937 (9th Cir. 
+2012), “examined a claim of false imprisonment brought by 
+a parent whose child was unlawfully removed from the home 
+by government officials.” Hydrick, however, discusses no 
+such claim."
+15,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,
+1761,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: correspondence to the court-are replete with 
+citations to nonexistent authorit | benji: As an initial matter, upon review of Plaintiffs submissions in Motion Sequence 
+Nos. 1, 2, 3, 4, and 6, the court finds that those papers-including Mr. Kleyman's 
+affirmations in support, supporting affidavits, memoranda of law, reply affirmations, reply 
+affidavits, proposed order to show cause, and correspondence to the court-are replete with 
+citations to nonexistent authority, as well as citations to actual cases in which the facts, 
+5 
+5 of 41 
+[* 5]
+
+[FILED: KINGS COUNTY CLERK 04/14/2026 11: 19 AM! 
+NYSCEF DOC. NO. 108 
+INDEX NO. 502644/2025 
+RECEIVED NYSCEF: 04/14/2026 
+applicable law, and/or holdings are materially misrepresented"
+1761,validation30,misrepresented,True,aj,accept,,benji,accept,,0,True,False,"aj: as well as citations to actual cases in which the facts, 
+5 
+5 of 41 
+[* 5]
+
+[FILED: KINGS COUNTY CLERK 04/14/2026 11: 19 AM! 
+NYSCEF DOC. NO. 108 
+INDEX NO. 502644/2025 
+RECEIVED NYSCEF: 04/14/2026 
+applicable law, and/or holdings are materially misrepresented. | benji: With respect to Plaintiff/Mr. 
+Kleyman's misrepresentation of the holdings and applicable law in the cases cited, the 
+court has identified at least 83 instances in which the holdings are misstated, often with the 
+same case being mischaracterized multiple times throughout the submissions. While too 
+numerous to detail fully herein, illustrative examples are set forth in the margins to 
+demonstrate the flagrant nature of these misrepresentations"
+1761,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,
+1855,validation30,fabricated,True,aj,reject,"According to the rule book, non-existent quotations fall under false quotations",benji,reject,"n Plaintiffs' Opposition to Defendant's Motion to
+Dismiss, Plaintiffs misrepresent the holdings of several
+cases, and even include a non-existent quotation",2,False,True,
+1855,validation30,misrepresented,True,aj,accept,,benji,accept,,0,True,False,"aj: In Plaintiffs' Opposition to Defendant's Motion to
+Dismiss, Plaintiffs misrepresent the holdings of several
+cases, and even include a non-existent quotation. | benji: Plaintiffs misrepresent the holdings of several
+cases, and even include a non-existent quotation"
+1855,validation30,false_quote,False,aj,reject,See Fabricated Authority,benji,reject,"n Plaintiffs' Opposition to Defendant's Motion to
+Dismiss, Plaintiffs misrepresent the holdings of several
+cases, and even include a non-existent quotation",2,True,True,"aj: In Plaintiffs' Opposition to Defendant's Motion to
+Dismiss, Plaintiffs misrepresent the holdings of several
+cases, and even include a non-existent quotation. | benji: Plaintiffs misrepresent the holdings of several
+cases, and even include a non-existent quotation"
+202,validation30,fabricated,False,aj,accept,,benji,accept,,0,False,False,
+202,validation30,misrepresented,False,aj,accept,,benji,accept,,0,False,False,
+202,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,
+2206,validation30,fabricated,False,aj,accept,,benji,accept,,0,False,False,
+2206,validation30,misrepresented,True,aj,accept,,benji,reject,"For example:  
+• Defendants cite Ochoa v. P.A.M. Transport, Inc., 2023 WL 
+2674360, at *3–4 (N.D. Tex. Mar. 28, 2023). See Dkt. 56 at 4, 7. 
+The Westlaw identifier is incorrect, and the case was decided in the 
+Case 3:24-cv-00360     Document 86     Filed 07/08/26 in TXSD     Page 3 of 10
+
+4 
+Western District of Texas in 2018, not in the Northern District of 
+Texas in 2023. See Ochoa v. P.A.M. Transp., Inc., No. SA-17-cv-
+787, 2018 WL 7297889 (W.D. Tex. Aug. 15, 2018).  
+• Defendants cite Royal v. Integreon, Inc., 2015 WL 3504856, at *2–
+3 (N.D. Tex. June 3, 2015). See Dkt. 56 at 7. The Westlaw identifier 
+is incorrect, and the case was decided in the Western District of 
+Texas in 2020, not the Northern District of Texas in 2015. See 
+Royal v. Integreon, Inc., No. 1:19-cv-822, 2020 WL 13836729 
+(W.D. Tex. Apr. 15, 2020). ",1,True,False,
+2206,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,
+2214,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: In transferring the case to this Court, the SDNY court observed that 
+Plaintiff’s briefing contained both mischaracterizations of cases and a citation to at least one case that may not exist."
+2214,validation30,misrepresented,True,aj,accept,,benji,accept,,0,True,False,"aj: In transferring the case to this Court, the SDNY court observed that 
+Plaintiff’s briefing contained both mischaracterizations of cases and a citation to at least one case that may not exist."
+2214,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,"aj: propositions of law that were partially 
+or completely unsubstantiated by the cases cited in support."
+2353,validation30,fabricated,False,aj,accept,,benji,accept,,0,False,False,
+2353,validation30,misrepresented,True,aj,accept,,benji,accept,,0,True,False,"aj: Mischaracterization of the law. Streetwise 
+does not address incontestability. 
+ECF No. 24-1 at 14: Despite this seemingly 
+favorable balance, the court held that the 
+plaintiff’s complaint must be dismissed 
+because the marks actually presented to 
+consumers—1-800 CONTACTS on the one 
+hand, and WARBY PARKER on the 
+other—were “substantially different.” | benji: the Court discovered 
+numerous case quotes that do not exist, erroneous citations, and misrepresentations of the law."
+2353,validation30,false_quote,True,aj,accept,,benji,accept,,0,True,False,"aj: Quotations do not exist 
+on cited page. “Bare assertions” appears on 
+page 681 and in the dissent. “Conclusory 
+allegation” (singular) appears on 686. The 
+most similar terms used on page 678 are 
+“labels and conclusions” and “naked 
+assertion[s].” | benji: Quotations do not exist 
+on cited page"
+2530,validation30,fabricated,False,aj,accept,,benji,accept,,0,False,False,"aj: Because Plaintiff delayed corrective action for approximately two weeks 
+after the Motion was filed, Defendant seeks attorney’s fees for having to litigate the issue on the 
+fabricated training Keys."
+2530,validation30,misrepresented,False,aj,accept,,benji,accept,,0,False,False,
+2530,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,
+26,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: The Court identified significant errors in the motion, including reliance 
+on a fabricated case and the use of fabricated quotations from the complaint. | benji: The Court identified significant errors in the motion, including reliance 
+on a fabricated case and the use of fabricated quotations from the complaint."
+26,validation30,misrepresented,False,aj,accept,,benji,accept,,0,False,False,
+26,validation30,false_quote,False,aj,reject,"Cited ""the use of fabricated quotations from the complaint.""",benji,reject,"The Court identified significant errors in the motion, including reliance 
+on a fabricated case and the use of fabricated quotations from the complaint.  Dkt. ",2,True,True,"aj: The Court identified significant errors in the motion, including reliance 
+on a fabricated case and the use of fabricated quotations from the complaint. | benji: The Court identified significant errors in the motion, including reliance 
+on a fabricated case and the use of fabricated quotations from the complaint."
+2656,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: Mr. McClure has cited five cases that do not exist. | benji: Where appellee’s attorney apparently used generative AI to draft his brief, resulting 
+in the inclusion of fictitious citations"
+2656,validation30,misrepresented,False,aj,reject,"The particular paragraph cited by appellee does not stand for what he 
+claims it does. In fact, that contention is nowhere to be found in the case. ",benji,reject,"By citing cases that do not exist, and misrepresenting the holdings of existing cases, Mr. 
+McClure has violated Illinois Supreme Court Rule 341(i) (eff. Oct. 1, 2020), which requires 
+appellee’s brief to conform with Illinois Supreme Court Rule 341(h)(7) (eff. Oct. 1, 2020). ",2,True,True,"aj: The particular paragraph cited by appellee does not stand for what he 
+claims it does. In fact, that contention is nowhere to be found in the case. | benji: The particular paragraph cited by appellee does not stand for what he 
+claims it does."
+2656,validation30,false_quote,True,aj,accept,,benji,accept,,0,True,False,"aj: He cites a purported quote from In re Estate of 
+Miller, 334 Ill. App. 3d 692, 698-699 (2002): “Whether the fiduciary has met the burden of 
+rebutting the presumption of fraud is a question of fact, and the trial court’s determination will not 
+be disturbed unless it is against the manifest weight of the evidence.” This quote does not appear 
+in Miller. | benji: He cites a purported quote from In re Estate of 
+Miller, 334 Ill. App. 3d 692, 698-699 (2002): “Whether the fiduciary has met the burden of 
+rebutting the presumption of fraud is a question of fact, and the trial court’s determination will not 
+be disturbed unless it is against the manifest weight of the evidence.” This quote does not appear 
+in Miller."
+2663,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: specific non-existent quotes
+were not used from the hallucinated cases and they were instead used as supporting authorities for general propositions | benji: Under these circumstances, the Court elects at this time to issue a stern reprimand for plaintiff's use of hallucinated citations
+in his court filing and find that it is sufficient to deter future misconduct"
+2663,validation30,misrepresented,False,aj,accept,,benji,accept,,0,False,False,
+2663,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,
+2748,validation30,fabricated,False,aj,accept,,benji,accept,,0,False,False,aj: citations to cases that do not exist.
+2748,validation30,misrepresented,False,aj,accept,,benji,accept,,0,False,False,"aj: misrepresented, inaccurate, and fabricated authority."
+2748,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,aj: non-existent quoted statements
+2842,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: elsewhere in the opening brief, Petitioners cite to two cases that do not exist:  
+“Sameeh v. Gonzales, 453 F.3d 1150, 1155 (10th Cir. 2006),” Pet’rs’ Br. at 16, and 
+“Naranjo Garcia v. Garland, 990 F.3d 1177, 1189 (9th Cir. 2021),” | benji: And elsewhere in the opening brief, Petitioners cite to two cases that do not exist:  
+“Sameeh v. Gonzales, 453 F.3d 1150, 1155 (10th Cir. 2006),” Pet’rs’ Br. at 16, and 
+“Naranjo Garcia v. Garland, 990 F.3d 1177, 1189 (9th Cir. 2021),” id. at 19.6"
+2842,validation30,misrepresented,False,aj,accept,,benji,accept,,0,False,False,
+2842,validation30,false_quote,True,aj,accept,,benji,accept,,0,True,False,
+289,validation30,fabricated,False,aj,reject,"In reviewing motions in limine and proposed jury
+instructions filed by Defendant’s counsel, I identified citations to cases that do not exist",benji,reject,"I identified citations to cases that do not exist, a
+quotation attributed to a real case that was not contained in the opinion, and misstatements as to
+
+_the holding of real cases. ",2,True,True,"aj: In reviewing motions in limine and proposed jury
+instructions filed by Defendant’s counsel, I identified citations to cases that do not exist | benji: I identified citations to cases that do not exist, a
+quotation attributed to a real case that was not contained in the opinion, and misstatements as to
+
+_the holding of real cases"
+289,validation30,misrepresented,False,aj,reject,"misstatements as to
+
+_the holding of real cases.",benji,reject,"I identified citations to cases that do not exist, a
+quotation attributed to a real case that was not contained in the opinion, and misstatements as to
+
+_the holding of real cases. ",2,True,True,"aj: misstatements as to
+
+_the holding of real cases. | benji: I identified citations to cases that do not exist, a
+quotation attributed to a real case that was not contained in the opinion, and misstatements as to
+
+_the holding of real cases"
+289,validation30,false_quote,False,aj,reject,"a
+quotation attributed to a real case that was not contained in the opinion",benji,reject,"I identified citations to cases that do not exist, a
+quotation attributed to a real case that was not contained in the opinion, and misstatements as to
+
+_the holding of real cases. ",2,True,True,"aj: a
+quotation attributed to a real case that was not contained in the opinion | benji: I identified citations to cases that do not exist, a
+quotation attributed to a real case that was not contained in the opinion, and misstatements as to
+
+_the holding of real cases"
+3,validation30,fabricated,False,aj,reject,"The case that appears at 170 F. Supp. 3d 53 is Gebresalassie v. District of Columbia, 170 F. Supp. 3d
+52 (D.D.C. 2016) (“Gebresalassie”). Gebresalassie is not a case from the District of Massachusetts, nor does it
+involve a wrongful death claim.",benji,reject,"The Court also conducted a further, more searching review of Plaintiff’s motion
+papers, which confirmed that the Fictitious Case Citations appear in two of Plaintiff’s
+Oppositions, and disclosed that an additional nonexistent case, Korff v. The Greater Lowell
+
+Mental Health Association, Inc., 54 Mass. App. Ct. 1001, 1003 (2002), is cited in three of
+
+° No appellate decision appears at 54 Mass.",2,True,True,"aj: The court reviewed the case excerpts submitted by the plaintiff's attorneys and, although
+they admittedly bore “some traits that are superficially consistent with actual judicial decisions,”
+the court quickly concluded that all of the excerpts, and all of cases from which they allegedly
+were obtained, were “fake.”' | benji: The Court also conducted a further, more searching review of Plaintiff’s motion
+papers, which confirmed that the Fictitious Case Citations appear in two of Plaintiff’s
+Oppositions, and disclosed that an additional nonexistent case, Korff v. The Greater Lowell"
+3,validation30,misrepresented,False,aj,reject,"The case that appears at 170 F. Supp. 3d 53 is Gebresalassie v. District of Columbia, 170 F. Supp. 3d
+52 (D.D.C. 2016) (“Gebresalassie”). Gebresalassie is not a case from the District of Massachusetts, nor does it
+involve a wrongful death claim.",benji,reject,"The case that appears at 448 Mass. 20 is Sullivan v. Chief Justice for Admin. and Mgt. of Trial Court,
+448 Mass. 15 (2006) (“Sullivan”). Like Gebresalassie, Sullivan does not involve a wrongful death claim.",2,True,True,"aj: The case that appears at 170 F. Supp. 3d 53 is Gebresalassie v. District of Columbia, 170 F. Supp. 3d
+52 (D.D.C. 2016) (“Gebresalassie”). Gebresalassie is not a case from the District of Massachusetts, nor does it
+involve a wrongful death claim. | benji: The case that appears at 20 Mass. App. Ct. 268 is Commonwealth v. Ennis, 20 Mass. App. Ct. 263
+(1985) (“Ennis”). Ennis is a criminal case that, once again, does not involve a wrongful death claim."
+3,validation30,false_quote,False,aj,reject,"It bears noting that Plaintiff’s Oppositions include other case citations that contain typographical errors
+(including references to incorrect reporter volumes) and inaccurate quotations, or that do not stand for the legal
+propositions for which they are cited",benji,reject,"It bears noting that Plaintiff’s Oppositions include other case citations that contain typographical errors
+(including references to incorrect reporter volumes) and inaccurate quotations, or that do not stand for the legal
+propositions for which they are cited. ",2,True,True,"aj: It bears noting that Plaintiff’s Oppositions include other case citations that contain typographical errors
+(including references to incorrect reporter volumes) and inaccurate quotations, or that do not stand for the legal
+propositions for which they are cited | benji: It bears noting that Plaintiff’s Oppositions include other case citations that contain typographical errors
+(including references to incorrect reporter volumes) and inaccurate quotations, or that do not stand for the legal
+propositions for which they are cited."
+30,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: of the three published cases to 
+which defendant cited, none existed in the 
+southwest reporter | benji: . However, in his 
+“Argument” section, where appropriate citations must be 
+included, Lee cites to five cases to support the two sub-
+arguments to his issue. Only three of those five cases are 
+published. None of the three published cases cited actually 
+exist in the Southwest Reporter."
+30,validation30,misrepresented,False,aj,accept,,benji,accept,,0,False,False,
+30,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,
+332,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: one was a nonexistent case accompanied by a fabricated 
+quotation. | benji: Specifically, of the nine cases cited 
+in the Opposition Brief, four were cited for a false proposition of law, four were accompanied by 
+quotations that were fabricated, and one was a nonexistent case accompanied by a fabricated 
+quotation."
+332,validation30,misrepresented,True,aj,accept,,benji,accept,,0,True,False,aj: four were cited for a false proposition of law | benji: four were cited for a false proposition of law
+332,validation30,false_quote,True,aj,accept,,benji,accept,,0,True,False,"aj: four were accompanied by 
+quotations that were fabricated | benji: Specifically, of the nine cases cited 
+in the Opposition Brief, four were cited for a false proposition of law, four were accompanied by 
+quotations that were fabricated, and one was a nonexistent case accompanied by a fabricated 
+quotation."
+343,validation30,fabricated,False,aj,accept,,benji,accept,,0,False,False,
+343,validation30,misrepresented,True,aj,accept,,benji,accept,,0,True,False,"aj: fabricated quotations or explanatory 
+parentheticals that did not accurately reflect the holding of the case 
+cited). | benji: e court identified 
+a series of citations in Plaintiffs’ responsive briefings that appeared to 
+be false citations generated by so-called artificial intelligence (AI) (with 
+real case citations, but with fabricated quotations or explanatory 
+parentheticals that did not accurately reflect the holding of the case 
+cited)"
+343,validation30,false_quote,True,aj,accept,,benji,accept,,0,True,False,"aj: fabricated quotations or explanatory 
+parentheticals that did not accurately reflect the holding of the case 
+cited). | benji: e court identified 
+a series of citations in Plaintiffs’ responsive briefings that appeared to 
+be false citations generated by so-called artificial intelligence (AI) (with 
+real case citations, but with fabricated quotations or explanatory 
+parentheticals that did not accurately reflect the holding of the case 
+cited)"
+712,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: Non-Existent Case. 
+Brasher v. Stewart does not exist as cited. The volume 
+number, reporter abbreviation, and first page of the case 
+result in Sabine Pilot Serv., Inc. v. Hauck, 687 S.W.2d 
+733, 736 (Tex. 1985). | benji: Non-Existent Case. 
+Brasher v. Stewart does not exist as cited. The volume 
+number, reporter abbreviation, and first page of the case 
+result in Sabine Pilot Serv., Inc. v. Hauck, 687 S.W.2d 
+733, 736 (Tex. 1985). 
+The quoted text does not appear in Sabine."
+712,validation30,misrepresented,False,aj,accept,,benji,accept,,0,False,False,"aj: Misrepresentation of Authority. 
+The quoted text does not appear in Reinagel. The case 
+actually states, “[T]he obligor may defend ‘on any 
+ground which renders the assignment void,’” but “they 
+have no right to enforce its terms unless they are its 
+intended third-party beneficiaries.” | benji: Misrepresentation of Authority. 
+The quoted text does not appear in Morlock. The 
+Morlock court actually analyzed the legal issue 
+pertaining to a non-borrower’s standing to remove an 
+alleged cloud on its title to the property."
+712,validation30,false_quote,True,aj,accept,,benji,accept,,0,True,False,"aj: The quoted text does not appear in Sabine. | benji: “A homeowner does have 
+standing to challenge an 
+assignment on grounds that 
+would render it void.” 
+Reinagel v. Deutsche Bank 
+Nat’l Tr. Co., 735 F.3d 220, 
+225 (5th Cir. 2013).30 
+Misrepresentation of Authority. 
+The quoted text does not appear in Reinagel."
+878,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: as far as they could tell, Mack v. Anderson “does not exist... [but] appears to have 
+been invented out of thin-air.” | benji: the court asked whether attorneys present wished to explain how the fictitious case was 
+included in the memorandum."
+878,validation30,misrepresented,True,aj,accept,,benji,accept,,0,True,False,"aj: Plaintiffs point to fourteen instances where CHA cites cases for propositions the cases do not 
+stand for, six of which CHA subsequently agreed to withdraw. | benji: CHA includes a quote regarding 
+exclusion of evidence where the danger of unfair prejudice outweighs its probative value. In fact, 
+the quote is not found in the case, and the case does not stand for either proposition offered by 
+CHA."
+878,validation30,false_quote,True,aj,accept,,benji,accept,,0,True,False,"aj: At footnote 69, CHA includes a quote regarding 
+exclusion of evidence where the danger of unfair prejudice outweighs its probative value. In fact, 
+the quote is not found in the case, and the case does not stand for either proposition offered by 
+CHA. | benji: CHA includes a quote regarding 
+exclusion of evidence where the danger of unfair prejudice outweighs its probative value. In fact, 
+the quote is not found in the case, and the case does not stand for either proposition offered by 
+CHA."
+974,validation30,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: In 
+his Response, Attorney Finley admitted that the above authorities “were not in fact real” and 
+were “the product of artificial intelligence” that Attorney Finley contends was used by his 
+paralegal. | benji: For the reasons discussed below, the Court SANCTIONS Attorney Finley for citing five 
+imaginary and invalid legal authorities Finley admitted “were not in fact real”"
+974,validation30,misrepresented,False,aj,accept,,benji,accept,,0,False,False,
+974,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,
+986,validation30,fabricated,False,aj,accept,,benji,accept,,0,False,False,"aj: As Plaintiff’s counsel conceded, sanctions are warranted on Plaintiff’s counsel for 
+filing papers with AI-generated hallucinations and inaccuracies."
+986,validation30,misrepresented,False,aj,accept,,benji,accept,,0,False,False,
+986,validation30,false_quote,False,aj,accept,,benji,accept,,0,False,False,
+1431,flagged_review,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: Jason’s July 31, 2025, brief contains numerous citations 
+to fake cases, real cases with fake quotations, real cases with 
+mischaracterized holdings, and Nebraska statutes and court 
+rules with fake quotations. | benji: We moved this appeal of a decree of dissolution of mar­
+riage to our docket to address numerous nonexistent or inac­
+curate case citations and quotations in the appellant’s brief, 
+which the appellee/cross-appellant asserts are the product 
+of generative artificial intelligence (AI)"
+1431,flagged_review,misrepresented,True,aj,accept,,benji,accept,,0,True,False,"aj: Jason’s July 31, 2025, brief contains numerous citations 
+to fake cases, real cases with fake quotations, real cases with 
+mischaracterized holdings, and Nebraska statutes and court 
+rules with fake quotations. | benji: Jason’s appellate brief contained many fictitious citations, 
+citations to real cases with incorrect holdings, and nonexis­
+tent quotations"
+1431,flagged_review,false_quote,True,aj,accept,,benji,accept,,0,True,False,"aj: Jason’s July 31, 2025, brief contains numerous citations 
+to fake cases, real cases with fake quotations, real cases with 
+mischaracterized holdings, and Nebraska statutes and court 
+rules with fake quotations. | benji: We moved this appeal of a decree of dissolution of mar­
+riage to our docket to address numerous nonexistent or inac­
+curate case citations and quotations in the appellant’s brief, 
+which the appellee/cross-appellant asserts are the product 
+of generative artificial intelligence (AI)"
+190,flagged_review,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: The five case citations contained in Wright County's
+memorandum in support of its motion for summary
+judgment were generated by artificial intelligence;
+the fake case citations do not refer to actual judicial
+decisions. | benji: he
+County submitted a brief that included five case
+citations generated by Artificial Intelligence (AI); none
+of the five citations referred to an actual judicial
+decision."
+190,flagged_review,misrepresented,True,aj,reject,Different standards,benji,reject,"County submitted a brief that included five case
+citations generated by Artificial Intelligence (AI); none
+of the five citations referred to an actual judicial
+decision. Indeed, much of the C",2,False,True,
+190,flagged_review,false_quote,False,aj,accept,,benji,accept,,0,False,False,
+2221,flagged_review,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: Parnell’s reply brief cites two non-existent court opin­
+ions and at least five non-existent quotations from our opinions. | benji: should thus be familiar with how he came to rely on the nonexistent authorities"
+2221,flagged_review,misrepresented,False,aj,accept,,benji,accept,,0,False,False,
+2221,flagged_review,false_quote,True,aj,accept,,benji,accept,,0,True,False,"aj: Parnell’s reply brief cites two non-existent court opin­
+ions and at least five non-existent quotations from our opinions. | benji: We ordered supplemental briefing to provide Parnell’s 
+counsel the opportunity to explain where the defective cases and
+USCA11 Case: 25-11166     Document: 41-1     Date Filed: 07/10/2026     Page: 4 of 6
+
+25-11166
+Opinion of the Court
+5
+quotes came from, but counsel merely repeats that he has been un­
+able to identify a verified source with the non-existent opinions"
+371,flagged_review,fabricated,True,aj,accept,,benji,accept,,0,True,False,"aj: citation to a non-existent case. | benji: after she 
+recognized that Quick Check allegedly did not identify her misrepresentations, 
+misquotes, and even a citation to a non-existent case"
+371,flagged_review,misrepresented,True,aj,accept,,benji,accept,,0,True,False,"aj: brief in the Colorado action—they had first-hand knowledge of the danger of artificial 
+intelligence hallucinating cases and misrepresenting holdings. After all, they allegedly 
+recognized the misrepresentations in that case and removed them only to have DeMaster 
+mistakenly file an uncorrected draft. | benji: after she 
+recognized that Quick Check allegedly did not identify her misrepresentations, 
+misquotes, and even a citation to a non-existent case"
+371,flagged_review,false_quote,True,aj,accept,,benji,accept,,0,True,False,"aj: These defects include but are not limited to misquotes of cited cases | benji: after she 
+recognized that Quick Check allegedly did not identify her misrepresentations, 
+misquotes, and even a citation to a non-existent case"

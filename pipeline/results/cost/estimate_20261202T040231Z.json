@@ -1,0 +1,45 @@
+{
+  "model": "claude-sonnet-5-5",
+  "assumed_output_tokens": 1000,
+  "retry_margin": 0.15,
+  "measured": null,
+  "rows": [
+    {
+      "set": "validation30",
+      "n_decisions": 30,
+      "n_with_input": 30,
+      "batch": false,
+      "method": "offline chars/4.0 x 1.30 estimate",
+      "mean_user_chars": 37941,
+      "mean_input_tokens": 12331,
+      "system_tokens": 4341,
+      "per_call_usd": 0.03586267666666667,
+      "calls": 30,
+      "subtotal_usd": 1.0758803000000001,
+      "total_usd": 1.237262345
+    },
+    {
+      "set": "full",
+      "n_decisions": 551,
+      "n_with_input": 495,
+      "batch": true,
+      "method": "offline chars/4.0 x 1.30 estimate",
+      "mean_user_chars": 29353,
+      "mean_input_tokens": 9540,
+      "system_tokens": 4341,
+      "per_call_usd": 0.01888061887477316,
+      "calls": 551,
+      "subtotal_usd": 10.403221000000011,
+      "total_usd": 11.963704150000012
+    }
+  ],
+  "total_usd": 13.200966495000012,
+  "spent_so_far_usd": 0,
+  "budget_usd": 30.0,
+  "remaining_budget_usd": 30.0,
+  "at": "2026-12-02T04:02:31.177209+00:00",
+  "system_tokens": 4341,
+  "prompt_sha256": "931028874e5f2760ffa5b5ee0c79c992fc83072c30f1e9ed1fa95f50daa4879c",
+  "rulebook_sha256": "8ac394c3b73db3b4d9d6b0cc5041c8ad243a25b0ad71060559bd805ec603f754",
+  "prompt_version": "label_v3"
+}

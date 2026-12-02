@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "coder_id": "aj",
+  "set": "pilot20",
+  "exported_at": "2026-11-28T20:46:13.780141+00:00",
+  "forced": false,
+  "force_flag_used": false,
+  "incomplete_decision_ids": [],
+  "n_decisions": 20,
+  "n_complete": 20,
+  "n_records": 75,
+  "sha256": "aa27b46e2462a94e7ac8d2c4f0ed9ebb26e1cd4111da0751c790c0bc6e347b0d",
+  "app_version": "0.1.0",
+  "codebook_version": "v0",
+  "corrupt_lines_skipped": []
+}

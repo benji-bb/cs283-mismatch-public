@@ -1,0 +1,2 @@
+{"step": "label", "calls": 21, "reused_from_log": 0, "usage": {"input_tokens": 250036, "output_tokens": 9222, "cache_read_input_tokens": 114320, "cache_creation_input_tokens": 5716}, "estimated_cost_usd": 0.629446, "mock": false, "at": "2026-12-02T05:02:26.805305+00:00"}
+{"step": "evidence_requeue", "calls": 1, "reused_from_log": 0, "usage": {"input_tokens": 7929, "output_tokens": 444, "cache_read_input_tokens": 5716, "cache_creation_input_tokens": 0}, "estimated_cost_usd": 0.021441, "mock": false, "at": "2026-12-02T05:02:42.136239+00:00"}

@@ -1,0 +1,16 @@
+variant,definition,n,k,rate,ci_low,ci_high,note
+main,"A has misrepresented/false_quote AND max B in {existence, citation}; duty-stating decisions",268,79,0.2947761194029851,0.24339858119927582,0.351953796332822,
+restricted,"same, among duty-stating decisions with misrepresented/false_quote",198,79,0.398989898989899,0.3333288554759351,0.46849580317591305,
+hand-coded only,"main definition, source = gold",19,3,0.15789473684210525,0.05520471638534141,0.37565475270329074,
+trial courts,"main definition, court_level = trial",191,54,0.28272251308900526,0.22363020497143155,0.35038242815927173,
+appellate courts,"main definition, court_level = appellate",65,21,0.3230769230769231,0.22203889060305598,0.44386011278810883,
+courts present throughout,"main definition, courts with decisions in every year [2025, 2026]",158,43,0.2721518987341772,0.2087779126300905,0.34634226161543735,53 courts
+excluding LLM labels with unresolved Variable B evidence,"main definition, rows whose Variable B is an LLM label with b_unresolved dropped (source llm, or flagged_review taking B from the LLM)",266,77,0.2894736842105263,0.23827644730216593,0.3466650198486531,2 duty-stating decision(s) dropped
+"excluding derivative decisions ([derivative_decision], D-036)","main definition, decisions tagged [derivative_decision] (rulebook S2) dropped",264,79,0.29924242424242425,0.24720529944865988,0.3570381941959835,4 duty-stating decision(s) dropped
+mentioned duties count as duties (raw B),main definition on raw max B: a duty only mentioned (not imposed) counts as a duty,268,79,0.2947761194029851,0.24339858119927582,0.351953796332822,0 mentioned-only decision(s) added back
+Charlotin 'Alleged' rows excluded,"main definition, Charlotin Alleged != Yes",268,79,0.2947761194029851,0.24339858119927582,0.351953796332822,0 Alleged duty-stating decision(s) dropped
+stretch: none_stated as mismatch,all coded decisions; none_stated counts as mismatch,529,340,0.6427221172022685,0.600992411011105,0.6823939462258096,
+"stretch: none_stated as mismatch, restricted",decisions with misrepresented/false_quote; none_stated counts as mismatch,358,239,0.6675977653631285,0.61724827268208,0.714388683434285,
+stretch: lenient (explicit + inferred),same as main,268,79,0.2947761194029851,0.24339858119927582,0.351953796332822,
+stretch: catch-matrix,mismatch unless every core error is caught by a prescribed check,268,149,0.5559701492537313,0.4961100331861808,0.6142484093050652,
+stretch: mixed-party rows excluded,"main definition, party_mixed = False",265,78,0.2943396226415094,0.24272095839865365,0.3518356234688091,

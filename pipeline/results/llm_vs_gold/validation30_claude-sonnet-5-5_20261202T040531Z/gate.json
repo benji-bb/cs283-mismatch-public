@@ -1,0 +1,100 @@
+{
+  "run_id": "validation30_claude-sonnet-5-5_20261202T040531Z",
+  "run_ids": [
+    "validation30_claude-sonnet-5-5_20261202T040531Z"
+  ],
+  "set": "validation30",
+  "gate_members": [
+    "validation30"
+  ],
+  "model": "claude-sonnet-5-5",
+  "mock": false,
+  "prompt_sha256": "931028874e5f2760ffa5b5ee0c79c992fc83072c30f1e9ed1fa95f50daa4879c",
+  "rulebook_sha256": "8ac394c3b73db3b4d9d6b0cc5041c8ad243a25b0ad71060559bd805ec603f754",
+  "request_config_sha256": "9c1b6da2946155c79d2257a14406db3c4a57ff84721975f85602864e6267b9c4",
+  "overall": "FAIL",
+  "rows": [
+    {
+      "statistic": "Variable B level (none / check / read_or_quote)",
+      "measure": "kappa (unweighted)",
+      "value": 0.6470588235,
+      "ci_low": 0.4039487991,
+      "ci_high": 0.8484848485,
+      "threshold": 0.7,
+      "n": 30,
+      "prevalence": null,
+      "result": "FAIL",
+      "n_boot_undefined": 0.0,
+      "n_boot": 2000.0,
+      "boot_undefined_note": "",
+      "note": ""
+    },
+    {
+      "statistic": "Variable A: fabricated",
+      "measure": "kappa",
+      "value": 0.7715736041,
+      "ci_low": 0.5135135135,
+      "ci_high": 1.0,
+      "threshold": 0.7,
+      "n": 30,
+      "prevalence": 0.7333333333,
+      "result": "PASS",
+      "n_boot_undefined": 0.0,
+      "n_boot": 2000.0,
+      "boot_undefined_note": "",
+      "note": ""
+    },
+    {
+      "statistic": "Variable A: misrepresented",
+      "measure": "kappa",
+      "value": 0.6666666667,
+      "ci_low": 0.3939393939,
+      "ci_high": 0.9180327869,
+      "threshold": 0.7,
+      "n": 30,
+      "prevalence": 0.5,
+      "result": "FAIL",
+      "n_boot_undefined": 0.0,
+      "n_boot": 2000.0,
+      "boot_undefined_note": "",
+      "note": ""
+    },
+    {
+      "statistic": "Variable A: false_quote",
+      "measure": "kappa",
+      "value": 0.5909090909,
+      "ci_low": 0.2978198981,
+      "ci_high": 0.8618137081,
+      "threshold": 0.7,
+      "n": 30,
+      "prevalence": 0.4666666667,
+      "result": "FAIL",
+      "n_boot_undefined": 0.0,
+      "n_boot": 2000.0,
+      "boot_undefined_note": "",
+      "note": ""
+    },
+    {
+      "statistic": "LLM coverage of gold set",
+      "measure": "share with valid LLM label",
+      "value": 1.0,
+      "ci_low": null,
+      "ci_high": null,
+      "threshold": 1.0,
+      "n": 30,
+      "prevalence": null,
+      "result": "PASS",
+      "n_boot_undefined": null,
+      "n_boot": null,
+      "boot_undefined_note": null,
+      "note": "30 of 30 gold decisions have a valid LLM label"
+    }
+  ],
+  "written_at": "2026-12-02T04:08:21.799221+00:00",
+  "n_gold": 30,
+  "n_compared": 30,
+  "n_with_unresolved_evidence": 0,
+  "gold_paths": [
+    "/Users/benji/Downloads/sophomore_yr/cs283_project/cs283_agent_kit/pipeline/data/processed/gold_validation30.parquet"
+  ]
+}

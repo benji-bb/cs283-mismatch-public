@@ -1,0 +1,39 @@
+{
+  "run_id": "validation30_claude-sonnet-5-5_20261202T041552Z",
+  "at": "2026-12-02T04:18:36.068184+00:00",
+  "normaliser": "mismatch.text_extract.normalise",
+  "n_decisions_labelled": 30,
+  "n_invalid_outputs": 0,
+  "n_no_text": 0,
+  "initial_label_methods": {
+    "exact": 75,
+    "fuzzy": 0,
+    "not_found": 2,
+    "ellipsis": 0,
+    "too_short": 0,
+    "unresolved": 0
+  },
+  "n_decisions_requeued": 2,
+  "n_requeue_invalid": 0,
+  "pending_requeue": [],
+  "skipped_requeue": [],
+  "final_label_methods": {
+    "exact": 77,
+    "fuzzy": 0,
+    "not_found": 0,
+    "ellipsis": 0,
+    "too_short": 0,
+    "unresolved": 0
+  },
+  "final_unresolved_reasons": {
+    "exact": 0,
+    "fuzzy": 0,
+    "not_found": 0,
+    "ellipsis": 0,
+    "too_short": 0,
+    "unresolved": 0
+  },
+  "n_unresolved_labels": 0,
+  "n_decisions_with_unresolved": 0,
+  "n_fuzzy_labels": 0
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "coder_id": "benji",
+  "set": "flagged_review",
+  "exported_at": "2026-12-02T05:38:16.055645+00:00",
+  "forced": false,
+  "force_flag_used": false,
+  "incomplete_decision_ids": [],
+  "n_decisions": 4,
+  "n_complete": 4,
+  "n_records": 15,
+  "sha256": "fd823c7a5ee05f55787487c5837c4f191156eee59ccb087a64fb66cbe3dd4511",
+  "app_version": "0.1.0",
+  "codebook_version": "v2-simple",
+  "corrupt_lines_skipped": []
+}

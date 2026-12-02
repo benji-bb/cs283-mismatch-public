@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "coder_id": "benji",
+  "set": "validation30",
+  "exported_at": "2026-12-02T00:22:16.948732+00:00",
+  "forced": false,
+  "force_flag_used": false,
+  "incomplete_decision_ids": [],
+  "n_decisions": 30,
+  "n_complete": 30,
+  "n_records": 105,
+  "sha256": "f9d518bcb7a7251b863388964e072d81a402120bb45713b9a5f24655c19867bd",
+  "app_version": "0.1.0",
+  "codebook_version": "v2-simple",
+  "corrupt_lines_skipped": []
+}

@@ -1,0 +1,1 @@
+Keyword passages only: windows of about +/-{window_chars} characters around keywords about verification duties and about the errors the court found, merged where they overlap. The rest of the decision is not shown.

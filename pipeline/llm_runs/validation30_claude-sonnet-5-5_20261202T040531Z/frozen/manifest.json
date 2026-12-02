@@ -1,0 +1,5 @@
+{
+  "instrument_end_marker": "<!-- END OF SHARED INSTRUMENT",
+  "notes": "D-044: the system prompt holds the shared instrument of docs/rulebook.md word for word (from the top of the file to just before the line starting with instrument_end_marker), read at run time and frozen per run, plus output mechanics only. Sections C-E of the rulebook (Charlotin step, working rules, using the app) are for the human coders and are not sent. The answer is converted to a record by schemas.simple_step1, the function the coding app uses.",
+  "prompt_version": "label_v3"
+}

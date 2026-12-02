@@ -1,0 +1,29 @@
+decision_id,court_raw,court_rule,court_system,state,source_kind,n_rows_same_string,text_extracted,hint_rule,hint_system,hint_level,hint_snippet
+891,CC Pennsylvania,ambiguous:CC_commonwealth_or_common_pleas,state,Pennsylvania,missing,1,False,,,,
+1999,California SC,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,8,True,hdr_superior,state,trial,"26 WL 638479 (CAL.SUPER.) (TRIAL ORDER) SUPERIOR COURT OF CALIFORNIA, CIVIL DIVISION, SOUTH DI"
+2004,California SC,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,8,True,hdr_superior,state,trial,"26 WL 260902 (CAL.SUPER.) (TRIAL ORDER) SUPERIOR COURT OF CALIFORNIA, NORTHEAST DISTRICT, DEPA"
+2009,California SC,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,8,True,hdr_superior,state,trial,"5 WL 3307158 (CAL.SUPER.) (TRIAL ORDER) SUPERIOR COURT OF CALIFORNIA, CIVIL DIVISION, CENTRAL"
+2010,California SC,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,8,True,hdr_superior,state,trial,"5 WL 3669607 (CAL.SUPER.) (TRIAL ORDER) SUPERIOR COURT OF CALIFORNIA, CIVIL DIVISION, NORTHWES"
+2014,California SC,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,8,True,hdr_superior,state,trial,"5 WL 4074946 (CAL.SUPER.) (TRIAL ORDER) SUPERIOR COURT OF CALIFORNIA, CIVIL DIVISION. LOS ANGE"
+2016,California SC,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,8,True,hdr_superior,state,trial,"5 WL 3166009 (CAL.SUPER.) (TRIAL ORDER) SUPERIOR COURT OF CALIFORNIA, CIVIL DIVISION, NORTHEAS"
+2021,California SC,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,8,True,hdr_superior,state,trial,"5 WL 2677642 (CAL.SUPER.) (TRIAL ORDER) SUPERIOR COURT OF CALIFORNIA, CIVIL DIVISION, SOUTH CE"
+2027,California SC,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,8,True,hdr_superior,state,trial,25 WL 893084 (CAL.SUPER.) (TRIAL ORDER) SUPERIOR COURT OF CALIFORNIA. ALAMEDA COUNTY MICHAEL E
+312,Hawai'i,ambiguous:bare_state_name,state,Hawaii,missing,1,False,,,,
+3,Massachusetts,ambiguous:bare_state_name,state,Massachusetts,external_pdf,1,True,hdr_superior,state,trial,"MONWEALTH OF MASSACHUSETTS NORFOLK, SS. SUPERIOR COURT CIVIL ACTION NO. 2282CV01197 DARLENE SM"
+1719,SC California,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,10,True,hdr_superior,state,trial,1 SUPERIOR COURT OF THE STATE OF CALIFORNIA FOR THE COUN
+2012,SC California,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,10,True,hdr_superior,state,trial,"5 WL 4670779 (CAL.SUPER.) (TRIAL ORDER) SUPERIOR COURT OF CALIFORNIA, CIVIL DIVISION, NORTHEAS"
+2019,SC California,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,10,True,hdr_superior,state,trial,"5 WL 2528280 (CAL.SUPER.) (TRIAL ORDER) SUPERIOR COURT OF CALIFORNIA, CIVIL DIVISION, CENTRAL"
+203,SC California,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,10,True,hdr_superior,state,trial,"SUPERIOR COURT, STATE OF CALIFORNIA COUNTY OF SANTA CL"
+209,SC California,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,10,True,hdr_superior,state,trial,"SUPERIOR COURT OF CALIFORNIA, COUNTY OF LOS ANGELES CI"
+2485,SC California,ambiguous:SC_supreme_or_superior,state,California,external_other,10,False,,,,
+2697,SC California,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,10,True,hdr_supreme,state,appellate,IN THE SUPREME COURT OF CALIFORNIA CLARISSA CERVANTES ET AL.
+2748,SC California,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,10,True,hdr_superior,state,trial,"SUPERIOR COURT OF CALIFORNIA, COUNTY OF LOS ANGELES CI"
+2749,SC California,ambiguous:SC_supreme_or_superior,state,California,charlotin_pdf,10,True,hdr_ny_app_div,state,appellate,ION ATTACHED) CERTIFIED FOR PUBLICATION APPELLATE DIVISION SUPERIOR COURT OF CALIFORNIA COUNTY OF
+615,SC California,ambiguous:SC_supreme_or_superior,state,California,external_other,10,False,,,,
+1335,SC Connecticut,ambiguous:SC_supreme_or_superior,state,Connecticut,missing,4,False,,,,
+1688,SC Connecticut,ambiguous:SC_supreme_or_superior,state,Connecticut,charlotin_pdf,4,True,hdr_superior,state,trial,"INION. CHECK COURT RULES BEFORE CITING. SUPERIOR COURT OF CONNECTICUT, J.D. OF TOLLAND. AT ROC"
+2022,SC Connecticut,ambiguous:SC_supreme_or_superior,state,Connecticut,charlotin_pdf,4,True,hdr_superior,state,trial,"INION. CHECK COURT RULES BEFORE CITING. SUPERIOR COURT OF CONNECTICUT, JUDICIAL DISTRICT OF NE"
+2327,SC Connecticut,ambiguous:SC_supreme_or_superior,state,Connecticut,charlotin_pdf,4,True,,,,
+2024,SC Massachusetts,ambiguous:SC_supreme_or_superior,state,Massachusetts,charlotin_pdf,1,True,hdr_superior,state,trial,WL 1593187 (MASS.SUPER.) (TRIAL ORDER) SUPERIOR COURT OF MASSACHUSETTS. HAMPDEN COUNTY MICHAE
+1882,SC Massachussetts,ambiguous:SC_supreme_or_superior,state,Massachusetts,charlotin_pdf,1,True,hdr_superior,state,trial,"MONWEALTH OF MASSACHUSETTS SUFFOLK, SS. SUPERIOR COURT 2384CV01461-BLS2 CONSOLIDATED WITH 2384"
+2128,SC New Hampshire,ambiguous:SC_supreme_or_superior,state,New Hampshire,missing,1,False,,,,

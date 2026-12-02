@@ -1,0 +1,207 @@
+{
+  "main": {
+    "variant": "main",
+    "definition": "A has misrepresented/false_quote AND max B in {existence, citation}; duty-stating decisions",
+    "n": 268,
+    "k": 79,
+    "rate": 0.2947761194029851,
+    "ci_low": 0.24339858119927582,
+    "ci_high": 0.351953796332822,
+    "note": ""
+  },
+  "restricted": {
+    "variant": "restricted",
+    "definition": "same, among duty-stating decisions with misrepresented/false_quote",
+    "n": 198,
+    "k": 79,
+    "rate": 0.398989898989899,
+    "ci_low": 0.3333288554759351,
+    "ci_high": 0.46849580317591305,
+    "note": ""
+  },
+  "n_by_source": {
+    "gold": 29,
+    "llm": 496,
+    "flagged_review": 4
+  },
+  "notes_tags": {
+    "n_coded": 529,
+    "n_derivative_decision": 7,
+    "n_none_stated": 261,
+    "n_duty_implied_only_among_none_stated": 224,
+    "n_duty_implied_only_not_none_stated": 9
+  },
+  "regression": [
+    {
+      "model": "main",
+      "n": 268,
+      "n_events": 79,
+      "n_excluded_no_date": 0,
+      "status": "ok",
+      "formula": "y ~ t + C(court_level_ctl, Treatment(reference='trial'))",
+      "coefficients": [
+        {
+          "term": "Intercept",
+          "coef": -0.9868293175884967,
+          "se": 0.7616959415633575,
+          "ci_low": -2.4797259302230032,
+          "ci_high": 0.5060672950460098,
+          "p_value": 0.19512416517310727,
+          "odds_ratio": 0.3727567124488003,
+          "or_ci_low": 0.08376618022480084,
+          "or_ci_high": 1.6587549569856006
+        },
+        {
+          "term": "C(court_level_ctl, Treatment(reference='trial'))[T.appellate]",
+          "coef": 0.1879619021857103,
+          "se": 0.3133235284251669,
+          "ci_low": -0.4261409290366287,
+          "ci_high": 0.8020647334080493,
+          "p_value": 0.5485747596752444,
+          "odds_ratio": 1.2067875385062732,
+          "or_ci_low": 0.6530243055492391,
+          "or_ci_high": 2.2301408243436653
+        },
+        {
+          "term": "C(court_level_ctl, Treatment(reference='trial'))[T.unknown]",
+          "coef": 0.24054345506934663,
+          "se": 0.6341218964083586,
+          "ci_low": -1.0023126236992752,
+          "ci_high": 1.4833995338379684,
+          "p_value": 0.7044404873823487,
+          "odds_ratio": 1.2719402048780923,
+          "or_ci_low": 0.36702965745103505,
+          "or_ci_high": 4.4079050614626585
+        },
+        {
+          "term": "t",
+          "coef": 0.004790916254339574,
+          "se": 0.06386415294955734,
+          "ci_low": -0.12038052342995027,
+          "ci_high": 0.12996235593862943,
+          "p_value": 0.9402009480990297,
+          "odds_ratio": 1.0048024110431433,
+          "or_ci_low": 0.8865830069145294,
+          "or_ci_high": 1.1387855140059622
+        }
+      ],
+      "message": "",
+      "court_level_counts": {
+        "trial": 191,
+        "appellate": 65,
+        "unknown": 12
+      },
+      "court_control_dropped": false,
+      "court_control_drop_reason": "",
+      "reference_court_level": "trial"
+    },
+    {
+      "model": "hand-coded only",
+      "n": 19,
+      "n_events": 3,
+      "n_excluded_no_date": 0,
+      "status": "ok",
+      "formula": "y ~ t",
+      "coefficients": [
+        {
+          "term": "Intercept",
+          "coef": 0.9448356426680329,
+          "se": 1.952023302436017,
+          "ci_low": -2.881059727089498,
+          "ci_high": 4.770731012425564,
+          "p_value": 0.6283653769481037,
+          "odds_ratio": 2.572390552594,
+          "or_ci_low": 0.0560753068144374,
+          "or_ci_high": 118.00547390622883
+        },
+        {
+          "term": "t",
+          "coef": -0.2576402154410343,
+          "se": 0.19381573199886712,
+          "ci_low": -0.6375120697960812,
+          "ci_high": 0.12223163891401251,
+          "p_value": 0.18374737587353174,
+          "odds_ratio": 0.7728732499520355,
+          "or_ci_low": 0.5286059240617828,
+          "or_ci_high": 1.130015827105271
+        }
+      ],
+      "message": "model 'y ~ t + C(court_level_ctl, Treatment(reference='trial'))' not estimable (ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals); few events per parameter (3 events, 1 predictors): interpret with caution",
+      "court_level_counts": {
+        "trial": 17,
+        "appellate": 1,
+        "unknown": 1
+      },
+      "court_control_dropped": true,
+      "court_control_drop_reason": "the model with court level could not be estimated (see message)",
+      "reference_court_level": null
+    },
+    {
+      "model": "courts present throughout",
+      "n": 158,
+      "n_events": 43,
+      "n_excluded_no_date": 0,
+      "status": "ok",
+      "formula": "y ~ t + C(court_level_ctl, Treatment(reference='trial'))",
+      "coefficients": [
+        {
+          "term": "Intercept",
+          "coef": -0.41655601361445255,
+          "se": 1.0331973318191503,
+          "ci_low": -2.441585572902867,
+          "ci_high": 1.6084735456739616,
+          "p_value": 0.6868218538292636,
+          "odds_ratio": 0.6593135812243712,
+          "or_ci_low": 0.08702276108282446,
+          "or_ci_high": 4.9951804904602195
+        },
+        {
+          "term": "C(court_level_ctl, Treatment(reference='trial'))[T.appellate]",
+          "coef": -0.9013700297634071,
+          "se": 0.7866906397030851,
+          "ci_low": -2.44325535055623,
+          "ci_high": 0.6405152910294156,
+          "p_value": 0.25188849230869925,
+          "odds_ratio": 0.4060130285935411,
+          "or_ci_low": 0.08687757367011681,
+          "or_ci_high": 1.8974583707141637
+        },
+        {
+          "term": "C(court_level_ctl, Treatment(reference='trial'))[T.unknown]",
+          "coef": -0.6934282917158424,
+          "se": 1.1127645192695503,
+          "ci_low": -2.8744066727581883,
+          "ci_high": 1.4875500893265032,
+          "p_value": 0.5331805926434516,
+          "odds_ratio": 0.49985946417607086,
+          "or_ci_low": 0.05644962266847739,
+          "or_ci_high": 4.4262383363266515
+        },
+        {
+          "term": "t",
+          "coef": -0.0412765817472529,
+          "se": 0.08770323294592693,
+          "ci_low": -0.21317175964899637,
+          "ci_high": 0.13061859615449056,
+          "p_value": 0.6378983901437916,
+          "odds_ratio": 0.9595636954388359,
+          "or_ci_low": 0.8080173405222028,
+          "or_ci_high": 1.1395330761208264
+        }
+      ],
+      "message": "",
+      "court_level_counts": {
+        "trial": 138,
+        "appellate": 14,
+        "unknown": 6
+      },
+      "court_control_dropped": false,
+      "court_control_drop_reason": "",
+      "reference_court_level": "trial"
+    }
+  ],
+  "notes": [
+    "COURT-LEVEL CONTROL DROPPED in: hand-coded only (the model with court level could not be estimated (see message))",
+    "9 decision(s) are tagged [duty_implied_only] but their final Variable B is not none_stated (the tag applies only to none_stated); check the tags."
+  ]
+}

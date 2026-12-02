@@ -1,0 +1,56 @@
+{
+  "set": "validation30",
+  "per_category": {
+    "fabricated": {
+      "pairs": 30,
+      "both_accept": 25,
+      "one_reject_retained": 2,
+      "both_reject_overruled": 3,
+      "flipped_true_to_false": 1,
+      "flipped_false_to_true": 2
+    },
+    "misrepresented": {
+      "pairs": 30,
+      "both_accept": 24,
+      "one_reject_retained": 3,
+      "both_reject_overruled": 3,
+      "flipped_true_to_false": 0,
+      "flipped_false_to_true": 3
+    },
+    "false_quote": {
+      "pairs": 30,
+      "both_accept": 25,
+      "one_reject_retained": 1,
+      "both_reject_overruled": 4,
+      "flipped_true_to_false": 0,
+      "flipped_false_to_true": 4
+    }
+  },
+  "overall": {
+    "pairs": 90,
+    "both_accept": 74,
+    "one_reject_retained": 6,
+    "both_reject_overruled": 10,
+    "overrule_rate": 0.1111111111111111,
+    "trigger": 0.2,
+    "trigger_exceeded": false,
+    "note": "D-011a: if more than 20% of decision-category pairs in the validation set are overruled, Charlotin labels are deemed unreliable and the fallback applies (both coders code Variable A, disagreements resolved by discussion). Reported here, not enforced: the fallback is a separate mode, scripts/09 --a-by-discussion, allowed only when the trigger is exceeded."
+  },
+  "n_decisions": 30,
+  "n_resolved_fields": 40,
+  "a_only": false,
+  "a_source": "discussion (D-011a fallback)",
+  "n_gold_a_differs_from_overrule": 6,
+  "ignored_core_a_resolutions": [],
+  "cannot_determine_with_core_a": [],
+  "mentioned_counts_as_duty": false,
+  "notes_tags": {
+    "derivative_decision": 0,
+    "duty_implied_only": 8
+  },
+  "n_not_a_decision": 1,
+  "excluded_by_one_coder_only": [
+    "2214"
+  ],
+  "warnings": []
+}

@@ -1,0 +1,307 @@
+# All non-secret settings. Secrets come from environment variables (.env), never from here.
+project:
+  name: cs283-mismatch
+  coders: [aj, benji]
+
+http:
+  user_agent: "cs283-mismatch-research/0.1 (Stanford CS283 student project; contact: ${CONTACT_EMAIL})"   # set CONTACT_EMAIL in .env
+  cache_dir: data/cache/http
+  hosts:
+    www.damiencharlotin.com:
+      min_interval_seconds: 5
+    www.courtlistener.com:
+      min_interval_seconds: 12      # 5/min
+      max_per_minute: 5
+      max_per_hour: 50
+      max_per_day: 125
+      # avoid CourtListener maintenance. No live request is made inside this window;
+      # http.py raises QuotaExceeded and batch scripts stop cleanly (D-029f). A list is allowed.
+      blackout: {weekday: Thursday, start: "21:00", end: "23:59", timezone: America/Los_Angeles}
+  default_host:                     # any host not listed above
+    min_interval_seconds: 5
+  max_retries: 4
+  backoff_base_seconds: 5           # 5, 10, 20, 40 s (Retry-After wins if longer)
+  timeout_seconds: 60
+  max_wait_seconds: 900             # if a rate-limit window needs a longer wait, stop cleanly
+  respect_robots: true
+  robots_ttl_hours: 24              # re-fetch a host's robots.txt when the cached copy is older
+  max_redirects: 5                  # redirects are followed hop by hop through the throttle/robots checks
+
+charlotin:
+  snapshot_date: "2026-11-17"
+  page_url: "https://www.damiencharlotin.com/hallucinations/"
+  csv_url: "https://www.damiencharlotin.com/hallucinations/hallucinations/download.csv"   # verified live 2026-11-17 (HTTP 200, text/csv; same link on page_url)
+  site_root: "https://www.damiencharlotin.com"
+  licence: "CC BY 4.0"
+  attribution: "AI Hallucination Cases Database, Damien Charlotin, https://www.damiencharlotin.com/hallucinations/"
+  raw_dir: data/raw/charlotin
+  # Spec field -> actual CSV header (verified against the 2026-11-17 snapshot header).
+  columns:
+    id: case_id
+    case_name: "Case Name"
+    court: Court
+    country: "State(s)"
+    date: Date
+    party: "Party(ies)"
+    ai_tool: "AI Tool"
+    items: "Hallucination Items"
+    outcome: Outcome
+    monetary_penalty: "Monetary Penalty"
+    professional_sanction: "Professional Sanction"
+    alleged: Alleged
+    vendor_disputed: "Vendor Disputed"
+    vendor_disputed_explanation: "Vendor Disputed Explanation"
+    reporter_credit: Pointer        # NOT a document link: names who reported the case
+    source: Source                  # decision link (relative /documents/... or external URL)
+    details: Details
+    legal_field_primary: "Legal Field Primary"
+    legal_field_secondary: "Legal Field Secondary"
+  # Item "Type: Subtype" -> category. CONFIRMED by user (D-013): authorities (Case Law,
+  # Legal Norm, Doctrinal Work) map by prefix; factual record, "Other" and outdated law -> other.
+  # Every string below was seen in the 2026-11-17 snapshot; a new string stops script 02.
+  item_category_mapping:
+    "Fabricated: Case Law": fabricated
+    "Fabricated: Legal Norm": fabricated
+    "Fabricated: Doctrinal Work": fabricated
+    "Fabricated: Exhibits & Submissions": other      # D-013: factual record, not authority
+    "Fabricated: Other": other                       # D-013
+    "Misrepresented: Case Law": misrepresented
+    "Misrepresented: Legal Norm": misrepresented
+    "Misrepresented: Doctrinal Work": misrepresented
+    "Misrepresented: Exhibits & Submissions": other   # D-013: factual record, not authority
+    "Misrepresented: Other": other               # D-013
+    "False Quotes: Case Law": false_quote
+    "False Quotes: Legal Norm": false_quote
+    "False Quotes: Doctrinal Work": false_quote
+    "False Quotes: Exhibits & Submissions": other   # D-013: factual record, not authority
+    "False Quotes: Other": other                    # D-013
+    "Outdated Advice: Overturned Case Law": other         # D-013: real but bad law
+    "Outdated Advice: Repealed Law": other                # D-013
+
+filters:
+  country_value: "USA"              # matched as one of the ';'-separated tokens in State(s)
+  # CONFIRMED (D-014): include a row if ANY listed party token is in this list (exact match);
+  # mixed-party rows kept and flagged. "Governement" is Charlotin's spelling.
+  lawyer_roles: ["Lawyer", "Governement Lawyer", "Prosecutor", "Federal Defender"]
+  # CONFIRMED (D-012): drop non-judicial bodies (agencies, arbitration, bar discipline).
+  exclude_court_systems: ["non_judicial"]
+
+frame:
+  path: data/interim/frame.parquet
+  attrition_path: results/attrition.csv
+  court_unmatched_path: results/court_level_unmatched.csv
+
+passages:
+  window_chars: 400                 # +/- characters around each keyword hit; overlaps merged
+  # Spec 3.5 keywords (regexes, case-insensitive) plus a configurable extension list.
+  keywords:
+    - "verif(y|ies|ied|ying|ication)"
+    - "cite[- ]?check"
+    - "\\bread(s|ing)?\\b"
+    - "confirm(s|ed|ing|ation)?"
+    - "certif(y|ies|ied|ying|ication)"
+    - "\\bcheck(s|ed|ing)?\\b"
+    - "\\breview(s|ed|ing)?\\b"
+    - "Rule 11"
+    - "reasonable inquiry"
+  extra_keywords: []
+  # Second group: language describing the errors (Variable A evidence), so the passages the
+  # LLM sees include the court's description of what went wrong. Merged with the groups above
+  # when windows are built; each passage records "<group>:<pattern>" for every match
+  # (group = verification | error). Confirmed 2026-11-18 (D-024a, D-034).
+  error_keywords:
+    - 'non-?existent'
+    - 'do(es)? not exist'
+    - 'fictitious'
+    - 'fabricat\w*'
+    - 'hallucinat\w*'
+    - 'made[- ]up'
+    - 'misrepresent\w*'
+    - 'mischaracteri[sz]\w*'
+    - 'misquot\w*'
+    - '(false|fake|inaccurate|incorrect) (quot\w*|citation\w*|case\w*)'
+    - 'quotation\w* (do(es)? not appear|cannot be found|not found)'
+    - 'does not (stand for|support|say)'
+    - 'no such (case|quotation)'
+    - 'artificial intelligence'
+    - '\bAI\b'
+    - 'ChatGPT|generative'
+
+# Per-decision court classification, set by a human who read the decision header in the
+# downloaded PDF (basis says where). Applied after the string rules in courts.py. Keys are
+# Charlotin case_id strings. Allowed values: court_system federal|state|territorial|tribal|
+# non_judicial|unknown; court_level trial|appellate|unknown; court_category federal_trial|
+# federal_appellate|state_trial|state_appellate|bankruptcy|specialty|unknown.
+# Entries below were read from data/interim/text/<id>.txt (PDF text layer / OCR) on 2026-11-18.
+court_overrides:
+  "2411": {court_system: state, court_level: trial, court_category: state_trial,
+           basis: "decision header p.1: District Court, 250th Judicial District, Travis County, Texas"}
+  "1170": {court_system: state, court_level: trial, court_category: state_trial,
+           basis: "decision header p.1 (OCR): Sixth Circuit Court for Davidson County, Tennessee"}
+  "763":  {court_system: state, court_level: appellate, court_category: state_appellate,
+           basis: "decision header p.1: Supreme Court of Vermont, entry order, Case No. 24-AP-406"}
+  "572":  {court_system: territorial, court_level: trial, court_category: state_trial,
+           basis: "decision header p.1: Tribunal de Primera Instancia, Sala Superior de San Juan (Puerto Rico)"}
+  "171":  {court_system: state, court_level: trial, court_category: state_trial,
+           basis: "decision p.1: law-and-motion tentative ruling on a demurrer, Santa Rosa CA courthouse, sonomacourt.org link, case 24CV02293 (court name not printed)"}
+  "289":  {court_system: state, court_level: trial, court_category: state_trial,
+           basis: "decision header p.1: Commonwealth of Massachusetts, Middlesex, Superior Court, Civil Action No. 2381CV02212"}
+  "1818": {court_system: state, court_level: appellate, court_category: state_appellate,
+           basis: "decision header p.1: In the Supreme Court of Georgia, No. S26A0459"}
+  "1562": {court_system: state, court_level: appellate, court_category: state_appellate,
+           basis: "decision header p.1: Superior Court of New Jersey, Appellate Division, Docket No. A-2587-24"}
+  "2000": {court_system: state, court_level: trial, court_category: state_trial,
+           basis: "decision header p.1: Superior Court of Rhode Island, Washington County, trial order (zoning appeal)"}
+  "858":  {court_system: state, court_level: appellate, court_category: state_appellate,
+           basis: "decision header p.1: Commonwealth Court of Pennsylvania, No. 1172 C.D. 2025"}
+
+fetch:
+  decisions_dir: data/raw/decisions
+  manifest: data/raw/decisions/manifest.csv
+  confirm_above: 25                 # script 03 asks for --yes before more network fetches than this
+  courtlistener:
+    token_env: COURTLISTENER_TOKEN    # read from the environment only; fallback skipped if unset
+    min_remaining_quota: 5            # stop the batch when /api-usage/ remaining <= this
+    usage_check_every: 10             # re-check /api-usage/ after every N CourtListener lookups
+    date_window_days: 30              # search window around the Charlotin date
+    accept_score: 0.85                # match confidence needed to use a CourtListener text
+    review_list: results/courtlistener_review.csv
+
+extract:
+  text_dir: data/interim/text
+  quality_path: data/interim/text_quality.csv
+  text_status_path: data/interim/text_status.csv
+  min_page_chars: 50                # a page with fewer text-layer chars AND an image is an OCR candidate
+  scan_page_chars: 300              # ...or a full-page scan (image >= 50% of page) with fewer chars than this
+  ocr_dpi: 300
+  ocr_lang: eng
+  tesseract_cmd: null               # null = find "tesseract" on PATH
+  low_chars_per_page: 400           # below this mean chars/page -> quality_flag low
+  max_nondict_share: 0.45           # above this share of non-dictionary tokens -> quality_flag low
+  wordlist_path: /usr/share/dict/words   # its SHA-256 goes into the settings hash (reproducible flags)
+  allow_heuristic_wordlist: false   # if the word list is missing, script 04 stops unless this (or
+                                    # --allow-heuristic-wordlist) is set; then a vowel heuristic is used
+  non_english:                      # D-029c: explicit stopword check -> quality_reason likely_non_english
+    enabled: true
+    min_tokens: 200                 # texts with fewer word tokens are not checked
+    ratio: 1.0                      # flag when Spanish stopword share > ratio x English stopword share
+
+sampling:
+  seed: 20261118
+  # validation50 stays drawn (and unchanged) but is never coded; validation30 is a stratified
+  # subsample of it, drawn with `scripts/06_draw_samples.py --validation30`. D-042: gate and
+  # gold on validation30 (+ top-ups); pilot20 is calibration only.
+  sizes: {practice: 3, pilot20: 20, validation50: 50, validation30: 30}
+  out_dir: data/samples
+  small_test_dir: data/samples/_small_frame_test   # where --allow-small writes (never the real files)
+  readable_flags: [ok]              # text_quality flags that count as "readable text"
+  min_readable_frame: 300           # refuse to draw from a smaller readable frame (unless --allow-small)
+  year_buckets: {"2023-24": [2023, 2024], "2025": [2025], "2026": [2026]}
+  sample_vs_frame_path: results/sample_vs_frame.md
+
+probe:
+  seed: 20261117
+  n_pdfs: 20
+  max_charlotin_requests: 30        # whole Phase 1 budget incl. CSV + robots.txt + page
+
+llm:
+  provider: anthropic
+  model: "claude-sonnet-5-5"        # complete model ID (no dated suffix exists); see D-009
+  comparison_model: "claude-haiku-5-5"
+  temperature: null                 # Sonnet/Haiku 5.5 reject non-default temperature (D-009); omit from requests
+  thinking: between_tools           # thinking off (D-009)
+  prices_usd_per_mtok:              # cached 2026-10-06; re-check live pricing page before first paid call
+    claude-sonnet-5-5: {input: 2.00, output: 10.00, cache_read: 0.20, cache_write_5m_multiplier: 1.25}
+    claude-haiku-5-5:  {input: 0.10, output: 0.50, cache_read: 0.01, cache_write_5m_multiplier: 1.25, long_prompt_threshold_tokens: 100000, long_input: 0.50, long_output: 2.50}   # cache/long-prompt keys added from the bundled API reference (Haiku 5.5 section)
+  batch_discount: 0.5
+  approved_budget_usd: 30.0
+  input_mode: fulltext              # D-045 (replaces D-018 passages): the LLM reads the whole decision, as the human coders do
+  use_batch_for_full_run: true
+  prompt_caching: true
+  max_output_tokens: 1500
+  # Spend ledger: results/llm_spend.csv. Each paid step needs explicit user approval of its estimate.
+  # --- keys added by the LLM stage (Phase 3); existing values above unchanged ---
+  api_key_env: ANTHROPIC_API_KEY    # name of the env var only; the key itself lives in .env
+  base_url: null                    # null = provider default; a gateway must speak the Anthropic Messages API
+  request_timeout_seconds: 300
+  sdk_max_retries: 2                # SDK-level retries on 429/5xx/connection errors
+  thinking_by_model:                # exact `thinking` object per model (D-009); overrides `thinking`
+    claude-sonnet-5-5: {type: between_tools}   # only Sonnet 5.5 accepts between_tools
+    claude-haiku-5-5: {type: disabled}         # Haiku 5.5 accepts disabled at effort <= high
+  effort: high                      # output_config.effort; API default on Sonnet 5.5; between_tools needs <= high [confirmed 2026-11-18; compare low on pilot, D-024b]
+  prompt_version: label_v3          # src/mismatch/prompts/label_v3/ (D-044: same rulebook and questions as the human coders)
+  rulebook_path: docs/rulebook.md   # its shared instrument (above the END OF SHARED INSTRUMENT marker) goes into the system prompt word for word; frozen per run
+  runs_dir: llm_runs
+  spend_ledger: results/llm_spend.csv
+  gate_dir: results/llm_vs_gold     # gate_latest.json is what scripts/10 checks before a full run
+  gate_override_log: results/llm_gate_overrides.jsonl
+  gate_min_coverage: 1.0            # share of gold decisions that must have a valid LLM label [confirmed 2026-11-18, D-034]
+  flag_llm_differs: false           # D-050: do not flag decisions only because LLM Variable A differs from Charlotin (gold A is the coders' text reading, D-049); unresolved evidence and invalid outputs are still flagged
+  gate_set: validation30            # D-042: the name means validation30 plus every validation_topup<k> that exists (D-011c); pilot20 is calibration only and not part of it; only a gate on it unlocks the full run
+  flagged_review_path: data/samples/flagged_review.csv
+  max_json_retries: 1               # spec 7.2: retry once on invalid JSON
+  evidence_fuzzy_threshold: 0.95    # spec 7.3: token-level similarity
+  evidence_min_tokens: 4            # D-030d: LLM quotes under 4 word tokens fail as too_short (re-queued)
+  evidence_reject_ellipsis: true    # D-030d: any '...' or ellipsis character in an LLM quote fails (re-queued)
+  opening_excerpt_chars_if_no_passages: 6000   # decision with no keyword hit: send its opening instead [confirmed 2026-11-18, D-034]
+  token_estimate:                   # offline estimate used before any real call (clearly labelled as an estimate)
+    chars_per_token: 4.0
+    safety_factor: 1.3
+    structured_output_overhead_tokens: 300     # [UNVERIFIED] the API adds a format system prompt
+    assumed_output_tokens: 1000
+  retry_margin: 0.15
+  batch_poll_seconds: 60
+  # --- keys added in fix round 1 ---
+  allowed_models: [claude-sonnet-5-5, claude-haiku-5-5]   # D-030b: any other model needs --allow-model <id> (logged)
+  max_consecutive_api_errors: 3     # stop after this many API errors in a row; auth/permission/billing errors stop at once
+
+app:
+  # Hand-coding app (app/coding_app.py; spec section 5). All paths are relative to
+  # data_root, which is relative to the project root. Tests override data_root with
+  # the MISMATCH_DATA_ROOT environment variable so they never touch real data.
+  data_root: "."
+  samples_dir: data/samples
+  frame_path: data/interim/frame.parquet
+  text_dir: data/interim/text
+  passages_dir: data/interim/passages
+  pdf_dir: data/raw/decisions
+  local_dir: coding/local             # gitignored; one folder per coder (blinding)
+  submissions_dir: coding/submissions
+  codebook_version: v2-simple         # D-041: validation30 is coded with the simple form (docs/rulebook.md)
+  form: simple_v1                    # D-041: simple_v1 (7-question form, docs/rulebook.md) | full_v0 (original form)
+  text_pane_height_px: 720
+
+# Phase 3: inter-annotator agreement and reconciliation (spec 6; D-010, D-011, D-016).
+agreement:
+  submissions_dir: coding/submissions
+  samples_dir: data/samples          # <set>.csv defines the expected decision IDs (if present)
+  output_dir: results/agreement      # results/agreement/<set>/
+  gold_dir: data/processed           # gold_<set>.parquet
+  override_log_path: results/override_log.csv
+  kappa_threshold: 0.7               # D-016
+  pabak_threshold: 0.7               # D-016 (rare categories)
+  rare_prevalence_threshold: 0.10    # D-016: "prevalence < 10% in the sample"
+  prevalence_definition: minority    # PABAK when min(p, 1-p) < threshold (D-021a, D-034; confirmed 2026-11-18)
+  bootstrap_reps: 2000               # spec 6.1: >= 2,000
+  bootstrap_seed: 20261117
+  ci_level: 0.95
+  overrule_rate_trigger: 0.20        # D-011a; reported, not enforced (decided on validation30 + top-ups, D-042)
+  b_gate_scale: three_level          # D-041: Variable B gate on none / check / read_or_quote (the scale the mismatch measure uses); max_level = the 5-level D-016 statistic, still reported
+
+# Phase 3: final analysis (spec 8).
+analysis:
+  output_dir: results/analysis
+  table_path: data/processed/analysis_table.parquet   # assembled by scripts/14 (derived)
+  gold_sets: [validation30, "validation_topup*"]   # hand-coded gold sets used as source 'gold' (D-042: gate and gold on validation30 (+ top-ups); pilot20 is calibration only)
+  llm_labels_path: llm_runs/full_claude-sonnet-5-5_20261202T043348Z/llm_labels.parquet   # full run (D-049 gate PASS); written by scripts/13
+  flagged_set: flagged_review        # gold_flagged_review.parquet overrides LLM Variable A (optional)
+  a_source: llm                      # D-049: Variable A for LLM rows from the LLM (gold A = the coders' agreed text reading); "charlotin" (D-048, superseded) is kept as an option
+  period_start: "2023-01-01"
+  period_end: "2026-12-31"
+  min_n_per_quarter: 20              # quarters below this are merged into half-years
+  mentioned_counts_as_duty: false    # spec 4: only imposed duties count toward Variable B
+  reference_court_level: trial       # fixed reference level in the trend regression (D-028c) [confirmed 2026-11-18, D-034]
+  courts_present_years: [2025, 2026] # "courts present throughout" = court_raw seen in every listed year [confirmed 2026-11-18, D-034]
+  court_control: court_level         # trial | appellate | unknown
+  min_events_for_regression: 1
+  ci_level: 0.95

@@ -1,0 +1,8 @@
+case_id,Case Name,Court,State(s),Date,Party(ies),AI Tool,Hallucination Items,Outcome,Monetary Penalty,Professional Sanction,Alleged,Vendor Disputed,Vendor Disputed Explanation,Pointer,Source,Details,Legal Field Primary,Legal Field Secondary
+1,Alpha v. Beta,S.D. New York,USA,2025-03-01,Lawyer,ChatGPT,Fabricated: Case Law | Cited a case that does not exist || Misrepresented: Case Law | Real case misdescribed,Warning,,No,No,No,,Reporter A,/documents/1/Alpha_v_Beta.pdf,,tort,
+2,Gamma v. Delta,CA California,USA,2026-01-15,Lawyer; Pro Se Litigant,Implied,False Quotes: Case Law | Quote not in opinion,Monetary sanction,1000,Yes,No,No,,,https://example.org/opinion.pdf,,family,
+3,Epsilon v. Zeta,SC New York,USA,not-a-date,Pro Se Litigant,Unidentified,Fabricated: Legal Norm,Dismissed,,No,No,No,,,,,,
+4,R v. Smith,Ontario SCJ,Canada,2025-06-01,Lawyer,ChatGPT,Fabricated: Case Law | x,Warning,,No,No,No,,,/documents/4/R_v_Smith.pdf,,,
+5,Eta v. Theta,AAA Tribunal,USA; Domestic Arbitration,2026-02-02,Governement Lawyer,Claude,Outdated Advice: Overturned Case Law | bad law || Fabricated: Exhibits & Submissions | fake exhibit,Warning,,No,Yes,No,,,https://example.org/news-story,,,
+6,Iota v. Kappa,D. Colorado (Bankruptcy),USA,2024-11-30,Judge; Lawyer,Unidentified,,Pending,,No,No,No,,,/documents/6/Iota.pdf,,,
+7,Lambda v. Mu,Hawai'i,USA,2023-05-05,Paralegal,ChatGPT,False Quotes: Doctrinal Work | treatise quote,Warning,,No,No,No,,,/documents/7/Lambda.pdf,,,

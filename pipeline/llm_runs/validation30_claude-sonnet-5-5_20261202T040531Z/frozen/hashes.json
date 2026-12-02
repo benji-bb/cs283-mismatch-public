@@ -1,0 +1,17 @@
+{
+  "evidence_requeue.md": "eaad96b21df7641f4c706177a999c7ccb112f65ae3123c4cee736b4032cce3a3",
+  "instrument.md": "78c2ad7428f76029ea228bf69be55f4ed84dd7c88ae95d0429dcbda5771d200f",
+  "json_retry.md": "7aeb8b69c45e523e92dc38d230ea2a2188c71e2fe75455009eb0a89871f1b0c4",
+  "manifest.json": "f3189e8ec8ef1d9e2fbffb760e098b3c9304e8e9e6c05b45350486acd155e49a",
+  "note_fulltext.md": "5c08ad086873ba0e53e70434fdaaf5ba34cfefb4538e2d95386923a05602a819",
+  "note_opening_excerpt.md": "19ab7729eae0209a1bc9299c11624c99f42685600b7cab9ff69b89e4d85283d5",
+  "note_passages.md": "6450e62a754084b7e5c6ea3b30eb1690de9153d5880232fb06e03109eb507742",
+  "output_schema.json": "22bff7c1989617a30641ec6ee5f7500949d9ff83f42c17af05fe54924f1dd625",
+  "passage_header.md": "0846ffe690bbe3fba39fec68e6bbeba731935f5c9b244bbf224a182dd0860b6d",
+  "prompt_sha256": "931028874e5f2760ffa5b5ee0c79c992fc83072c30f1e9ed1fa95f50daa4879c",
+  "prompt_version": "label_v3",
+  "rulebook.md": "8ac394c3b73db3b4d9d6b0cc5041c8ad243a25b0ad71060559bd805ec603f754",
+  "rulebook_sha256": "8ac394c3b73db3b4d9d6b0cc5041c8ad243a25b0ad71060559bd805ec603f754",
+  "system.md": "6ac2b4e0286d23d321a5f995ff7378ed3ad2365a9a0764d10a5b3b989addc62f",
+  "user.md": "4fdd308266fe58c7086150f6851a8097dea087c4125dd2f00408d0a63ab7b111"
+}

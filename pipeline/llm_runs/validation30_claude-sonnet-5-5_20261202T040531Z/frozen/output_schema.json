@@ -1,0 +1,156 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "answers": {
+      "additionalProperties": false,
+      "properties": {
+        "a_fabricated": {
+          "anyOf": [
+            {
+              "enum": [
+                "yes",
+                "no"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "a_false_quote": {
+          "anyOf": [
+            {
+              "enum": [
+                "yes",
+                "no"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "a_misrepresented": {
+          "anyOf": [
+            {
+              "enum": [
+                "yes",
+                "no"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "b_duty": {
+          "anyOf": [
+            {
+              "enum": [
+                "yes",
+                "no"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "b_quote": {
+          "anyOf": [
+            {
+              "enum": [
+                "yes",
+                "no"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "b_read": {
+          "anyOf": [
+            {
+              "enum": [
+                "yes",
+                "no"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "a_fabricated",
+        "a_misrepresented",
+        "a_false_quote",
+        "b_duty",
+        "b_read",
+        "b_quote"
+      ],
+      "type": "object"
+    },
+    "derivative": {
+      "type": "boolean"
+    },
+    "evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "a_fabricated": {
+          "type": "string"
+        },
+        "a_false_quote": {
+          "type": "string"
+        },
+        "a_misrepresented": {
+          "type": "string"
+        },
+        "b_duty": {
+          "type": "string"
+        },
+        "b_quote": {
+          "type": "string"
+        },
+        "b_read": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "a_fabricated",
+        "a_misrepresented",
+        "a_false_quote",
+        "b_duty",
+        "b_read",
+        "b_quote"
+      ],
+      "type": "object"
+    },
+    "excluded": {
+      "type": "boolean"
+    },
+    "flag_for_discussion": {
+      "type": "boolean"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "excluded",
+    "derivative",
+    "answers",
+    "evidence",
+    "notes",
+    "flag_for_discussion"
+  ],
+  "type": "object"
+}

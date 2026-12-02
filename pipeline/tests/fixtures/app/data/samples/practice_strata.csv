@@ -1,0 +1,4 @@
+decision_id,set,stratum,year_bucket,court_system,error_profile,sampling_weight
+9002,practice,SENTINEL_STRATUM,2025,federal,SENTINEL_ERROR_PROFILE,1.0
+9001,practice,SENTINEL_STRATUM,2025,federal,SENTINEL_ERROR_PROFILE,1.0
+9003,practice,SENTINEL_STRATUM,2026,state,SENTINEL_ERROR_PROFILE,1.0

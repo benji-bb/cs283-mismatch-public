@@ -1,0 +1,1 @@
+No keyword passages (about verification duties or about the errors the court found) were found in this decision. Shown instead: the first {n} characters of the decision text.

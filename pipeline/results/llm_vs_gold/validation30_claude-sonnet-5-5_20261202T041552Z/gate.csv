@@ -1,0 +1,6 @@
+statistic,measure,value,ci_low,ci_high,threshold,n,prevalence,result,n_boot_undefined,n_boot,boot_undefined_note,note
+Variable B level (none / check / read_or_quote),kappa (unweighted),0.7495826377295491,0.5392294565502757,0.9467163939382487,0.7,30,,PASS,0.0,2000.0,,
+Variable A: fabricated,kappa,0.7692307692307692,0.4875500546050241,1.0,0.7,30,0.6666666666666666,PASS,0.0,2000.0,,
+Variable A: misrepresented,kappa,0.8648648648648649,0.6666666666666667,1.0,0.7,30,0.4666666666666667,PASS,0.0,2000.0,,
+Variable A: false_quote,kappa,0.7333333333333334,0.45695187165775414,0.9333333333333333,0.7,30,0.43333333333333335,PASS,0.0,2000.0,,
+LLM coverage of gold set,share with valid LLM label,1.0,,,1.0,30,,PASS,,,,30 of 30 gold decisions have a valid LLM label

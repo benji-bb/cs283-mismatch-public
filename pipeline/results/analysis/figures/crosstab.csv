@@ -1,0 +1,9 @@
+error_category,existence,citation,support,quotation
+fabricated,89,0,92,24
+misrepresented,62,0,68,20
+false_quote,51,0,63,29
+misrepresented or false_quote,79,0,88,31
+fabricated only (no misrepresented/false_quote),30,0,22,2
+other,0,0,0,0
+cannot_determine,11,0,2,3
+all decisions,120,0,112,36

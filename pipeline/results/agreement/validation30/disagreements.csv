@@ -1,0 +1,202 @@
+decision_id,set,field,reason,resolution_required,coder1_id,coder1_value,coder1_evidence,coder2_id,coder2_value,coder2_evidence,amendments,resolution,resolution_rationale
+1090,validation30,b_checks,blind_disagreement,True,aj,"[""existence"", ""support""]","[B]y presenting to the court... a pleading, written 
+motion, or other document,"" an attorney certifies ""to [*6]  
+the best of [their] knowledge, information, and belief, 
+formed 
+after 
+an 
+inquiry 
+reasonable 
+under 
+the 
+circumstances"" that ""the claims, defenses, and other 
+legal contentions there are warranted by existing law.""
+
+Rule 11 prescribes an 
+'affirmative duty' on counsel to 'investigate the factual 
+and legal underpinnings of a pleading.'""",benji,"[""existence""]"," The Court concludes Mr. Knaak violated Rule 
+11 and Minn. Stat. § 549.211 by failing to check that the 
+Al-generated citations included in Defendant's motion 
+papers were good law, before submitted them in his 
+briefing to the Court.",,=benji,"R1a: quoted Rule 11 ""reasonable inquiry""/""investigate underpinnings"" is bare rule text; duty = ""failing to check that the AI-generated citations ... were good law"" (check)."
+1093,validation30,a_misrepresented,variable_a_for_review,False,aj,false,,benji,true,perhaps that should have been a clue that the legal principles cited to do not apply to resident defendants such as Salama and Hussein,,=aj,"RA4a: ""the legal principles cited to do not apply to resident defendants"" is correct law that does not fit the facts, not a misrepresentation."
+1093,validation30,a_false_quote,variable_a_for_review,False,aj,true,"While the Court's November 4 Order 
+observed that those cases ""do not exist in this district,"" they do in fact appear on 
+the Southern District of Indiana docket (or, alternatively, in related federal 
+jurisdictions proceeding on an identical factual record).",benji,false,,,=benji,The cited sentence is the defendants quoting the court's own order; no quotation is said to be missing from its source.
+1131,validation30,a_fabricated,variable_a_for_review,False,aj,true,"“Van Norstrand can and does attribute roles by individual
+actor [sic] in the proposed findings and. [sic]” (ECF No.
+268, at 27). There are no proposed findings.",benji,false,,,=benji,"RA3a: ""There are no proposed findings"" is a false factual assertion, not a cited authority."
+1131,validation30,a_misrepresented,variable_a_for_review,False,aj,true,"“The [Counterclaim Defendants] erroneously argue that
+where there is no merger paper, there is no successor
+liability.” (ECF No. 268, at 17). They make no such
+argument.",benji,false,,,=benji,"RA3a: ""They make no such argument"" mischaracterises an opposing argument, not an authority."
+1131,validation30,a_cannot_determine,blind_disagreement,True,aj,false,,benji,true,,,=benji,"RA3a: errors are false facts and mischaracterised arguments; ""incorrect case citations"" only alleged by movant (RA2a)."
+1131,validation30,b_checks,blind_disagreement,True,aj,"[""existence"", ""support""]","11(b) requires that an
+attorney conduct a reasonable inquiry into the basis for the
+legal arguments and factual assertions made in any filing
+with the court.
+
+11(b) requires that an
+attorney conduct a reasonable inquiry into the basis for the
+legal arguments and factual assertions made in any filing
+with the court.",benji,"[""none_stated""]",,,=benji,"R1a: ""reasonable inquiry into the basis for the legal arguments"" is bare rule text; no other duty sentence."
+1131,validation30,b_imposed_or_mentioned,blind_disagreement,True,aj,imposed,"11(b) requires that an
+attorney conduct a reasonable inquiry into the basis for the
+legal arguments and factual assertions made in any filing
+with the court.
+
+11(b) requires that an
+attorney conduct a reasonable inquiry into the basis for the
+legal arguments and factual assertions made in any filing
+with the court.",benji,NA,,,NA,Follows b_checks = none.
+1217,validation30,b_checks,blind_disagreement,True,aj,"[""existence"", ""support""]","finding that Rule 
+11 sanctions were deserving for a party who “continued to make submissions to the 
+Court using AI without checking the veracity of cases and citations submitted to the 
+Court and his adversaries”
+
+“failure . . . to thoroughly review documents prepared using AI . . . is sanctionable 
+under Rule 11”",benji,"[""existence"", ""quotation""]","for the next three years, Attorney Burke be required to submit a sworn 
+Case 1:25-cv-03809-JPB     Document 29     Filed 01/21/26     Page 34 of 36
+
+35 
+
+statement with every document he files in this Court verifying that he has personally 
+checked all citations and quotations in the filing to ensure accuracy. 
+
+for the next three years, Attorney Burke be required to submit a sworn 
+Case 1:25-cv-03809-JPB     Document 29     Filed 01/21/26     Page 34 of 36
+
+35 
+
+statement with every document he files in this Court verifying that he has personally 
+checked all citations and quotations in the filing to ensure accuracy. ",,=benji,"R5a: ByoPlanet/Jackson parentheticals are other courts' holdings; R6a: recommended sanction (3) ""personally checked all citations and quotations"" = check + quote."
+13,validation30,b_checks,blind_disagreement,True,aj,"[""existence"", ""support""]","it is not necessarily
+the use of AI in and of itself that causes such offense and concern, but rather the attorney's failure to
+review the sources produced by AI without proper examination and scrutiny.
+
+In his haste to submit a
+response, Osborne's attorney took no steps to ensure that the information and citations that he was
+presenting to the court were legitimate and factual, and he certified and affirmed under penalty of
+perjury",benji,"[""existence""]",". In his haste to submit a
+response, Osborne's attorney took no steps to ensure that the information and citations that he was
+presenting to the court were legitimate and factual, and he certified and affirmed under penalty of
+perjury ""to the best of his knowledge, information and belief, formed after inquiry reasonable under
+the circumstances, that the presentation of the paper or the contentions herein are not frivolous as
+defined in Subsection C of 130-1.1 of the Rules of the Chief Administrator of the State of New
+York."" ",,=benji,"R4b: ""ensure ... citations were legitimate and factual"" / ""review ... with scrutiny"" name no reading or propositions: check (R7a: ensure counts)."
+1357,validation30,b_checks,blind_disagreement,True,aj,"[""existence"", ""support""]","Regardless of whether a lawyer
+uses AI or not, the lawyer's duty remains unchanged as
+he “must ‘ensure that the legal propositions and authority
+generated are trustworthy.’
+
+At minimum, Rule 11 requires
+attorneys to verify the accuracy of submissions to the Court.
+See Nora v. M & A Transp., Inc., No. CV 25-1015, 2025
+WL 2337132, at *3 (E.D. La. Aug. 13, 2025) (“At the very
+least, the duties imposed by Rule 11 require that attorneys
+read, and thereby confirm the existence and validity of, the
+legal authorities on which they rely.”)",benji,"[""existence""]","At minimum, Rule 11 requires
+attorneys to verify the accuracy of submissions to the Court.
+See Nora v. M & A Transp., Inc., No. CV 25-1015, 2025
+WL 2337132, at *3 (E.D. La. Aug. 13, 2025) (“At the very
+least, the duties imposed by Rule 11 require that attorneys
+read, and thereby confirm the existence and validity of, the
+legal authorities on which they rely.”) ",,=aj,"R4b: ""must ensure that the legal propositions and authority generated are trustworthy"" names the legal propositions: read. (R5a: Nora parenthetical not relied on.)"
+1389,validation30,a_cannot_determine,amended_after_reveal,True,aj,true,,benji,true,,benji amended to false,false,"D-046: in scope; footnote 4 reports errors counsel acknowledged (phantom cases, quotes not in opinions). Benji amendment after reveal accepted."
+15,validation30,b_checks,blind_disagreement,True,aj,"[""existence""]","These deficiencies violate Federal Rule 
+of Appellate Procedure 28(a)(8)(A). “When writing a brief, 
+counsel must provide an argument which must contain 
+‘appellant’s contentions and the reasons for them, with 
+citations to the authorities and parts of the record on which 
+the appellant relies.’”",benji,"[""none_stated""]",,,=benji,"R2a: ""brief must contain ... citations to the authorities"" requires including citations, not checking them."
+15,validation30,b_imposed_or_mentioned,blind_disagreement,True,aj,imposed,"These deficiencies violate Federal Rule 
+of Appellate Procedure 28(a)(8)(A). “When writing a brief, 
+counsel must provide an argument which must contain 
+‘appellant’s contentions and the reasons for them, with 
+citations to the authorities and parts of the record on which 
+the appellant relies.’”",benji,NA,,,NA,Follows b_checks = none.
+1855,validation30,b_checks,blind_disagreement,True,aj,"[""existence""]","Plaintiffs failed to
+correct those misrepresentations in their Proposed Statement
+of Decision filed on April 15, 2026 (Docket No. 39).",benji,"[""none_stated""]",,,=benji,"R3a: ""failed to correct those misrepresentations"" has no checking act."
+1855,validation30,b_imposed_or_mentioned,blind_disagreement,True,aj,imposed,"Plaintiffs failed to
+correct those misrepresentations in their Proposed Statement
+of Decision filed on April 15, 2026 (Docket No. 39).",benji,NA,,,NA,Follows b_checks = none.
+2206,validation30,b_checks,blind_disagreement,True,aj,"[""none_stated""]",,benji,"[""existence""]",Defendants' counsel should take care to ensure citations offered to the court are accurate.,,=benji,"R7a: ""should take care to ensure citations offered to the court are accurate"" = check."
+2206,validation30,b_imposed_or_mentioned,blind_disagreement,True,aj,NA,,benji,imposed,Defendants' counsel should take care to ensure citations offered to the court are accurate.,,imposed,Follows b_checks = check.
+2214,validation30,a_fabricated,variable_a_for_review,False,aj,true,"In transferring the case to this Court, the SDNY court observed that 
+Plaintiff’s briefing contained both mischaracterizations of cases and a citation to at least one case that may not exist.",benji,false,,,=benji,"RA2a: ""a citation to at least one case that may not exist"" is the SDNY court's observation; this court does not adopt it."
+2214,validation30,a_misrepresented,variable_a_for_review,False,aj,true,"In transferring the case to this Court, the SDNY court observed that 
+Plaintiff’s briefing contained both mischaracterizations of cases and a citation to at least one case that may not exist.",benji,false,,,=aj,"This court's own finding: ""propositions of law that were partially or completely unsubstantiated by the cases cited in support."""
+2214,validation30,a_false_quote,variable_a_for_review,False,aj,true,"propositions of law that were partially 
+or completely unsubstantiated by the cases cited in support.",benji,false,,,=benji,"The ""unsubstantiated propositions"" sentence is about substance, not quoted words (A3 needs quotations)."
+2214,validation30,a_cannot_determine,blind_disagreement,True,aj,false,,benji,true,,,=aj,"In scope (D-045, one coder excluded). Court's own finding: ""propositions of law that were partially or completely unsubstantiated by the cases cited in support"" (A2)."
+2530,validation30,a_fabricated,variable_a_for_review,False,aj,true,"Because Plaintiff delayed corrective action for approximately two weeks 
+after the Motion was filed, Defendant seeks attorney’s fees for having to litigate the issue on the 
+fabricated training Keys.",benji,false,,,=benji,"RA3a: ""fabricated training Keys"" are a factual/evidentiary matter, not a cited authority."
+2530,validation30,a_cannot_determine,blind_disagreement,True,aj,false,,benji,true,,,=benji,"RA3a: ""fabricated training Keys"" is a factual/evidentiary matter, not a cited authority."
+26,validation30,b_checks,blind_disagreement,True,aj,"[""existence"", ""support"", ""quotation""]","Plaintiff’s counsel clearly violated Rule 11.
+
+“A signature 
+certifies to the court that the signer has read the document, has conducted a 
+reasonable inquiry into the facts and the law and is satisfied that the document is 
+well grounded in both, and is acting without any improper motive.”
+
+Cited facts and law must be checked to see if they exist and to determine 
+whether they support the proposition for which they are cited.",benji,"[""existence"", ""support""]","Cited facts and law must be checked to see if they exist and to determine 
+whether they support the proposition for which they are cited.  This, too, should go 
+without saying—yet it, too, has to be said. 
+
+Cited facts and law must be checked to see if they exist and to determine 
+whether they support the proposition for which they are cited.  This, too, should go 
+without saying—yet it, too, has to be said. ",,=benji,"AJ's B3 sentence (""Cited facts and law must be checked ... support the proposition"") does not mention quotations: read, not quote."
+2748,validation30,a_fabricated,variable_a_for_review,False,aj,true,citations to cases that do not exist.,benji,false,,,=benji,"RA2a: errors described only by the defendant; ""deeply concerned"" is not agreement."
+2748,validation30,a_misrepresented,variable_a_for_review,False,aj,true,"misrepresented, inaccurate, and fabricated authority.",benji,false,,,=benji,RA2a: as for a_fabricated.
+2748,validation30,a_false_quote,variable_a_for_review,False,aj,true,non-existent quoted statements,benji,false,,,=benji,RA2a: as for a_fabricated.
+2748,validation30,a_cannot_determine,blind_disagreement,True,aj,false,,benji,true,,,=benji,"RA2a: errors described only by the defendant; court ""deeply concerned"" is not agreement. Source PDF has page 1 of 8 only."
+2842,validation30,b_checks,blind_disagreement,True,aj,"[""existence""]","“Submission of a brief containing fabricated or 
+hallucinated citations is a divergence from the standards expected of attorneys appearing 
+before this court.”",benji,"[""none_stated""]",,,=benji,"R3a: ""a divergence from the standards expected of attorneys"" has no checking act."
+2842,validation30,b_imposed_or_mentioned,blind_disagreement,True,aj,imposed,"“Submission of a brief containing fabricated or 
+hallucinated citations is a divergence from the standards expected of attorneys appearing 
+before this court.”",benji,NA,,,NA,Follows b_checks = none.
+3,validation30,b_checks,blind_disagreement,True,aj,"[""existence"", ""support""]","Court concludes that, notwithstanding Plaintiff's Counsel’s candor and admission of fault, the
+imposition of sanctions is warranted in the present circumstances because Plaintiffs Counsel
+failed to take basic, necessary precautions that likely would have averted the submission of the
+Fictitious Case Citations. His failure in this regard is categorically unacceptable.
+
+Plaintiff’s Counsel’s knowing failure to review the case citations in the
+Oppositions for accuracy, or at least ensure that someone else in his office did, before the
+Oppositions were filed with this Court violated his duty under Rule 11 to undertake a “reasonable
+inquiry.” Simply stated, no inquiry is not a reasonable inquiry.",benji,"[""existence""]","Plaintiff’s Counsel’s knowing failure to review the case citations in the
+Oppositions for accuracy, or at least ensure that someone else in his office did, before the
+Oppositions were filed with this Court violated his duty under Rule 11 to undertake a “reasonable
+inquiry.”",,=benji,"R4b: ""failure to review the case citations ... for accuracy"" = check."
+30,validation30,b_checks,blind_disagreement,True,aj,"[""existence""]","In presenting error to this Court, an appellant's brief 
+must contain a clear and concise argument of the contentions 
+made with appropriate citations to authorities and to the 
+record.",benji,"[""none_stated""]",,,=benji,"R2a: ""brief must contain ... appropriate citations to authorities"" is not a checking duty."
+30,validation30,b_imposed_or_mentioned,blind_disagreement,True,aj,imposed,"In presenting error to this Court, an appellant's brief 
+must contain a clear and concise argument of the contentions 
+made with appropriate citations to authorities and to the 
+record.",benji,NA,,,NA,Follows b_checks = none.
+712,validation30,b_checks,blind_disagreement,True,aj,"[""existence"", ""support"", ""quotation""]","The Court publishes this opinion to remind lawyers that confirming the accuracy of cited 
+caselaw is a basic, routine matter, and something to be expected from a practicing attorney, 
+especially because carelessness, good faith, or ignorance are not excuses for submitting materials 
+that are non-compliant with Federal Rule of Bankruptcy Procedure 9011 (“Bankruptcy Rule”).
+
+an attorney or unrepresented party certifies that . . . it is not 
+presented for any improper purpose . . . [and] the claims, defenses, and other legal contentions are 
+warranted by existing law.”
+
+Derrick D. King failed to ensure that the cases were real and that the case quotations were accurate 
+before he signed the Response to the Motion to Dismiss and filed it with this Court.",benji,"[""existence"", ""quotation""]","Derrick D. King failed to ensure that the cases were real and that the case quotations were accurate before he signed the Response to the Motion to Dismiss and filed it with this Court.
+
+Derrick D. King failed to ensure that the cases were real and that the case quotations were accurate before he signed the Response to the Motion to Dismiss and filed it with this Court.",,=benji,"R4b: ""confirming the accuracy of cited caselaw"" = check; King sentence ""case quotations were accurate"" = quote."
+986,validation30,a_fabricated,variable_a_for_review,False,aj,true,"As Plaintiff’s counsel conceded, sanctions are warranted on Plaintiff’s counsel for 
+filing papers with AI-generated hallucinations and inaccuracies.",benji,false,,,=benji,"RA1a: ""AI-generated hallucinations and inaccuracies"" names no authority or error type."
+986,validation30,a_cannot_determine,blind_disagreement,True,aj,false,,benji,true,,,=benji,"RA1a: ""AI-generated hallucinations and inaccuracies"" names no authority and no error type."
+1389,validation30,s1_excluded,s1_override,False,,,,,,,,false,D-046: both coders excluded blind; rulebook (footnotes count; discusses errors in a lawyer's filing) gives S1 = No. Decided by both coders 2026-12-01.
+1389,validation30,a_fabricated,s1_override_a,False,,,,,,,,true,"D-046 in scope; D-047 acknowledged errors count. ""Brown's counsel acknowledged these errors, which included \""phantom cases\"""" (footnote 4)."
+1389,validation30,a_misrepresented,s1_override_a,False,,,,,,,,true,"D-046 in scope; D-047 acknowledged errors count. Counsel ""acknowledged these errors"", which the court lists as including holdings misattributed to genuine citations (footnote 4)."
+1389,validation30,a_false_quote,s1_override_a,False,,,,,,,,true,"D-046 in scope; D-047 acknowledged errors count. ""Brown also cites seven cases for quotations that do not appear in those opinions"" (footnote 4, court's own voice)."

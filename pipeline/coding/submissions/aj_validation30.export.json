@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "coder_id": "aj",
+  "set": "validation30",
+  "exported_at": "2026-12-02T02:18:00.385452+00:00",
+  "forced": false,
+  "force_flag_used": false,
+  "incomplete_decision_ids": [],
+  "n_decisions": 30,
+  "n_complete": 30,
+  "n_records": 97,
+  "sha256": "3d03221f5e3991094694d8115af5a38a7663dcfaf4a16b4211d3d8fb30af9caa",
+  "app_version": "0.1.0",
+  "codebook_version": "v2-simple",
+  "corrupt_lines_skipped": []
+}

@@ -1,0 +1,7 @@
+llm \ gold,none_stated,existence,citation,support,quotation,total
+none_stated,10,1,0,0,0,11
+existence,1,7,0,0,1,9
+citation,0,0,0,0,0,0
+support,0,2,0,6,0,8
+quotation,0,0,0,0,2,2
+total,11,10,0,6,3,30

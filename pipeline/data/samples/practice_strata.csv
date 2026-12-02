@@ -1,0 +1,4 @@
+decision_id,set,stratum,year_bucket,court_system,error_profile,sampling_weight
+301,practice,2025|federal|misrep_or_false_quote,2025,federal,misrep_or_false_quote,1.0
+1201,practice,2026|federal|misrep_or_false_quote,2026,federal,misrep_or_false_quote,1.0
+1997,practice,2026|state|misrep_or_false_quote,2026,state,misrep_or_false_quote,1.0

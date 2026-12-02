@@ -1,0 +1,2 @@
+# Pinned, fully resolved dependencies (Python 3.11) live in requirements.lock; direct ones in requirements.in.
+-r requirements.lock

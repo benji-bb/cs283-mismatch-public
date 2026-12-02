@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0",
+  "coder_id": "benji",
+  "set": "pilot20",
+  "exported_at": "2026-11-30T07:16:22.824472+00:00",
+  "forced": false,
+  "force_flag_used": false,
+  "incomplete_decision_ids": [],
+  "n_decisions": 20,
+  "n_complete": 20,
+  "n_records": 68,
+  "sha256": "f8a4de25169f25c1290753a9ae5bc7f8edc67d858e56c2455f5a97f6bea59a5a",
+  "app_version": "0.1.0",
+  "codebook_version": "v0",
+  "corrupt_lines_skipped": []
+}

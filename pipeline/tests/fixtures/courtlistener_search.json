@@ -1,0 +1,11 @@
+{"count": 3, "next": null, "previous": null, "results": [
+ {"caseName": "Unrelated Holdings v. Somebody Else", "court": "District Court, N.D. Illinois", "court_id": "ilnd",
+  "dateFiled": "2025-01-02", "cluster_id": 111, "absolute_url": "/opinion/111/unrelated/",
+  "opinions": [{"id": 9111, "download_url": null, "local_path": null, "snippet": "x", "type": "010combined"}]},
+ {"caseName": "Alpha Corp. v. Beta, Inc.", "court": "District Court, S.D. New York", "court_id": "nysd",
+  "dateFiled": "2025-03-03", "cluster_id": 222, "absolute_url": "/opinion/222/alpha-corp-v-beta/",
+  "opinions": [{"id": 9222, "download_url": null, "local_path": null, "snippet": "y", "type": "010combined"}]},
+ {"caseName": "Alpha v. Gamma", "court": "Supreme Court of California", "court_id": "cal",
+  "dateFiled": "2024-12-01", "cluster_id": 333, "absolute_url": "/opinion/333/alpha-v-gamma/",
+  "opinions": [{"id": 9333}]}
+]}

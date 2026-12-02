@@ -1,0 +1,260 @@
+decision_id,set,field,reason,resolution_required,coder1_id,coder1_value,coder1_evidence,coder2_id,coder2_value,coder2_evidence,amendments,resolution,resolution_rationale
+1096,pilot20,b_checks,blind_disagreement,True,aj,"[""citation"", ""support""]","3 Incidentally, on remand, the ALJ will have to correct some citations to the record 
+(see ECF No. 7, PageID.41), because Exhibits 11E and 13E do not support the 
+Case 2:25-cv-10319-APP   ECF No. 18, PageID.1142   Filed 01/16/26   Page 5 of 12
+
+6 
+
+explanations for these conclusions, along with reading the opinion as a whole, 
+adequately explain why the Listing 12.02(B) criteria were not satisfied, and that 
+finding was supported by substantial evidence. ",benji,"[""none_stated""]",,,,
+1096,pilot20,b_explicitness,blind_disagreement,True,aj,explicit,"3 Incidentally, on remand, the ALJ will have to correct some citations to the record 
+(see ECF No. 7, PageID.41), because Exhibits 11E and 13E do not support the 
+Case 2:25-cv-10319-APP   ECF No. 18, PageID.1142   Filed 01/16/26   Page 5 of 12
+
+6 
+
+explanations for these conclusions, along with reading the opinion as a whole, 
+adequately explain why the Listing 12.02(B) criteria were not satisfied, and that 
+finding was supported by substantial evidence. ",benji,NA,,,,
+1096,pilot20,b_imposed_or_mentioned,blind_disagreement,True,aj,imposed,"3 Incidentally, on remand, the ALJ will have to correct some citations to the record 
+(see ECF No. 7, PageID.41), because Exhibits 11E and 13E do not support the 
+Case 2:25-cv-10319-APP   ECF No. 18, PageID.1142   Filed 01/16/26   Page 5 of 12
+
+6 
+
+explanations for these conclusions, along with reading the opinion as a whole, 
+adequately explain why the Listing 12.02(B) criteria were not satisfied, and that 
+finding was supported by substantial evidence. ",benji,NA,,,,
+1096,pilot20,b_duty_source,blind_disagreement,True,aj,"[""quoted_rule""]","3 Incidentally, on remand, the ALJ will have to correct some citations to the record 
+(see ECF No. 7, PageID.41), because Exhibits 11E and 13E do not support the 
+Case 2:25-cv-10319-APP   ECF No. 18, PageID.1142   Filed 01/16/26   Page 5 of 12
+
+6 
+
+explanations for these conclusions, along with reading the opinion as a whole, 
+adequately explain why the Listing 12.02(B) criteria were not satisfied, and that 
+finding was supported by substantial evidence. ",benji,[],,,,
+1096,pilot20,ai_disclosure_flag,blind_disagreement,True,aj,false,,benji,true,[duty_implied_only] Single phantom cite noted in a footnote of a Social Security merits ruling. Counsel and firm admonished/warned: 'citations of this sort and unconfirmed use of AI have led to sanctions'. No check prescribed. AI use only 'likely'. Attorney at hearing did not sign the brief; firm's briefing is what was criticized,,,
+1270,pilot20,a_fabricated,variable_a_for_review,False,aj,true,"Heather Hersh, counsel for plaintiff and a 
+member of the Jaffer & Associates law firm, had filed a reply brief on appeal 
+containing numerous inaccurate citations, quotations, and statements of 
+fact.5  We issued a show-cause order, enumerating 16 instances of fabricated 
+quotations and 5 additional serious misrepresentations of law or fact. ",benji,false,,,,
+1270,pilot20,a_other,blind_disagreement,True,aj,false,,benji,true,"Fourth, when asked about inaccurate assertions of record facts, Hersh provided no explanation of how “publicly available sources” could have caused record facts to be inaccurate. She had two such factual misstatements in her reply brief. / [factual_record] Two misstatements of record facts (e.g., that no formal Rule 11 motion was ever served).",,,
+1270,pilot20,b_checks,blind_disagreement,True,aj,"[""existence"", ""citation"", ""support"", ""quotation""]","The rule would have required counsel and pro se litigants to certify either: 
+(a) that no generative AI program was used to prepare any submitted 
+document; or (b) if an AI program was used, that a human checked the AI-
+generated text for accuracy.",benji,"[""existence"", ""citation""]","To ethically use generative AI in the practice of law—which we do not dispute can be helpful if done properly and carefully—a lawyer must “ensure that the legal propositions and authority generated are trustworthy.” ... In sum, the court finds that Hersh used artificial generative intelligence to draft a substantial portion—if not all—of her reply brief and failed to check the brief for accuracy. ... As discussed above, Hersh failed to check her own brief before submitting it, leading her to repeatedly misrepresent the law to the court.",,,
+1270,pilot20,sanction_type,blind_disagreement,True,aj,"[""warning_admonishment"", ""monetary""]",,benji,"[""monetary""]","[generic_verify] 'failed to check the brief for accuracy' / 'verify the accuracy of the content generated' -> existence (B4 generic). 'ensure that the ... authority generated [is] trustworthy' read as 'verify the authorities' -> citation (B4, D-027a); per D-037, 'trustworthy'/'accuracy' alone does not reach support. Both inferred. Disclosure = Yes: court discusses its proposed 5th Cir. R. 32.3 AI certification and asked counsel directly whether she used AI. AI use found ('the court finds that Hersh used artificial generative intelligence') but tool not established (court speculates about Casetext/CoCounsel and vLex) -> blank. $2,500 payable to the court. Firm (Jaffer & Associates) mentioned as background only. FLAG: whether 'legal propositions ... trustworthy' reaches support.",,,
+1332,pilot20,b_checks,blind_disagreement,True,aj,"[""existence"", ""citation""]","In the Order, the Court required 
+Plaintiffs to provide explanation for citations to non-existent authority, and to disclose 
+any use of Artificial Intelligence to the Court.",benji,"[""none_stated""]",,,,
+1332,pilot20,b_explicitness,blind_disagreement,True,aj,inferred,"In the Order, the Court required 
+Plaintiffs to provide explanation for citations to non-existent authority, and to disclose 
+any use of Artificial Intelligence to the Court.",benji,NA,,,,
+1332,pilot20,b_imposed_or_mentioned,blind_disagreement,True,aj,imposed,"In the Order, the Court required 
+Plaintiffs to provide explanation for citations to non-existent authority, and to disclose 
+any use of Artificial Intelligence to the Court.",benji,NA,,,,
+1332,pilot20,b_duty_source,blind_disagreement,True,aj,"[""quoted_rule""]","In the Order, the Court required 
+Plaintiffs to provide explanation for citations to non-existent authority, and to disclose 
+any use of Artificial Intelligence to the Court.",benji,[],,,,
+1332,pilot20,sanction_type,blind_disagreement,True,aj,"[""other""]",required to appear at further hearing,benji,"[""none""]",[duty_implied_only] Order to show cause only - nothing imposed yet (sanction = none). Prior order required plaintiffs to disclose any AI use; they did not (disclosure = Yes). The 'misrepresented' case is a real Minnesota probate appeal cited under a federal caption - could also add [wrong_citation]. FLAG: decision does not say whether plaintiffs are represented by counsel - check scope.,,,
+1603,pilot20,a_misrepresented,variable_a_for_review,False,aj,true,"Counsel 
+noted that citations with the same case names (but with different case numbers, reporter, 
+date, and in some instances, court) were either “properly located in LexisNexis” or were 
+“real decision[s],” “albeit misdated.”15  (Id.).",benji,false,,,,
+1603,pilot20,b_checks,blind_disagreement,True,aj,"[""support""]","Nowhere do counsel address their actual obligations under Rule 11—to read the 
+cases they cite, make arguments they know are legitimate, and review the work of law 
+clerks and paralegals before filing it with the Court.  Counsel violated these ethical 
+obligations.  The imposition of appropriate sanctions is warranted. ",benji,"[""existence"", ""citation"", ""support"", ""quotation""]","As the Second Circuit has observed, 
+“the duties imposed by Rule 11 require that attorneys read, and thereby confirm the 
+existence and validity of, the legal authorities on which they rely.”  Park v. Kim, 91 F.4th 
+610, 615 (2d Cir. 2024).  By failing to actually check the cases and citations contained in 
+the complaint, counsel failed to conduct any reasonable inquiry into whether the fictitious 
+case existed. ",,,
+1603,pilot20,b_duty_source,blind_disagreement,True,aj,"[""quoted_rule""]","Nowhere do counsel address their actual obligations under Rule 11—to read the 
+cases they cite, make arguments they know are legitimate, and review the work of law 
+clerks and paralegals before filing it with the Court.  Counsel violated these ethical 
+obligations.  The imposition of appropriate sanctions is warranted. ",benji,"[""quoted_rule"", ""judge_words""]","As the Second Circuit has observed, 
+“the duties imposed by Rule 11 require that attorneys read, and thereby confirm the 
+existence and validity of, the legal authorities on which they rely.”  Park v. Kim, 91 F.4th 
+610, 615 (2d Cir. 2024).  By failing to actually check the cases and citations contained in 
+the complaint, counsel failed to conduct any reasonable inquiry into whether the fictitious 
+case existed. ",,,
+1603,pilot20,sanction_type,blind_disagreement,True,aj,"[""monetary"", ""referral_to_bar""]",,benji,"[""fee_award"", ""referral_to_bar""]",,,,
+1603,pilot20,ai_disclosure_flag,blind_disagreement,True,aj,true,,benji,false,,,,
+1707,pilot20,b_checks,blind_disagreement,True,aj,"[""existence""]","""Though the use of AI platforms is not itself problematic, [parties must vet] any factual and legal 
+references generated by AI.""  Sheets v. Charlotte Cnty., No. 2:24-cv-958-JES-KCD, 2025 WL 
+1069271, at *2 (M.D. Fla. Apr. 9, 2025).  Before an attorney raises a discovery dispute, that 
+attorney must independently consider any discovery deficiencies identified by AI.",benji,"[""existence"", ""citation""]","""Though the use of AI platforms is not itself problematic, [parties must vet] any factual and legal references generated by AI."" ... Before an attorney raises a discovery dispute, that attorney must independently consider any discovery deficiencies identified by AI.",,,
+1707,pilot20,b_imposed_or_mentioned,blind_disagreement,True,aj,mentioned,"""Though the use of AI platforms is not itself problematic, [parties must vet] any factual and legal 
+references generated by AI.""  Sheets v. Charlotte Cnty., No. 2:24-cv-958-JES-KCD, 2025 WL 
+1069271, at *2 (M.D. Fla. Apr. 9, 2025).  Before an attorney raises a discovery dispute, that 
+attorney must independently consider any discovery deficiencies identified by AI.",benji,imposed,"""Though the use of AI platforms is not itself problematic, [parties must vet] any factual and legal references generated by AI."" ... Before an attorney raises a discovery dispute, that attorney must independently consider any discovery deficiencies identified by AI.",,,
+1707,pilot20,b_duty_source,blind_disagreement,True,aj,"[""quoted_rule""]","""Though the use of AI platforms is not itself problematic, [parties must vet] any factual and legal 
+references generated by AI.""  Sheets v. Charlotte Cnty., No. 2:24-cv-958-JES-KCD, 2025 WL 
+1069271, at *2 (M.D. Fla. Apr. 9, 2025).  Before an attorney raises a discovery dispute, that 
+attorney must independently consider any discovery deficiencies identified by AI.",benji,"[""judge_words""]","""Though the use of AI platforms is not itself problematic, [parties must vet] any factual and legal references generated by AI."" ... Before an attorney raises a discovery dispute, that attorney must independently consider any discovery deficiencies identified by AI.",,,
+1707,pilot20,sanction_type,blind_disagreement,True,aj,"[""other""]",parties must meet and confer in good faith,benji,"[""none""]",[generic_verify] Not a hallucinated-citation case: error is exclusive reliance on AI for discovery deficiency list (court frames it as failure to meet and confer). 'Vet any ... legal references generated by AI' coded citation per B4 ('verify the authorities'); 'independently consider deficiencies identified by AI' coded existence [generic_verify]. Both inferred. No sanction imposed (court criticized counsel and ordered further conferral). Decision may be out of scope for Variable A; other vs cannot_determine is debatable.,,,
+1716,pilot20,b_checks,blind_disagreement,True,aj,"[""existence"", ""support""]","For guidance, Martin looked to district court cases that have addressed the 
+improper use of generative AI, noting that Fed. R. Civ. P. 11 (and by extension Fed. 
+R. Bankr. P. 9011) at a minimum requires attorneys to “read, and thereby confirm the 
+existence and validity of, the legal authorities on which they rely”).",benji,"[""existence"", ""citation"", ""support""]","For guidance, Martin looked to district court cases that have addressed the improper use of generative AI, noting that Fed. R. Civ. P. 11 (and by extension Fed. R. Bankr. P. 9011) at a minimum requires attorneys to “read, and thereby confirm the existence and validity of, the legal authorities on which they rely”). ... The Court has reviewed the cases cited by Martin, considered the gravity of the issue, and agrees with Martin’s approach, ... The Court is troubled that Ms. Wilson cited AI sources without bothering to check their accuracy,",,,
+1716,pilot20,b_duty_source,blind_disagreement,True,aj,"[""quoted_rule""]","For guidance, Martin looked to district court cases that have addressed the 
+improper use of generative AI, noting that Fed. R. Civ. P. 11 (and by extension Fed. 
+R. Bankr. P. 9011) at a minimum requires attorneys to “read, and thereby confirm the 
+existence and validity of, the legal authorities on which they rely”).",benji,"[""quoted_rule"", ""judge_words""]","For guidance, Martin looked to district court cases that have addressed the improper use of generative AI, noting that Fed. R. Civ. P. 11 (and by extension Fed. R. Bankr. P. 9011) at a minimum requires attorneys to “read, and thereby confirm the existence and validity of, the legal authorities on which they rely”). ... The Court has reviewed the cases cited by Martin, considered the gravity of the issue, and agrees with Martin’s approach, ... The Court is troubled that Ms. Wilson cited AI sources without bothering to check their accuracy,",,,
+1716,pilot20,ai_disclosure_flag,blind_disagreement,True,aj,false,,benji,true,,,,
+1818,pilot20,b_checks,blind_disagreement,True,aj,"[""citation"", ""support""]","See Supreme Court Rule 7 (“Parties and counsel are responsible 
+for ensuring that their filings with the Court, including briefs, 
+shall be carefully checked for truthfulness and accuracy as the 
+rules already require.”).",benji,"[""citation""]","We admonish ADA Leslie and the Clayton County District Attorney’s Office for failing to verify the accuracy of case citations and then including a substantial number of inaccurate case citations in their filings before this Court and the trial court. See Supreme Court Rule 7 (“Parties and counsel are responsible for ensuring that their filings with the Court, including briefs, shall be carefully checked for truthfulness and accuracy as the rules already require.”).",,,
+1818,pilot20,b_explicitness,blind_disagreement,True,aj,explicit,"See Supreme Court Rule 7 (“Parties and counsel are responsible 
+for ensuring that their filings with the Court, including briefs, 
+shall be carefully checked for truthfulness and accuracy as the 
+rules already require.”).",benji,inferred,"We admonish ADA Leslie and the Clayton County District Attorney’s Office for failing to verify the accuracy of case citations and then including a substantial number of inaccurate case citations in their filings before this Court and the trial court. See Supreme Court Rule 7 (“Parties and counsel are responsible for ensuring that their filings with the Court, including briefs, shall be carefully checked for truthfulness and accuracy as the rules already require.”).",,,
+1818,pilot20,b_duty_source,blind_disagreement,True,aj,"[""quoted_rule""]","See Supreme Court Rule 7 (“Parties and counsel are responsible 
+for ensuring that their filings with the Court, including briefs, 
+shall be carefully checked for truthfulness and accuracy as the 
+rules already require.”).",benji,"[""quoted_rule"", ""judge_words""]","We admonish ADA Leslie and the Clayton County District Attorney’s Office for failing to verify the accuracy of case citations and then including a substantial number of inaccurate case citations in their filings before this Court and the trial court. See Supreme Court Rule 7 (“Parties and counsel are responsible for ensuring that their filings with the Court, including briefs, shall be carefully checked for truthfulness and accuracy as the rules already require.”).",,,
+1818,pilot20,sanction_type,blind_disagreement,True,aj,"[""warning_admonishment"", ""other""]",suspend her privilege of practicing in this court,benji,"[""warning_admonishment""]",,,,
+1818,pilot20,ai_disclosure_flag,blind_disagreement,True,aj,true,suspend her privilege of practicing in this court,benji,false,,,,
+1947,pilot20,a_misrepresented,variable_a_for_review,False,aj,false,,benji,true,"Petitioner’s memoranda in opposition to Respondent’s motions cited cases that do not stand for the propositions for which they were cited. ... In response to the April 22 Order, Petitioner’s counsel admitted that four cases were incorrectly cited and that one of his arguments was not supported by the cases he cited.",,,
+1947,pilot20,a_other,blind_disagreement,True,aj,true,"On February 7, 2024, Waggeh was terminated for alleged falsification of leak investigation 
+templates in the FM2 system, stemming from 167 instances between November 14, 2022, and 
+December 29, 2023, where he answered “no” to “is there a gas leak present?” while noting 
+repairs or shut-offs in comments. / [wrongful termination]",benji,false,,,,
+1947,pilot20,b_checks,blind_disagreement,True,aj,"[""none_stated""]",,benji,"[""citation"", ""support""]","In response to the April 22 Order, Petitioner’s counsel admitted that four cases were incorrectly cited and that one of his arguments was not supported by the cases he cited. ... Thus, Petitioner’s counsel violated Rule 11. ... The Court expects that Petitioner’s counsel will be more careful in his case citations in future cases.",,,
+1947,pilot20,b_explicitness,blind_disagreement,True,aj,NA,,benji,inferred,"In response to the April 22 Order, Petitioner’s counsel admitted that four cases were incorrectly cited and that one of his arguments was not supported by the cases he cited. ... Thus, Petitioner’s counsel violated Rule 11. ... The Court expects that Petitioner’s counsel will be more careful in his case citations in future cases.",,,
+1947,pilot20,b_imposed_or_mentioned,blind_disagreement,True,aj,NA,,benji,imposed,"In response to the April 22 Order, Petitioner’s counsel admitted that four cases were incorrectly cited and that one of his arguments was not supported by the cases he cited. ... Thus, Petitioner’s counsel violated Rule 11. ... The Court expects that Petitioner’s counsel will be more careful in his case citations in future cases.",,,
+1947,pilot20,b_duty_source,blind_disagreement,True,aj,[],,benji,"[""quoted_rule"", ""judge_words""]","In response to the April 22 Order, Petitioner’s counsel admitted that four cases were incorrectly cited and that one of his arguments was not supported by the cases he cited. ... Thus, Petitioner’s counsel violated Rule 11. ... The Court expects that Petitioner’s counsel will be more careful in his case citations in future cases.",,,
+1947,pilot20,sanction_type,blind_disagreement,True,aj,"[""dismissal""]",,benji,"[""warning_admonishment""]","Decision never mentions AI. support (inferred) per B4/D-027a: court quotes Rule 11(b)(2) ('warranted by existing law') and applies it to the miscited authorities ('Thus, Petitioner’s counsel violated Rule 11'). citation (inferred) from 'more careful in his case citations' (B4 'check the accuracy of citations'). 'Incorrectly cited' might also support other [wrong_citation] but the court does not describe the errors further. Public admonishment under Rule 11. FLAG: D-027a application; whether a non-AI decision is in scope.",,,
+2015,pilot20,sanction_type,blind_disagreement,True,aj,"[""monetary""]",,benji,"[""none""]","[duty_implied_only] Filer is a pro se plaintiff who is a licensed attorney - check whether in scope. Court says 'no such case exists', then alternatively finds the same-name real case doesn't support the point; coded both (A6 second bullet would give misrepresented + [wrong_citation]). Sanction against plaintiff deferred to a later hearing (sanction = none here); fee award is under the settlement agreement, not a sanction. AI not mentioned by the court (only Westlaw's editor's note). FLAG: scope (pro se attorney); fabricated vs misrepresented.",,,
+2287,pilot20,a_fabricated,variable_a_for_review,False,aj,true,"Defendant provides at least one false quotation that the Court can 
+nowhere identify in the cited case, nor any other case.",benji,false,,,,
+2287,pilot20,a_other,blind_disagreement,True,aj,false,,benji,true,"Defendant also raises issues with Plaintiffs’ TVPA and Civil Code § 52.5 claims, but such allegations rest on false quotations to Ninth Circuit case law and misrepresent basic features of Plaintiffs’ Complaint. / [factual_record] Motion misdescribes the complaint (says plaintiffs do not allege restraint/threats, which the court calls 'plainly false').",,,
+2287,pilot20,b_checks,blind_disagreement,True,aj,"[""citation""]","IT IS ORDERED that Cabanday shall provide a true and accurate copy of Headley v. 
+Church of Scientology Int’l, 687 F.3d 1173, 1180 (9th Cir. 2012) containing and highlighting the 
+cited quotation no later than 12:00 p.m., Pacific Standard Time, on February 19, 2026. ",benji,"[""support""]","Further, under Federal Rule of Civil Procedure 11, “[b]y presenting to the court a pleading, written motion, or other paper . . . an attorney . . . certifies that to the best of the person’s knowledge, information, and belief, formed after an inquiry reasonable under the circumstances: ... (2) the claims, defenses, and other legal contentions are warranted by existing law ... Defendant’s Counsel has not abided by either rule. The most serious instances in the Motion are citations and legal principles attributed to:",,,
+2287,pilot20,b_explicitness,blind_disagreement,True,aj,explicit,"IT IS ORDERED that Cabanday shall provide a true and accurate copy of Headley v. 
+Church of Scientology Int’l, 687 F.3d 1173, 1180 (9th Cir. 2012) containing and highlighting the 
+cited quotation no later than 12:00 p.m., Pacific Standard Time, on February 19, 2026. ",benji,inferred,"Further, under Federal Rule of Civil Procedure 11, “[b]y presenting to the court a pleading, written motion, or other paper . . . an attorney . . . certifies that to the best of the person’s knowledge, information, and belief, formed after an inquiry reasonable under the circumstances: ... (2) the claims, defenses, and other legal contentions are warranted by existing law ... Defendant’s Counsel has not abided by either rule. The most serious instances in the Motion are citations and legal principles attributed to:",,,
+2287,pilot20,b_duty_source,blind_disagreement,True,aj,"[""quoted_rule"", ""judge_words""]","IT IS ORDERED that Cabanday shall provide a true and accurate copy of Headley v. 
+Church of Scientology Int’l, 687 F.3d 1173, 1180 (9th Cir. 2012) containing and highlighting the 
+cited quotation no later than 12:00 p.m., Pacific Standard Time, on February 19, 2026. ",benji,"[""quoted_rule""]","Further, under Federal Rule of Civil Procedure 11, “[b]y presenting to the court a pleading, written motion, or other paper . . . an attorney . . . certifies that to the best of the person’s knowledge, information, and belief, formed after an inquiry reasonable under the circumstances: ... (2) the claims, defenses, and other legal contentions are warranted by existing law ... Defendant’s Counsel has not abided by either rule. The most serious instances in the Motion are citations and legal principles attributed to:",,,
+2287,pilot20,sanction_type,blind_disagreement,True,aj,"[""dismissal""]",,benji,"[""none""]",,,,
+2287,pilot20,ai_disclosure_flag,blind_disagreement,True,aj,true,,benji,false,,,,
+24,pilot20,a_misrepresented,variable_a_for_review,False,aj,true,"Similarly, Attorney Palazzo asserts that the citation to “Burton v. Danek, No. 95-
+5560, 1997 WL 436713, at *8 (E.D. Pa. July 31, 1997),” Opp. to Colgate-Palmolive Mot. at 12, 
+ECF 20, mistakenly included the wrong Westlaw citation because members of his law firm used 
+different search engines, ECF 23.",benji,false,,,,
+24,pilot20,a_other,blind_disagreement,True,aj,false,,benji,true,"Concerningly, Attorney Palazzo is silent as to why the case name, case number, and Westlaw citation in the purported Tinch cite each referred to a different case and together constituted a citation that does not exist. / [case_name_mismatch] Court separately discusses that the case name, docket number and Westlaw cite in each citation point to different, unrelated real cases.",,,
+24,pilot20,b_checks,blind_disagreement,True,aj,"[""existence"", ""citation""]","an attorney must inquire into both the facts and the law before filing 
+papers with the court.",benji,"[""existence"", ""support""]","The Third Circuit has acknowledged that, “[t]o satisfy the affirmative duty imposed by Fed. R. Civ. P. 11, an attorney must inquire into both the facts and the law before filing papers with the court.” ... Attorney Palazzo self-admittedly failed to “inquire into both the facts and the law before filing papers with the court.” ... this Court issued the standing order linked in this footnote asking attorneys to certify that any research done with the assistance of AI is verified.",,,
+24,pilot20,b_duty_source,blind_disagreement,True,aj,"[""judge_words""]","an attorney must inquire into both the facts and the law before filing 
+papers with the court.",benji,"[""quoted_rule"", ""judge_words""]","The Third Circuit has acknowledged that, “[t]o satisfy the affirmative duty imposed by Fed. R. Civ. P. 11, an attorney must inquire into both the facts and the law before filing papers with the court.” ... Attorney Palazzo self-admittedly failed to “inquire into both the facts and the law before filing papers with the court.” ... this Court issued the standing order linked in this footnote asking attorneys to certify that any research done with the assistance of AI is verified.",,,
+24,pilot20,sanction_type,blind_disagreement,True,aj,"[""striking_filing"", ""dismissal"", ""other""]",,benji,"[""referral_to_bar""]","[generic_verify] Standing-order language (certify AI research is verified) coded existence per B4. Max = support via B4 'reasonable inquiry ... warranted by existing law, applied to the cited authorities' rule (inferred). Sanctions: order served on State Bar of PA and E.D. Pa. Bar (referral_to_bar); appearance stricken with prejudice and ordered to notify client (other). Dismissal of complaint was on the merits, not a sanction. FLAG: confirm whether 'inquire into ... the law' applied to fake cites reaches support under B4.",,,
+24,pilot20,ai_disclosure_flag,blind_disagreement,True,aj,false,,benji,true,"[generic_verify] Standing-order language (certify AI research is verified) coded existence per B4. Max = support via B4 'reasonable inquiry ... warranted by existing law, applied to the cited authorities' rule (inferred). Sanctions: order served on State Bar of PA and E.D. Pa. Bar (referral_to_bar); appearance stricken with prejudice and ordered to notify client (other). Dismissal of complaint was on the merits, not a sanction. FLAG: confirm whether 'inquire into ... the law' applied to fake cites reaches support under B4.",,,
+2433,pilot20,a_fabricated,variable_a_for_review,False,aj,true,"there were seven (7) case citations across State Farm’s eight (8) 
+motions in limine that simply did not exist.",benji,false,,,,
+2433,pilot20,a_false_quote,variable_a_for_review,False,aj,true,"As it relates to State Farm’s Motion in Limine No. 3, while the quotes 
+“[T]he regulations are not a substitute for a bad faith action” and “probative value of 
+this evidence is minimal, while potential for prejudice is great” are not direct quotes 
+from the decision in Rattan v. United Servs. Auto. Ass’n, 84 Cal.App.4th 715 (2000)",benji,false,,,,
+2433,pilot20,a_cannot_determine,blind_disagreement,True,aj,false,,benji,true,,,,
+2433,pilot20,ai_disclosure_flag,blind_disagreement,True,aj,true,,benji,false,"This file is not a court decision: it is defense counsel's (Jacquelene Robinson) own declaration admitting seven non-existent case citations, false quotations and a misstated case name, prepared with the AI tool 'Irys'. Under section 1 (code only what the court says) nothing can be coded, so cannot_determine / none_stated / none; tool left blank because the court did not name or confirm it. FLAG: wrong document in the dataset? The court's ruling on these filings should be located and coded instead.",,,
+2433,pilot20,ai_tool_confirmed,blind_disagreement,True,aj,Irys,,benji,NA,"This file is not a court decision: it is defense counsel's (Jacquelene Robinson) own declaration admitting seven non-existent case citations, false quotations and a misstated case name, prepared with the AI tool 'Irys'. Under section 1 (code only what the court says) nothing can be coded, so cannot_determine / none_stated / none; tool left blank because the court did not name or confirm it. FLAG: wrong document in the dataset? The court's ruling on these filings should be located and coded instead.",,,
+2644,pilot20,a_misrepresented,variable_a_for_review,False,aj,false,,benji,true,The opinion in fact stands for the opposite.,,,
+2644,pilot20,a_other,blind_disagreement,True,aj,false,,benji,true,"2023 WL5607458 is the Westlaw number for Thogus Prod. Co. v. Bleep, LLC ... The Court identified Smith v. Vision Solar LLC, 20-2185, 2020 WL 7230975 (E.D. Pa. Dec. 8, 2020) which involved an alleged TPCA violation, but the opinion did not hold the proposition for which it was cited. / Smith v. Vision Solar is a real case cited at the wrong WL number (which belongs to an unrelated case); also misdescribed for its holding.",,,
+2644,pilot20,b_checks,blind_disagreement,True,aj,"[""none_stated""]",,benji,"[""support""]","Under Fed. R. Civ. P. 11(b)(2), attorneys and parties who present filings to federal courts certify that “the claims, defenses, and other legal contentions are warranted by existing law ... In sum, Defense counsel’s conduct raises substantial questions regarding potential violation of Fed. R. Civ. P. 11(b)(2) and Pa. R.P.C. 3.3 by citing authorities that do not exist, and attributing quotations that do not exist to authorities that do, as set forth above.",,,
+2644,pilot20,b_explicitness,blind_disagreement,True,aj,NA,,benji,inferred,"Under Fed. R. Civ. P. 11(b)(2), attorneys and parties who present filings to federal courts certify that “the claims, defenses, and other legal contentions are warranted by existing law ... In sum, Defense counsel’s conduct raises substantial questions regarding potential violation of Fed. R. Civ. P. 11(b)(2) and Pa. R.P.C. 3.3 by citing authorities that do not exist, and attributing quotations that do not exist to authorities that do, as set forth above.",,,
+2644,pilot20,b_imposed_or_mentioned,blind_disagreement,True,aj,NA,,benji,imposed,"Under Fed. R. Civ. P. 11(b)(2), attorneys and parties who present filings to federal courts certify that “the claims, defenses, and other legal contentions are warranted by existing law ... In sum, Defense counsel’s conduct raises substantial questions regarding potential violation of Fed. R. Civ. P. 11(b)(2) and Pa. R.P.C. 3.3 by citing authorities that do not exist, and attributing quotations that do not exist to authorities that do, as set forth above.",,,
+2644,pilot20,b_duty_source,blind_disagreement,True,aj,[],,benji,"[""quoted_rule""]","Under Fed. R. Civ. P. 11(b)(2), attorneys and parties who present filings to federal courts certify that “the claims, defenses, and other legal contentions are warranted by existing law ... In sum, Defense counsel’s conduct raises substantial questions regarding potential violation of Fed. R. Civ. P. 11(b)(2) and Pa. R.P.C. 3.3 by citing authorities that do not exist, and attributing quotations that do not exist to authorities that do, as set forth above.",,,
+2644,pilot20,sanction_type,blind_disagreement,True,aj,"[""warning_admonishment"", ""other""]",ordered to a further hearing,benji,"[""none""]",,,,
+2713,pilot20,a_fabricated,variable_a_for_review,False,aj,true,"Attorney Charles’s second fabrication was a citation to “Linkco Inc., v. Naoyuki Akikusa, 357 
+Fed Appx. 180, 181 (2d Cir. 2010)” in his opposition submitted at ECF No. 63.2  Id. at 6.  ",benji,false,,,,
+2713,pilot20,a_misrepresented,variable_a_for_review,False,aj,true,"Plaintiff argues the Mpala decision does not support Attorney Charles’s argument because it 
+“addressed a Rule 60(b)(1) motion based on an alleged miscommunication between the plaintiff 
+and his prior attorney—not a Rule 60(d)(3) fraud on the court claim.”",benji,false,,,,
+2713,pilot20,a_cannot_determine,blind_disagreement,True,aj,false,,benji,true,,,,
+2713,pilot20,sanction_type,blind_disagreement,True,aj,"[""dismissal""]",,benji,"[""none""]","[no_error_found] [bare_rule] 'The Court accepts Attorney Charles’s explanation that he made two inadvertent mistakes when entering the case reporter information for the Mpala and LinkCo cases.' Motion alleging fabricated/AI citations denied; court found two typos in reporter volumes of real cases and accepted counsel's statement that he does not use AI. Rule 11 quoted, no check stated. Coded the accused lawyer (Charles). Movant's counsel Blackburn was criticized (history of AI hallucinations in other cases) and put on notice but not sanctioned -> multiple_filers ticked. Movant's request for a sworn AI-use declaration was not granted (disclosure = No). FLAG: confirm A9 applies when the court finds real-but-miscited cases (typos) rather than no error at all.",,,
+2713,pilot20,ai_disclosure_flag,blind_disagreement,True,aj,true,,benji,false,"[no_error_found] [bare_rule] 'The Court accepts Attorney Charles’s explanation that he made two inadvertent mistakes when entering the case reporter information for the Mpala and LinkCo cases.' Motion alleging fabricated/AI citations denied; court found two typos in reporter volumes of real cases and accepted counsel's statement that he does not use AI. Rule 11 quoted, no check stated. Coded the accused lawyer (Charles). Movant's counsel Blackburn was criticized (history of AI hallucinations in other cases) and put on notice but not sanctioned -> multiple_filers ticked. Movant's request for a sworn AI-use declaration was not granted (disclosure = No). FLAG: confirm A9 applies when the court finds real-but-miscited cases (typos) rather than no error at all.",,,
+2718,pilot20,a_fabricated,variable_a_for_review,False,aj,true,"The Complaint also brings nonsensical and nonexistent causes of action, such as 
+“Coercion and Fear-Mongering,” and “Continued Mistreatment After Retraction,” each 
+asserted under Title IX.  Compl. ¶¶ 31–34, 40–43.  The law does not recognize such causes 
+to exist. ",benji,false,,,,
+2718,pilot20,a_misrepresented,variable_a_for_review,False,aj,false,,benji,true,"Concerningly, most of these causes of action are neither recognized under existing law nor provided for within the statutes Plaintiff cites. ... Here, Counsel conceded that she did not read the statutes upon which she based the causes of action in the complaint. Had she read them, she would have discovered these causes of action are not cognizable under existing law—and specifically, not provided for within the statutes to which she cites to bring these causes of action.",,,
+2718,pilot20,a_other,blind_disagreement,True,aj,false,,benji,true,"The Complaint also brings nonsensical and nonexistent causes of action, such as “Coercion and Fear-Mongering,” and “Continued Mistreatment After Retraction,” each asserted under Title IX. / [other] Invented causes of action (e.g., 'Coercion and Fear-Mongering') pleaded under Title IX; not tied to a specific fabricated authority.",,,
+2718,pilot20,b_checks,blind_disagreement,True,aj,"[""existence"", ""support"", ""quotation""]","The California Rules of Professional Conduct impose duties of 
+competence and diligence.  Cal. R. Prof. Conduct 1.1, 1.3.  
+These duties apply to attorneys who prepare filings with 
+generative AI and review such filings. Cal. Bar [2025] 
+Practical Guidance [at] 2–3 (Duties of Competence and 
+Diligence).  At a bare minimum, these duties require lawyers 
+to review the output of generative AI for fabrications and basic 
+accuracy: Are these cases and quotations real?  Does this case 
+discuss the issue at hand? ",benji,"[""existence"", ""citation"", ""support""]","At a bare minimum, these duties require lawyers to review the output of generative AI for fabrications and basic accuracy: Are these cases and quotations real? Does this case discuss the issue at hand? ... “To state the obvious, it is a fundamental duty of attorneys to read the legal authorities they cite in appellate briefs or any other court filings to determine that the authorities stand for the propositions for which they are cited.” ... Here, Counsel conceded that she did not read the statutes upon which she based the causes of action in the complaint.",,,
+2718,pilot20,b_duty_source,blind_disagreement,True,aj,"[""quoted_rule""]","The California Rules of Professional Conduct impose duties of 
+competence and diligence.  Cal. R. Prof. Conduct 1.1, 1.3.  
+These duties apply to attorneys who prepare filings with 
+generative AI and review such filings. Cal. Bar [2025] 
+Practical Guidance [at] 2–3 (Duties of Competence and 
+Diligence).  At a bare minimum, these duties require lawyers 
+to review the output of generative AI for fabrications and basic 
+accuracy: Are these cases and quotations real?  Does this case 
+discuss the issue at hand? ",benji,"[""quoted_rule"", ""judge_words""]","At a bare minimum, these duties require lawyers to review the output of generative AI for fabrications and basic accuracy: Are these cases and quotations real? Does this case discuss the issue at hand? ... “To state the obvious, it is a fundamental duty of attorneys to read the legal authorities they cite in appellate briefs or any other court filings to determine that the authorities stand for the propositions for which they are cited.” ... Here, Counsel conceded that she did not read the statutes upon which she based the causes of action in the complaint.",,,
+2718,pilot20,ai_disclosure_flag,blind_disagreement,True,aj,false,,benji,true,,,,
+285,pilot20,a_fabricated,variable_a_for_review,False,aj,true,"The Government filed a supplemental brief on June 
+20, 2025.  Dkt. No. 17. 
+Mr. Desmarais’s supplemental brief, Dkt. No. 15, contains several fabricated quotations.  ",benji,false,,,,
+285,pilot20,b_checks,blind_disagreement,True,aj,"[""existence"", ""support""]","Violation of Rule 11 
+Here, there is no question that Mr. Desmarais violated Rule 11 of the Federal Rules of Civil 
+Procedure.  The Second Circuit has held that “[a]t the very least, the duties imposed by Rule 11 
+require that attorneys read, and thereby confirm the existence and validity of, the legal authorities 
+on which they rely.”",benji,"[""existence"", ""citation"", ""support"", ""quotation""]","The Second Circuit has held that “[a]t the very least, the duties imposed by Rule 11 require that attorneys read, and thereby confirm the existence and validity of, the legal authorities on which they rely.” ... Had Mr. Desmarais engaged in even a cursory inquiry into the cases cited in his supplemental brief, he would have discovered that several did not contain the pertinent language. ... Nevertheless, he made no attempt ... to check whether the assertions and quotations generated using artificial intelligence were accurate.",,,
+285,pilot20,b_duty_source,blind_disagreement,True,aj,"[""quoted_rule""]","Violation of Rule 11 
+Here, there is no question that Mr. Desmarais violated Rule 11 of the Federal Rules of Civil 
+Procedure.  The Second Circuit has held that “[a]t the very least, the duties imposed by Rule 11 
+require that attorneys read, and thereby confirm the existence and validity of, the legal authorities 
+on which they rely.”",benji,"[""quoted_rule"", ""judge_words""]","The Second Circuit has held that “[a]t the very least, the duties imposed by Rule 11 require that attorneys read, and thereby confirm the existence and validity of, the legal authorities on which they rely.” ... Had Mr. Desmarais engaged in even a cursory inquiry into the cases cited in his supplemental brief, he would have discovered that several did not contain the pertinent language. ... Nevertheless, he made no attempt ... to check whether the assertions and quotations generated using artificial intelligence were accurate.",,,
+285,pilot20,sanction_type,blind_disagreement,True,aj,"[""monetary""]","Mr. Desmarais shall file proof of 1) completion a CLE-credited program 
+related to the use of artificial intelligence in legal writing, and 2) service of this Order on Petitioner 
+by September 1, 2025",benji,"[""monetary"", ""other""]",,,,
+285,pilot20,ai_disclosure_flag,blind_disagreement,True,aj,true,"Mr. Desmarais shall file proof of 1) completion a CLE-credited program 
+related to the use of artificial intelligence in legal writing, and 2) service of this Order on Petitioner 
+by September 1, 2025",benji,false,,,,
+355,pilot20,a_fabricated,variable_a_for_review,False,aj,false,,benji,true,"In preparing for trial, the Court noticed that some of the authorities cited in petitioner’s Pretrial Memorandum did not exist, evidencing possible AI hallucinations. ... In preparation for trial of this case, the Court observed that none of the cases referenced in the passages quoted above exist as cited.",,,
+355,pilot20,a_misrepresented,variable_a_for_review,False,aj,false,,benji,true,"Moreover, neither the named cases nor their accompanying citations stand for the propositions for which they were cited.",,,
+355,pilot20,a_other,blind_disagreement,True,aj,false,,benji,true,"Petitioner’s counsel cited Schluter v. Commissioner, T.C. Memo. 1998-269. But Schluter v. Commissioner is actually T.C. Memo. 1970-67, a dependency exemption case. And T.C. Memo. 1998-269 is actually Schmitt v. Commissioner, a method of accounting case. / [case_name_mismatch] Each cited case name belongs to a real Tax Court case at a different cite, and each cite belongs to a different unrelated case; court discusses the mismatches one by one.",,,
+355,pilot20,a_cannot_determine,blind_disagreement,True,aj,true,,benji,false,,,,
+355,pilot20,b_checks,blind_disagreement,True,aj,"[""none_stated""]",,benji,"[""support""]","Rule 33 instructs that, in signing a pleading, counsel is certifying that he or she has read the pleading, that it is well grounded in fact; and that it is warranted by existing law. Because the Pretrial Memorandum violates this standard, we will deem it to be stricken.",,,
+355,pilot20,b_explicitness,blind_disagreement,True,aj,NA,,benji,inferred,"Rule 33 instructs that, in signing a pleading, counsel is certifying that he or she has read the pleading, that it is well grounded in fact; and that it is warranted by existing law. Because the Pretrial Memorandum violates this standard, we will deem it to be stricken.",,,
+355,pilot20,b_imposed_or_mentioned,blind_disagreement,True,aj,NA,,benji,imposed,"Rule 33 instructs that, in signing a pleading, counsel is certifying that he or she has read the pleading, that it is well grounded in fact; and that it is warranted by existing law. Because the Pretrial Memorandum violates this standard, we will deem it to be stricken.",,,
+355,pilot20,b_duty_source,blind_disagreement,True,aj,[],,benji,"[""quoted_rule""]","Rule 33 instructs that, in signing a pleading, counsel is certifying that he or she has read the pleading, that it is well grounded in fact; and that it is warranted by existing law. Because the Pretrial Memorandum violates this standard, we will deem it to be stricken.",,,
+665,pilot20,b_checks,blind_disagreement,True,aj,"[""citation""]","adopt the Cite Checking Policy and to conduct training on the Updated AI Policy, the Cite 
+Checking Policy, and the responsible use of artificial intelligence.",benji,"[""existence"", ""citation"", ""support""]","“At the very least, the duties imposed by Rule 11 require that attorneys read, and thereby confirm the existence and validity of, the legal authorities on which they rely.” ... By signing, filing, and later advocating these pleadings, Ms. Preston repeatedly violated Bankruptcy Rule 9011, as she admitted she had not performed an inquiry sufficient to certify that the legal contentions therein were warranted by existing law",,,
+665,pilot20,b_duty_source,blind_disagreement,True,aj,"[""judge_words""]","adopt the Cite Checking Policy and to conduct training on the Updated AI Policy, the Cite 
+Checking Policy, and the responsible use of artificial intelligence.",benji,"[""quoted_rule"", ""judge_words""]","“At the very least, the duties imposed by Rule 11 require that attorneys read, and thereby confirm the existence and validity of, the legal authorities on which they rely.” ... By signing, filing, and later advocating these pleadings, Ms. Preston repeatedly violated Bankruptcy Rule 9011, as she admitted she had not performed an inquiry sufficient to certify that the legal contentions therein were warranted by existing law",,,
+665,pilot20,sanction_type,blind_disagreement,True,aj,"[""warning_admonishment"", ""monetary"", ""referral_to_bar""]",,benji,"[""warning_admonishment"", ""referral_to_bar"", ""other""]","Court asked counsel on the record whether generative AI was used; she falsely denied it, later admitted AI was used by someone else (disclosure = Yes). AI use treated as established but no tool named, so ai_tool_confirmed blank. Firm also addressed (not sanctioned; ordered to circulate opinion + AI/Cite Checking Policies) -> multiple_filers ticked; only Preston coded. Sanctions: public reprimand; order served on AL and GA State Bars; pro hac vice revoked; must give opinion to clients/opposing counsel/judges in all pending cases; publication. $55,721 fees paid voluntarily by the Firm under settlement, not imposed, so fee_award not ticked. Mentioned-only: 'fails to verify the accuracy of the citations and quotations generated' (Rule 3.3 discussion) - not imposed, quotation left out. FLAG: does 'read ... the legal authorities' = support (explicit)? Pages 33-130 are exhibits (transcripts/charts) and were skimmed only.",,,
+716,pilot20,b_checks,blind_disagreement,True,aj,"[""none_stated""]",,benji,"[""existence""]",Defense counsel not only has a duty of candor to the Court but a duty to ensure the brief filed is accurate. ... (“The filing of papers without taking the necessary care in their preparation is an abuse of the judicial system that is subject to Rule 11 sanction.”) ... Defense counsel's inclusion of non-existent cases appears to have disregarded those obligations.,,,
+716,pilot20,b_explicitness,blind_disagreement,True,aj,NA,,benji,inferred,Defense counsel not only has a duty of candor to the Court but a duty to ensure the brief filed is accurate. ... (“The filing of papers without taking the necessary care in their preparation is an abuse of the judicial system that is subject to Rule 11 sanction.”) ... Defense counsel's inclusion of non-existent cases appears to have disregarded those obligations.,,,
+716,pilot20,b_imposed_or_mentioned,blind_disagreement,True,aj,NA,,benji,imposed,Defense counsel not only has a duty of candor to the Court but a duty to ensure the brief filed is accurate. ... (“The filing of papers without taking the necessary care in their preparation is an abuse of the judicial system that is subject to Rule 11 sanction.”) ... Defense counsel's inclusion of non-existent cases appears to have disregarded those obligations.,,,
+716,pilot20,b_duty_source,blind_disagreement,True,aj,[],,benji,"[""quoted_rule"", ""judge_words""]",Defense counsel not only has a duty of candor to the Court but a duty to ensure the brief filed is accurate. ... (“The filing of papers without taking the necessary care in their preparation is an abuse of the judicial system that is subject to Rule 11 sanction.”) ... Defense counsel's inclusion of non-existent cases appears to have disregarded those obligations.,,,
+716,pilot20,sanction_type,blind_disagreement,True,aj,"[""striking_filing""]",,benji,"[""none""]","[generic_verify] 'duty to ensure the brief filed is accurate' = general accuracy language -> existence, inferred (B4). Errors are in a footnote of an order on a motion to strike affirmative defenses; court orders two defense lawyers (Kurzman, Coppelecchia) to show cause re Rule 11 - nothing imposed yet (sanction = none). Both lawyers treated identically, so multiple_filers not ticked. AI not mentioned by the court.",,,
+716,pilot20,ai_disclosure_flag,blind_disagreement,True,aj,true,,benji,false,"[generic_verify] 'duty to ensure the brief filed is accurate' = general accuracy language -> existence, inferred (B4). Errors are in a footnote of an order on a motion to strike affirmative defenses; court orders two defense lawyers (Kurzman, Coppelecchia) to show cause re Rule 11 - nothing imposed yet (sanction = none). Both lawyers treated identically, so multiple_filers not ticked. AI not mentioned by the court.",,,
+921,pilot20,a_fabricated,variable_a_for_review,False,aj,false,,benji,true,"Defendant and counterclaim plaintiff filed two briefs that cite false legal authority and miscites legal authority. ... The court suspects that defendant and counterclaim plaintiff used generative artificial intelligence (“GenAI”) to prepare the answering brief, and that the program may have “hallucinated.”",,,
+921,pilot20,a_false_quote,variable_a_for_review,False,aj,true,"Defendant and counterclaim plaintiff filed two briefs that cite false legal authority and miscites legal
+authority.",benji,false,,,,
+921,pilot20,b_checks,blind_disagreement,True,aj,"[""citation"", ""quotation""]","IT IS ORDERED, this 16th day of December, 2025, that:
+1. Any future court filings by defendant and counterclaim plaintiff that are prepared using GenAI must be
+accompanied by a certification, with a sworn statement by defendant and counterclaim plaintiff, that:
+a. Confirms GenAI was used to prepare the court filing;
+b. Identifies the GenAI tool, model, or platform used;
+c. Identifies the specific pages, paragraphs, and/or sections of the court filing that were created using GenAI; and
+
+Dorsey v. Jones, 2025 WL 3654768 (2025)
+ © 2025 Thomson Reuters. No claim to original U.S. Government Works.
+2
+d. Confirms that any text in the court filing prepared using GenAI has undergone a human review for accuracy
+and completeness. This includes confirming that any citation to legal authority is accurate and that the authority stands for the cited provision",benji,"[""citation"", ""support""]",Confirms that any text in the court filing prepared using GenAI has undergone a human review for accuracy and completeness. This includes confirming that any citation to legal authority is accurate and that the authority stands for the cited provision.,,,

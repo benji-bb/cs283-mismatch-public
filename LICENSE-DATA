@@ -1,0 +1,19 @@
+Data licence
+
+The data in this repository that we created (hand-coded labels, model labels,
+agreement and analysis results, figures, and the coding rulebook) are licensed
+under the Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Please cite: AJ Lim and Benji Bhattacharya (2026), "Checking the Wrong Thing?
+How Courts' Prescribed Verification Duties Fit the AI Errors They Find",
+Stanford CS283 project.
+
+Third-party data keep their own terms:
+- The Charlotin AI Hallucination Cases database snapshot
+  (pipeline/data/raw/charlotin/) is licensed CC BY 4.0 by Damien Charlotin
+  (https://www.damiencharlotin.com/hallucinations/); see the attribution in
+  README.md.
+- Court decision texts are not redistributed here. Opinions are public
+  records, but many copies (for example Westlaw or Lexis reproductions) carry
+  third-party rights; the fetch scripts rebuild the texts from their sources.

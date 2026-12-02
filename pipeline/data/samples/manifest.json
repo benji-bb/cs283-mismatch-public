@@ -1,0 +1,241 @@
+{
+ "seed": 20261118,
+ "frame_hash": "98c81bd3acb48cd9958978a1e513ae7553c02ae784d10c73ec7eabcf88741c2e",
+ "frame_n": 546,
+ "frame_path": "data/interim/frame.parquet",
+ "frame_file_sha256": "beeb523b218ab9384dbde3524c5cfd9feff906b83f093f154423047e25c5fc14",
+ "text_status_sha256": "5f814185d6fad7219e7fe4c67ba15d90861782795e677318f5faba22e86dbad2",
+ "snapshot_date": "2026-11-17",
+ "allow_small": false,
+ "pending_text": 0,
+ "strata": "year_bucket x court_system x error_profile (D-017)",
+ "year_buckets": {
+  "2023-24": [
+   2023,
+   2024
+  ],
+  "2025": [
+   2025
+  ],
+  "2026": [
+   2026
+  ]
+ },
+ "sampling_weight": 1.0,
+ "sizes": {
+  "practice": 3,
+  "pilot20": 20,
+  "validation50": 50
+ },
+ "set_hashes": {
+  "practice": "279e25d757261f16b686bba5db3591dfb60bb87bfcfafd428fee8407d7553e54",
+  "pilot20": "e101b93dce5f5e896afdda341942746a9782f17bb56c7d51acf709b62b9393ba",
+  "validation50": "260e60fbebce03d03e4ad27718199aeb15186f2a352981f6208dac4adfcd3b44"
+ },
+ "strata_hashes": {
+  "practice": "ac941ceea68f660549693b01b9043ec9ce3fcc9cd3b54940481c195a188101ba",
+  "pilot20": "0bae1669d982deba4066b76341344b5d71970769af9ba4a877d1a96d1380bb62",
+  "validation50": "b645a659428671000251e77f2ad56ccd7b28f7f1cfc691f53195aa60563584b5"
+ },
+ "allocation": [
+  {
+   "stratum": "2023-24|federal|fabricated_only",
+   "year_bucket": "2023-24",
+   "court_system": "federal",
+   "error_profile": "fabricated_only",
+   "N_frame": 3,
+   "share_frame": 0.0055,
+   "quota_exact": 0.275,
+   "n_alloc": 1,
+   "N_available": 3
+  },
+  {
+   "stratum": "2023-24|federal|misrep_or_false_quote",
+   "year_bucket": "2023-24",
+   "court_system": "federal",
+   "error_profile": "misrep_or_false_quote",
+   "N_frame": 5,
+   "share_frame": 0.0092,
+   "quota_exact": 0.458,
+   "n_alloc": 1,
+   "N_available": 4
+  },
+  {
+   "stratum": "2023-24|federal|none",
+   "year_bucket": "2023-24",
+   "court_system": "federal",
+   "error_profile": "none",
+   "N_frame": 2,
+   "share_frame": 0.0037,
+   "quota_exact": 0.183,
+   "n_alloc": 1,
+   "N_available": 2
+  },
+  {
+   "stratum": "2023-24|state|fabricated_only",
+   "year_bucket": "2023-24",
+   "court_system": "state",
+   "error_profile": "fabricated_only",
+   "N_frame": 1,
+   "share_frame": 0.0018,
+   "quota_exact": 0.092,
+   "n_alloc": 1,
+   "N_available": 1
+  },
+  {
+   "stratum": "2023-24|state|misrep_or_false_quote",
+   "year_bucket": "2023-24",
+   "court_system": "state",
+   "error_profile": "misrep_or_false_quote",
+   "N_frame": 3,
+   "share_frame": 0.0055,
+   "quota_exact": 0.275,
+   "n_alloc": 1,
+   "N_available": 3
+  },
+  {
+   "stratum": "2023-24|state|none",
+   "year_bucket": "2023-24",
+   "court_system": "state",
+   "error_profile": "none",
+   "N_frame": 1,
+   "share_frame": 0.0018,
+   "quota_exact": 0.092,
+   "n_alloc": 1,
+   "N_available": 1
+  },
+  {
+   "stratum": "2025|federal|fabricated_only",
+   "year_bucket": "2025",
+   "court_system": "federal",
+   "error_profile": "fabricated_only",
+   "N_frame": 30,
+   "share_frame": 0.0549,
+   "quota_exact": 2.747,
+   "n_alloc": 2,
+   "N_available": 28
+  },
+  {
+   "stratum": "2025|federal|misrep_or_false_quote",
+   "year_bucket": "2025",
+   "court_system": "federal",
+   "error_profile": "misrep_or_false_quote",
+   "N_frame": 85,
+   "share_frame": 0.1557,
+   "quota_exact": 7.784,
+   "n_alloc": 7,
+   "N_available": 82
+  },
+  {
+   "stratum": "2025|federal|none",
+   "year_bucket": "2025",
+   "court_system": "federal",
+   "error_profile": "none",
+   "N_frame": 4,
+   "share_frame": 0.0073,
+   "quota_exact": 0.366,
+   "n_alloc": 1,
+   "N_available": 4
+  },
+  {
+   "stratum": "2025|state|fabricated_only",
+   "year_bucket": "2025",
+   "court_system": "state",
+   "error_profile": "fabricated_only",
+   "N_frame": 24,
+   "share_frame": 0.044,
+   "quota_exact": 2.198,
+   "n_alloc": 1,
+   "N_available": 23
+  },
+  {
+   "stratum": "2025|state|misrep_or_false_quote",
+   "year_bucket": "2025",
+   "court_system": "state",
+   "error_profile": "misrep_or_false_quote",
+   "N_frame": 33,
+   "share_frame": 0.0604,
+   "quota_exact": 3.022,
+   "n_alloc": 2,
+   "N_available": 32
+  },
+  {
+   "stratum": "2025|state|none",
+   "year_bucket": "2025",
+   "court_system": "state",
+   "error_profile": "none",
+   "N_frame": 2,
+   "share_frame": 0.0037,
+   "quota_exact": 0.183,
+   "n_alloc": 1,
+   "N_available": 2
+  },
+  {
+   "stratum": "2026|federal|fabricated_only",
+   "year_bucket": "2026",
+   "court_system": "federal",
+   "error_profile": "fabricated_only",
+   "N_frame": 74,
+   "share_frame": 0.1355,
+   "quota_exact": 6.777,
+   "n_alloc": 6,
+   "N_available": 72
+  },
+  {
+   "stratum": "2026|federal|misrep_or_false_quote",
+   "year_bucket": "2026",
+   "court_system": "federal",
+   "error_profile": "misrep_or_false_quote",
+   "N_frame": 157,
+   "share_frame": 0.2875,
+   "quota_exact": 14.377,
+   "n_alloc": 13,
+   "N_available": 149
+  },
+  {
+   "stratum": "2026|federal|none",
+   "year_bucket": "2026",
+   "court_system": "federal",
+   "error_profile": "none",
+   "N_frame": 8,
+   "share_frame": 0.0147,
+   "quota_exact": 0.733,
+   "n_alloc": 1,
+   "N_available": 6
+  },
+  {
+   "stratum": "2026|state|fabricated_only",
+   "year_bucket": "2026",
+   "court_system": "state",
+   "error_profile": "fabricated_only",
+   "N_frame": 26,
+   "share_frame": 0.0476,
+   "quota_exact": 2.381,
+   "n_alloc": 2,
+   "N_available": 26
+  },
+  {
+   "stratum": "2026|state|misrep_or_false_quote",
+   "year_bucket": "2026",
+   "court_system": "state",
+   "error_profile": "misrep_or_false_quote",
+   "N_frame": 81,
+   "share_frame": 0.1484,
+   "quota_exact": 7.418,
+   "n_alloc": 7,
+   "N_available": 78
+  },
+  {
+   "stratum": "2026|state|none",
+   "year_bucket": "2026",
+   "court_system": "state",
+   "error_profile": "none",
+   "N_frame": 7,
+   "share_frame": 0.0128,
+   "quota_exact": 0.641,
+   "n_alloc": 1,
+   "N_available": 7
+  }
+ ],
+ "drawn_at_utc": "2026-11-18T19:06:27.389395+00:00"
+}

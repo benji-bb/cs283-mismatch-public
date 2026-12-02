@@ -1,0 +1,17 @@
+[
+  {"decision_id": "9001", "case_name": "Doe v. Example Logistics (SYNTHETIC)", "court_raw": "D. Nowhere (synthetic)",
+   "date": "2025-03-14", "court_level": "trial", "court_category": "federal_trial",
+   "charlotin_fabricated": true, "charlotin_misrepresented": true, "charlotin_false_quote": false, "charlotin_other": false,
+   "items_json": "[{\"type\": \"Fabricated\", \"subtype\": \"Case Law\", \"description\": \"SENTINEL_CHARLOTIN one invented case\"}, {\"type\": \"Misrepresented\", \"subtype\": \"Case Law\", \"description\": \"SENTINEL_CHARLOTIN real case cited for wrong point\"}]",
+   "details": "SENTINEL_CHARLOTIN_DETAILS", "outcome": "SENTINEL_OUTCOME"},
+  {"decision_id": "9002", "case_name": "In re Fictional Holdings (SYNTHETIC)", "court_raw": "Bankr. D. Imaginary (synthetic)",
+   "date": "2025-08-02", "court_level": "trial", "court_category": "bankruptcy",
+   "charlotin_fabricated": false, "charlotin_misrepresented": false, "charlotin_false_quote": true, "charlotin_other": false,
+   "items_json": "[{\"type\": \"False Quotes\", \"subtype\": \"Case Law\", \"description\": \"SENTINEL_CHARLOTIN quotation not in source\"}]",
+   "details": "SENTINEL_CHARLOTIN_DETAILS", "outcome": "SENTINEL_OUTCOME"},
+  {"decision_id": "9003", "case_name": "State v. Placeholder (SYNTHETIC)", "court_raw": "Ct. App. Utopia (synthetic)",
+   "date": "2026-01-20", "court_level": "appellate", "court_category": "state_appellate",
+   "charlotin_fabricated": true, "charlotin_misrepresented": false, "charlotin_false_quote": false, "charlotin_other": true,
+   "items_json": "[{\"type\": \"Fabricated\", \"subtype\": \"Case Law\", \"description\": \"SENTINEL_CHARLOTIN two invented cases\"}, {\"type\": \"Fabricated\", \"subtype\": \"Exhibits & Submissions\", \"description\": \"SENTINEL_CHARLOTIN invented exhibit\"}]",
+   "details": "SENTINEL_CHARLOTIN_DETAILS", "outcome": "SENTINEL_OUTCOME"}
+]
