@@ -216,59 +216,38 @@ def crosstab_matrix(ct: pd.DataFrame) -> pd.DataFrame:
 
 
 def fig2_crosstab(crosstab_csv: Path, out_dir: Path) -> tuple[list[Path], dict[str, Any]]:
+    """How often the prescribed duty would miss the error: for duty-stating decisions with a
+    misrepresented holding, a false quotation, or either, the share whose highest duty stops at
+    a check (existence/citation). One accent colour for that share, grey for the rest."""
     apply_style()
-    m = crosstab_matrix(pd.read_csv(crosstab_csv))
-    duty_cols = ["Check", "Read", "Quote"]
-    for col in duty_cols + ["None stated"]:
-        if col in duty_cols:
-            m[f"{col}_pct"] = m[col] / m["duty_total"]
-    nr = len(m)
-    fig, ax = plt.subplots(figsize=(6.8, 3.2))
-    # x positions: none stated set apart from the duty columns by a gap
-    xs = {"None stated": 0.0, "Check": 1.35, "Read": 2.35, "Quote": 3.35}
-    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("seq_blue", SEQ_RAMP[1:7])
-    yrow = {i: (nr - 1 - i) + (0.25 if i < nr - 1 else 0.0) for i in range(nr)}  # gap before the union row
+    m = crosstab_matrix(pd.read_csv(crosstab_csv)).set_index("row_key")
+    rows = [("misrepresented or false_quote", "Misrepresented holding\nor false quotation"),
+            ("misrepresented", "Misrepresented holding"),
+            ("false_quote", "False quotation")]
+    fig, ax = plt.subplots(figsize=(6.4, 2.0))
     numbers: dict[str, Any] = {}
-    for i, r in m.iterrows():
-        yy = yrow[i]
-        numbers[r["row"]] = {}
-        for col, xx in xs.items():
-            v = int(r[col])
-            if col == "None stated":
-                fc, tc = NEUTRAL_FILL, INK_2
-                txt = f"{v}"
-                numbers[r["row"]][col] = v
-            else:
-                p = float(r[f"{col}_pct"]) if r["duty_total"] else 0.0
-                fc = cmap(p / 0.6 if p < 0.6 else 1.0)
-                tc = "white" if p >= 0.36 else INK
-                txt = f"{v}\n{_pct(p, 0)}"
-                numbers[r["row"]][col] = {"n": v, "row_pct_of_duty_stating": round(100 * p, 1)}
-            ax.add_patch(Rectangle((xx - 0.48, yy - 0.46), 0.96, 0.92, facecolor=fc, edgecolor="white", linewidth=2))
-            ax.text(xx, yy, txt, ha="center", va="center", color=tc, fontsize=8, linespacing=1.15)
-            if col == "Check" and r["row_key"] in MISMATCH_ROWS:
-                ax.add_patch(Rectangle((xx - 0.45, yy - 0.43), 0.90, 0.86, facecolor="none",
-                                       edgecolor=ORANGE, linewidth=2.0, linestyle=(0, (1, 0))))
-        numbers[r["row"]]["duty_stating_total"] = int(r["duty_total"])
-        ax.text(xs["Quote"] + 0.62, yy, f"n = {int(r['duty_total'])}", ha="left", va="center", color=INK_2, fontsize=7.5)
-    ax.set_xlim(-0.55, 4.25)
-    ax.set_ylim(-0.6, nr - 1 + 0.25 + 0.6)
-    ax.set_xticks(list(xs.values()), list(xs.keys()))
-    ax.xaxis.set_ticks_position("top")
-    ax.tick_params(axis="x", length=0, labelcolor=INK, pad=3)
-    ax.set_yticks([yrow[i] for i in range(nr)], m["row"].tolist())
-    for s in ax.spines.values():
-        s.set_visible(False)
-    ax.text(xs["Read"], nr - 1 + 0.25 + 1.05, "Highest prescribed duty (duty-stating decisions)", ha="center",
-            va="bottom", color=INK_2, fontsize=7.5)
-    ax.text(xs["None stated"], nr - 1 + 0.25 + 1.05, "Not in denominator", ha="center", va="bottom",
-            color=INK_2, fontsize=7.5)
-    ax.set_title("Error found by the court × highest verification duty it prescribes", pad=30)
-    fig.text(0.0, -0.02,
-             "Cells: count, and % of the row's duty-stating decisions (n at right). Orange outline: mismatch cells "
-             "(error needs reading, duty stops at a check).\nRows 2–3 overlap (a decision can have both); "
-             "row 4 counts each decision once. Check = existence or citation (citation never coded).",
-             ha="left", va="top", color=INK_2, fontsize=7, transform=ax.transAxes)
+    for k, (key, lab) in enumerate(rows):
+        r = m.loc[key]
+        n, miss = int(r["duty_total"]), int(r["Check"])
+        p = miss / n if n else 0.0
+        y = len(rows) - 1 - k
+        ax.barh(y, 1.0, height=0.62, color=NEUTRAL_FILL, edgecolor="none")
+        ax.barh(y, p, height=0.62, color=ORANGE, edgecolor="none")
+        ax.text(p + 0.015, y, f"{_pct(p, 0)}", ha="left", va="center", fontsize=10, fontweight="bold", color=INK)
+        ax.text(1.02, y, f"{miss} of {n}", ha="left", va="center", fontsize=8, color=INK_2)
+        numbers[lab.replace("\n", " ")] = {"check_only": miss, "duty_stating": n, "pct": round(100 * p, 1)}
+    ax.set_yticks(range(len(rows))[::-1], [lab for _, lab in rows])
+    ax.get_yticklabels()[0].set_fontweight("bold")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(-0.55, len(rows) - 0.45)
+    ax.set_xticks([])
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    ax.set_title("Share of decisions whose stated duty would miss the error found", pad=8, loc="left")
+    ax.annotate("Decisions that state a duty. Orange: the duty stops at a general check (e.g. that cases exist or are accurately "
+                "cited), which would not catch a misrepresented holding or a false quotation.", xy=(0, 0), xycoords="axes fraction",
+                xytext=(0, -10), textcoords="offset points", ha="left", va="top", fontsize=7, color=INK_2, wrap=True)
     return _save(fig, out_dir, "fig2_crosstab"), numbers
 
 

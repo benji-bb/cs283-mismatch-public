@@ -38,69 +38,20 @@
     }
   },
   "fig2_crosstab": {
-    "Fabricated only": {
-      "None stated": 57,
-      "Check": {
-        "n": 30,
-        "row_pct_of_duty_stating": 55.6
-      },
-      "Read": {
-        "n": 22,
-        "row_pct_of_duty_stating": 40.7
-      },
-      "Quote": {
-        "n": 2,
-        "row_pct_of_duty_stating": 3.7
-      },
-      "duty_stating_total": 54
+    "Misrepresented holding or false quotation": {
+      "check_only": 79,
+      "duty_stating": 198,
+      "pct": 39.9
     },
     "Misrepresented holding": {
-      "None stated": 118,
-      "Check": {
-        "n": 62,
-        "row_pct_of_duty_stating": 41.3
-      },
-      "Read": {
-        "n": 68,
-        "row_pct_of_duty_stating": 45.3
-      },
-      "Quote": {
-        "n": 20,
-        "row_pct_of_duty_stating": 13.3
-      },
-      "duty_stating_total": 150
+      "check_only": 62,
+      "duty_stating": 150,
+      "pct": 41.3
     },
     "False quotation": {
-      "None stated": 101,
-      "Check": {
-        "n": 51,
-        "row_pct_of_duty_stating": 35.7
-      },
-      "Read": {
-        "n": 63,
-        "row_pct_of_duty_stating": 44.1
-      },
-      "Quote": {
-        "n": 29,
-        "row_pct_of_duty_stating": 20.3
-      },
-      "duty_stating_total": 143
-    },
-    "Misrepresented or false quote": {
-      "None stated": 160,
-      "Check": {
-        "n": 79,
-        "row_pct_of_duty_stating": 39.9
-      },
-      "Read": {
-        "n": 88,
-        "row_pct_of_duty_stating": 44.4
-      },
-      "Quote": {
-        "n": 31,
-        "row_pct_of_duty_stating": 15.7
-      },
-      "duty_stating_total": 198
+      "check_only": 51,
+      "duty_stating": 143,
+      "pct": 35.7
     }
   },
   "fig3_rates": {
