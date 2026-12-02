@@ -73,6 +73,24 @@
       "k": 3,
       "n": 19
     },
+    "Trial courts": {
+      "rate_pct": 28.3,
+      "ci_pct": [
+        22.4,
+        35.0
+      ],
+      "k": 54,
+      "n": 191
+    },
+    "Appellate courts": {
+      "rate_pct": 32.3,
+      "ci_pct": [
+        22.2,
+        44.4
+      ],
+      "k": 21,
+      "n": 65
+    },
     "Courts present in both 2025 and 2026": {
       "rate_pct": 27.2,
       "ci_pct": [
@@ -82,10 +100,33 @@
       "k": 43,
       "n": 158
     },
-    "_note_range_pct": [
-      28.3,
-      32.3
-    ]
+    "Excluding unconfirmed duty evidence": {
+      "rate_pct": 28.9,
+      "ci_pct": [
+        23.8,
+        34.7
+      ],
+      "k": 77,
+      "n": 266
+    },
+    "Excluding derivative decisions": {
+      "rate_pct": 29.9,
+      "ci_pct": [
+        24.7,
+        35.7
+      ],
+      "k": 79,
+      "n": 264
+    },
+    "Excluding mixed-party decisions": {
+      "rate_pct": 29.4,
+      "ci_pct": [
+        24.3,
+        35.2
+      ],
+      "k": 78,
+      "n": 265
+    }
   },
   "fig4_trend": {
     "2023H1": {

@@ -258,19 +258,16 @@ RATE_GROUPS: list[tuple[str, list[tuple[str, str]]]] = [
     ("", [("main", "All decisions that state a duty")]),
     ("", [
         ("hand-coded only", "Hand-coded decisions only"),
+        ("trial courts", "Trial courts"),
+        ("appellate courts", "Appellate courts"),
         ("courts present throughout", "Courts present in both 2025 and 2026"),
+        ("excluding LLM labels with unresolved Variable B evidence", "Excluding unconfirmed duty evidence"),
+        ("excluding derivative decisions ([derivative_decision], D-036)", "Excluding derivative decisions"),
+        ("stretch: mixed-party rows excluded", "Excluding mixed-party decisions"),
     ]),
 ]
-#: Robustness rows summarised in one note under Figure 3 (they stay close to the main rate).
-RATE_NOTE_ROWS: tuple[str, ...] = (
-    "trial courts",
-    "appellate courts",
-    "excluding LLM labels with unresolved Variable B evidence",
-    "excluding derivative decisions ([derivative_decision], D-036)",
-    "stretch: mixed-party rows excluded",
-    "mentioned duties count as duties (raw B)",
-    "Charlotin 'Alleged' rows excluded",
-)
+#: Subset checks that drop no decisions are mentioned in the note instead of drawn.
+RATE_NOTE_ROWS: tuple[str, ...] = ("Charlotin 'Alleged' rows excluded",)
 
 
 def fig3_rates(robustness_csv: Path, out_dir: Path) -> tuple[list[Path], dict[str, Any]]:
@@ -337,12 +334,11 @@ def fig3_rates(robustness_csv: Path, out_dir: Path) -> tuple[list[Path], dict[st
     ax.set_xlabel("Mismatch rate")
     ax.spines["left"].set_visible(False)
     ax.set_title("Mismatch rate, with robustness checks", pad=10)
-    other = [float(rb.loc[k, "rate"]) for k in RATE_NOTE_ROWS if k in rb.index and pd.notna(rb.loc[k, "rate"])]
     note = "Lines: 95% confidence intervals. Vertical line: main estimate."
-    if other:
-        note += (f" Seven further checks (trial or appellate courts only; dropping uncertain or derivative "
-                 f"decisions) give {_pct(min(other))}\u2013{_pct(max(other))}.")
-    numbers["_note_range_pct"] = [round(100 * min(other), 1), round(100 * max(other), 1)] if other else None
+    same = [k for k in RATE_NOTE_ROWS if k in rb.index and "main" in rb.index
+            and int(rb.loc[k, "n"]) == int(rb.loc["main", "n"])]
+    if same:
+        note += " Excluding decisions Charlotin marks \u201cAlleged\u201d drops none, so it equals the main rate."
     # fixed distance below the axis (points), so the note never meets the x-axis label
     ax.annotate(note, xy=(0, 0), xycoords="axes fraction", xytext=(0, -34), textcoords="offset points",
                 ha="left", va="top", color=INK_2, fontsize=7, wrap=True)
