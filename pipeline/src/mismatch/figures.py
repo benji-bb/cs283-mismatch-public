@@ -122,60 +122,68 @@ def flow_steps(attrition: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+#: Short box labels and removal reasons for the compact left-to-right layout.
+FLOW_SHORT = {
+    "snapshot": ("Charlotin\nsnapshot", ""),
+    "1_us": ("US\ncourt", "not a\nUS court"),
+    "2_lawyer": ("Lawyer\nis a party", "no lawyer\namong parties"),
+    "3_court_scope": ("Judicial\nbody", "agency or\nbar body"),
+    "4_text_retrievable": ("Text\nretrieved", "no\ntext"),
+    "4b_english_text": ("English\ntext", "not\nEnglish"),
+    "coded": ("Coded", "practice\nset"),
+    "in_scope": ("In\nscope", "not about\na filing"),
+    "states_duty": ("States\na duty", "no duty\nstated"),
+}
+
+
 def fig1_flow(attrition_csv: Path, out_dir: Path) -> tuple[list[Path], dict[str, Any]]:
-    """Vertical flow chart: one box per step (label + n), arrows down the main column and a
-    muted side branch at each arrow giving the number removed and why. Drawn in inch
-    coordinates on a canvas that saves at just under 6.5 in wide, so the font sizes are
-    true print sizes at 6.5 in (8 pt minimum)."""
+    """Left-to-right flow chart: one box per step (label + n) joined by arrows, with the
+    number removed at each step hanging below its arrow. Drawn in inch coordinates on a
+    canvas just under 6.5 in wide, so font sizes are true print sizes at 6.5 in. The two
+    analysis populations (in scope; states a duty) are highlighted."""
     apply_style()
     steps = flow_steps(pd.read_csv(attrition_csv))
-    W = 6.38                                       # +0.05 in tight-bbox padding each side = 6.48 in
-    box_h, hi_h, gap = 0.27, 0.44, 0.30           # main box, highlighted box, vertical gap (in)
-    mx0, mw = 0.05, 2.75                           # main column left edge and width
-    sx0 = mx0 + mw + 0.38                          # side-branch box left edge
-    sw, sh = W - sx0 - 0.05, 0.22                  # side-branch box width and height
-    cx = mx0 + mw / 2
-    heights = [hi_h if s in FLOW_NOTES else box_h for s in steps["step"]]
-    title_h = 0.30
-    H = title_h + sum(heights) + gap * (len(steps) - 1) + 0.04
+    n = len(steps)
+    W = 6.38
+    gap = 0.17                                        # horizontal gap between boxes (arrow length)
+    bw = (W - 0.10 - gap * (n - 1)) / n               # box width
+    bh, title_h, drop, rh = 0.50, 0.26, 0.20, 0.36    # box height, title, arrow drop, removal box height
+    H = title_h + bh + drop + rh + 0.06
     fig = plt.figure(figsize=(W, H))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, W)
     ax.set_ylim(0, H)
     ax.axis("off")
-    fig.text(mx0 / W, 1 - 0.04 / H, "Sample flow: Charlotin snapshot to analysed decisions",
-             ha="left", va="top", fontsize=9.5, fontweight="bold", color=INK)
-
-    pad = 0.09
-    arrow_kw = dict(arrowstyle="-|>,head_length=0.35,head_width=0.18", color=INK_2, lw=0.8,
-                    shrinkA=0, shrinkB=0, mutation_scale=10)
-    top = H - title_h
-    prev_bottom = None
-    for h, (_, r) in zip(heights, steps.iterrows()):
+    fig.text(0.05 / W, 1 - 0.03 / H, "Sample flow: Charlotin snapshot to analysed decisions",
+             ha="left", va="top", fontsize=9, fontweight="bold", color=INK)
+    arrow_kw = dict(arrowstyle="-|>,head_length=0.3,head_width=0.15", color=INK_2, lw=0.8,
+                    shrinkA=0, shrinkB=0, mutation_scale=9)
+    y_top = H - title_h
+    y0 = y_top - bh
+    prev_right = None
+    for k, (_, r) in enumerate(steps.iterrows()):
+        x0 = 0.05 + k * (bw + gap)
         hi = r["step"] in FLOW_NOTES
-        y0 = top - h
-        ax.add_patch(FancyBboxPatch((mx0, y0), mw, h, boxstyle="round,pad=0,rounding_size=0.04",
+        ax.add_patch(FancyBboxPatch((x0, y0), bw, bh, boxstyle="round,pad=0,rounding_size=0.04",
                                     facecolor=SEQ_RAMP[1] if hi else "white",
                                     edgecolor=BLUE if hi else AXIS, linewidth=1.2 if hi else 0.8))
-        ty = top - 0.135
-        ax.text(mx0 + pad, ty, r["label"], ha="left", va="center", fontsize=8.5,
-                fontweight="bold" if hi else "normal", color=INK)
-        ax.text(mx0 + mw - pad, ty, f"n = {r['n']:,}", ha="right", va="center", fontsize=8.5,
+        label, reason = FLOW_SHORT.get(r["step"], (r["label"], r["reason"]))
+        ax.text(x0 + bw / 2, y0 + bh * 0.64, label, ha="center", va="center", fontsize=7,
+                color=INK, linespacing=1.05, fontweight="bold" if hi else "normal")
+        ax.text(x0 + bw / 2, y0 + bh * 0.17, f"{r['n']:,}", ha="center", va="center", fontsize=7.5,
                 fontweight="bold", color=INK)
-        if hi:
-            ax.text(mx0 + pad, top - 0.32, FLOW_NOTES[r["step"]], ha="left", va="center",
-                    fontsize=8, color=INK_2)
-        if prev_bottom is not None:
-            ax.add_patch(FancyArrowPatch((cx, prev_bottom), (cx, top), **arrow_kw))
-            ym = (prev_bottom + top) / 2
-            ax.add_patch(FancyArrowPatch((cx, ym), (sx0, ym), **arrow_kw))
-            ax.add_patch(FancyBboxPatch((sx0, ym - sh / 2), sw, sh,
-                                        boxstyle="round,pad=0,rounding_size=0.04",
+        if prev_right is not None:
+            ym = y0 + bh / 2
+            ax.add_patch(FancyArrowPatch((prev_right, ym), (x0, ym), **arrow_kw))
+            xm = (prev_right + x0) / 2
+            ax.add_patch(FancyArrowPatch((xm, ym), (xm, y0 - drop), **arrow_kw))
+            rw = bw + gap - 0.04
+            ax.add_patch(FancyBboxPatch((xm - rw / 2, y0 - drop - rh), rw, rh,
+                                        boxstyle="round,pad=0,rounding_size=0.03",
                                         facecolor=NEUTRAL_FILL, edgecolor="none"))
-            ax.text(sx0 + 0.07, ym, f"−{int(r['removed']):,}  {r['reason']}", ha="left",
-                    va="center", fontsize=8, color=INK_2)
-        prev_bottom = y0
-        top = y0 - gap
+            ax.text(xm, y0 - drop - rh / 2, f"\u2212{int(r['removed']):,}\n{reason}", ha="center", va="center",
+                    fontsize=6.5, color=INK_2, linespacing=1.05)
+        prev_right = x0 + bw
     numbers = {r["label"]: {"n": int(r["n"]), "removed": None if pd.isna(r["removed"]) else int(r["removed"])}
                for _, r in steps.iterrows()}
     return _save(fig, out_dir, "fig1_flow"), numbers
