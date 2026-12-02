@@ -276,22 +276,22 @@ def fig2_crosstab(crosstab_csv: Path, out_dir: Path) -> tuple[list[Path], dict[s
 # Figure 3: forest plot of rates
 # ---------------------------------------------------------------------------
 RATE_GROUPS: list[tuple[str, list[tuple[str, str]]]] = [
-    ("Headline", [
+    ("", [
         ("main", "All decisions that state a duty"),
-        ("restricted", "Decisions with a misrepresented holding or false quote"),
+        ("restricted", "Those with a misrepresented holding or false quote"),
     ]),
-    ("Same definition, subsets", [
+    ("", [
         ("hand-coded only", "Hand-coded decisions only"),
-        ("trial courts", "Trial courts"),
-        ("appellate courts", "Appellate courts"),
         ("courts present throughout", "Courts present in both 2025 and 2026"),
     ]),
-    ("If no stated duty counts as a mismatch", [
-        ("stretch: none_stated as mismatch", "All in-scope decisions"),
+    ("", [
+        ("stretch: none_stated as mismatch", "If no stated duty counts as a mismatch"),
     ]),
 ]
-#: Robustness rows that barely move the main rate; summarised in one note under Figure 3.
+#: Robustness rows summarised in one note under Figure 3 (they stay close to the main rate).
 RATE_NOTE_ROWS: tuple[str, ...] = (
+    "trial courts",
+    "appellate courts",
     "excluding LLM labels with unresolved Variable B evidence",
     "excluding derivative decisions ([derivative_decision], D-036)",
     "stretch: mixed-party rows excluded",
@@ -310,7 +310,8 @@ def fig3_rates(robustness_csv: Path, out_dir: Path) -> tuple[list[Path], dict[st
         skipped += [k for k, _ in items if k in rb.index and (pd.isna(rb.loc[k, "rate"]) or rb.loc[k, "n"] == 0)]
         if not present:
             continue
-        rows.append({"header": gname, "group": gi})
+        if gname:
+            rows.append({"header": gname, "group": gi})
         for k, lab in present:
             r = rb.loc[k]
             rows.append({"key": k, "label": lab, "group": gi, "rate": float(r["rate"]), "lo": float(r["ci_low"]),
@@ -364,10 +365,12 @@ def fig3_rates(robustness_csv: Path, out_dir: Path) -> tuple[list[Path], dict[st
     other = [float(rb.loc[k, "rate"]) for k in RATE_NOTE_ROWS if k in rb.index and pd.notna(rb.loc[k, "rate"])]
     note = "Lines: 95% confidence intervals. Vertical line: main estimate."
     if other:
-        note += (f" Five further checks (e.g. dropping decisions with unconfirmed evidence) give "
-                 f"{_pct(min(other))}\u2013{_pct(max(other))}.")
+        note += (f" Seven further checks (trial or appellate courts only; dropping uncertain or derivative "
+                 f"decisions) give {_pct(min(other))}\u2013{_pct(max(other))}.")
     numbers["_note_range_pct"] = [round(100 * min(other), 1), round(100 * max(other), 1)] if other else None
-    fig.text(0.0, -0.17, note, ha="left", va="top", color=INK_2, fontsize=7, transform=ax.transAxes, wrap=True)
+    # fixed distance below the axis (points), so the note never meets the x-axis label
+    ax.annotate(note, xy=(0, 0), xycoords="axes fraction", xytext=(0, -34), textcoords="offset points",
+                ha="left", va="top", color=INK_2, fontsize=7, wrap=True)
     return _save(fig, out_dir, "fig3_rates"), numbers
 
 

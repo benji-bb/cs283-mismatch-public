@@ -113,7 +113,7 @@
       "k": 79,
       "n": 268
     },
-    "Decisions with a misrepresented holding or false quote": {
+    "Those with a misrepresented holding or false quote": {
       "rate_pct": 39.9,
       "ci_pct": [
         33.3,
@@ -131,24 +131,6 @@
       "k": 3,
       "n": 19
     },
-    "Trial courts": {
-      "rate_pct": 28.3,
-      "ci_pct": [
-        22.4,
-        35.0
-      ],
-      "k": 54,
-      "n": 191
-    },
-    "Appellate courts": {
-      "rate_pct": 32.3,
-      "ci_pct": [
-        22.2,
-        44.4
-      ],
-      "k": 21,
-      "n": 65
-    },
     "Courts present in both 2025 and 2026": {
       "rate_pct": 27.2,
       "ci_pct": [
@@ -158,7 +140,7 @@
       "k": 43,
       "n": 158
     },
-    "All in-scope decisions": {
+    "If no stated duty counts as a mismatch": {
       "rate_pct": 64.3,
       "ci_pct": [
         60.1,
@@ -168,8 +150,8 @@
       "n": 529
     },
     "_note_range_pct": [
-      28.9,
-      29.9
+      28.3,
+      32.3
     ]
   },
   "fig4_trend": {
