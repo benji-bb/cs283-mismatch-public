@@ -255,16 +255,10 @@ def fig2_crosstab(crosstab_csv: Path, out_dir: Path) -> tuple[list[Path], dict[s
 # Figure 3: forest plot of rates
 # ---------------------------------------------------------------------------
 RATE_GROUPS: list[tuple[str, list[tuple[str, str]]]] = [
-    ("", [
-        ("main", "All decisions that state a duty"),
-        ("restricted", "Those with a misrepresented holding or false quote"),
-    ]),
+    ("", [("main", "All decisions that state a duty")]),
     ("", [
         ("hand-coded only", "Hand-coded decisions only"),
         ("courts present throughout", "Courts present in both 2025 and 2026"),
-    ]),
-    ("", [
-        ("stretch: none_stated as mismatch", "If no stated duty counts as a mismatch"),
     ]),
 ]
 #: Robustness rows summarised in one note under Figure 3 (they stay close to the main rate).
@@ -306,7 +300,9 @@ def fig3_rates(robustness_csv: Path, out_dir: Path) -> tuple[list[Path], dict[st
     ax.grid(axis="x", zorder=0)
     ax.set_axisbelow(True)
     labels, numbers = [], {}
-    last_group = len(RATE_GROUPS) - 1
+    # the orange "different denominator" style applies only if a no-duty-as-mismatch row is shown
+    last_group = next((gi for gi, (_, items) in enumerate(RATE_GROUPS)
+                       if any(k.startswith("stretch: none_stated") for k, _ in items)), -1)
     for yi, r in zip(y, rows):
         if "header" in r:
             labels.append(r["header"])
@@ -335,7 +331,7 @@ def fig3_rates(robustness_csv: Path, out_dir: Path) -> tuple[list[Path], dict[st
     hdr_last = [yi for yi, r in zip(y, rows) if r.get("header") and r["group"] == last_group]
     if hdr_last:
         ax.axhline(hdr_last[0] + 0.5, color=AXIS, linewidth=0.6)
-    ax.set_xlim(0, 0.8)
+    ax.set_xlim(0, 0.5)
     ax.set_ylim(-0.7, nrow - 0.3)
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     ax.set_xlabel("Mismatch rate")

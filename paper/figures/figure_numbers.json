@@ -64,15 +64,6 @@
       "k": 79,
       "n": 268
     },
-    "Those with a misrepresented holding or false quote": {
-      "rate_pct": 39.9,
-      "ci_pct": [
-        33.3,
-        46.8
-      ],
-      "k": 79,
-      "n": 198
-    },
     "Hand-coded decisions only": {
       "rate_pct": 15.8,
       "ci_pct": [
@@ -90,15 +81,6 @@
       ],
       "k": 43,
       "n": 158
-    },
-    "If no stated duty counts as a mismatch": {
-      "rate_pct": 64.3,
-      "ci_pct": [
-        60.1,
-        68.2
-      ],
-      "k": 340,
-      "n": 529
     },
     "_note_range_pct": [
       28.3,
