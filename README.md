@@ -57,8 +57,8 @@ These steps reproduce `pipeline/results/analysis/*` and `paper/figures/*` byte f
 | Table 1, human columns (pilot20 calibration; validation30 κ: B 0.51, fabricated 0.60, misrepresented 0.73, false quote 0.80) | `make agreement SET=pilot20`, `make agreement SET=validation30` | `results/agreement/<set>/gate_table.csv`, `report.md` |
 | Table 1, model columns (re-gate κ: B 0.75, fabricated 0.77, misrepresented 0.86, false quote 0.73; PASS) | `make llm-gate RUN=<run id>` | `results/llm_vs_gold/<run id>/gate.csv`, `gate.json` |
 | Figure 1 (sample flow) | `make figures` | `paper/figures/fig1_flow.{png,pdf}` (from `results/analysis/attrition.csv`) |
-| Figure 2 (error × duty crosstab) | `make figures` | `paper/figures/fig2_crosstab.{png,pdf}` (from `results/analysis/crosstab.csv`) |
-| Figure 3 (rates and robustness) | `make figures` | `paper/figures/fig3_rates.{png,pdf}` (from `results/analysis/robustness.csv`) |
+| Figure 2 (share of duty-stating decisions whose duty would miss the error found) | `make figures` | `paper/figures/fig2_crosstab.{png,pdf}` (from `results/analysis/crosstab.csv`) |
+| Figure 3 (main mismatch rate and subset robustness checks) | `make figures` | `paper/figures/fig3_rates.{png,pdf}` (from `results/analysis/robustness.csv`) |
 | Figure 4 (trend) | `make figures` | `paper/figures/fig4_trend.{png,pdf}` (from `results/analysis/trend.csv`) |
 | Figure 5 (agreement by round) | `make figures` | `paper/figures/fig5_agreement.{png,pdf}` (from the four gate tables above) |
 | LLM cost, $11.35 in total | logged by the paid steps | `results/llm_spend.csv` |

@@ -70,7 +70,7 @@ make analysis                     # scripts/14_analysis.py --stretch; writes res
 make figures                      # scripts/15_figures.py; writes ../paper/figures/fig1..fig5 (.png, .pdf) and figure_numbers.json
 ```
 
-`make analysis` rebuilds the analysis table from the committed gold sets and the published label table, then writes every result; `--stretch` adds the none-as-mismatch, catch-matrix, strict/lenient and mixed-party rows of Figure 3. Verified from a fresh clone on December 1, 2026: `make analysis` and `make figures` reproduce the committed outputs exactly.
+`make analysis` rebuilds the analysis table from the committed gold sets and the published label table, then writes every result; `--stretch` adds the none-as-mismatch, catch-matrix, strict/lenient and mixed-party rows of `results/analysis/robustness.csv` (Figure 3 shows the main rate and the subset checks). Verified from a fresh clone on December 1, 2026: `make analysis` and `make figures` reproduce the committed outputs exactly.
 
 **B. Full chain, in the order we ran it** (paid steps marked $; each needs `APPROVE=<usd>` and a key):
 
@@ -116,10 +116,10 @@ Two notes. (1) `make reconcile SET=…` runs `scripts/09_reconcile.py --a-by-dis
 | 15 | Label table (515 decisions); flagged review (4) | `make flag-review RUN="<full id> <pilot20 id>"` | `scripts/13_flag_for_review.py` | `llm_runs/full_…/llm_labels.parquet`, `data/samples/flagged_review.csv` | no |
 | 16 | Flagged-review agreement and gold | `make code SET=flagged_review`; `make agreement SET=flagged_review`; `make reconcile SET=flagged_review` | `scripts/08_agreement.py`, `scripts/09_reconcile.py` | `results/agreement/flagged_review/report.md`, `data/processed/gold_flagged_review.parquet` | no |
 | 17 | Figure 1, coding steps; n by source (§4.1) | `make analysis` | `scripts/14_analysis.py` | `results/analysis/attrition.csv`, `results.json` (`n_by_source`), `data/processed/analysis_table.parquet` | no |
-| 18 | Figure 2 and §4.3 (error × duty crosstab) | same | same | `results/analysis/crosstab.csv`, `figures/crosstab.png` | no |
+| 18 | Figure 2 and §4.3 (error × duty distribution; Figure 2 shows the check-only share by error type) | same | same | `results/analysis/crosstab.csv`, `figures/crosstab.png` | no |
 | 19 | §4.4 (main and restricted rates) | same | same | `results/analysis/results.json`, `summary.md`, `figures/rates.png` | no |
 | 20 | §4.6 and Figure 4 (trend shares and logit) | same | same | `results/analysis/trend.csv`, `trend_courts_present.csv`, `regression.csv`, `figures/trend.png` | no |
 | 21 | §4.5 and Figure 3 (robustness) | same (`--stretch` needed for the stretch rows) | same | `results/analysis/robustness.csv` | no |
 | 22 | `[duty_implied_only]` and `[derivative_decision]` counts | same | same | `results/analysis/summary.md`, `results.json` | no |
-| 23 | Figures 1–5 (flow, crosstab, rates, trend, agreement) | `make figures` | `scripts/15_figures.py` (reads `results/analysis/*.csv`, `results.json` and the agreement gate tables) | `../paper/figures/fig1_flow`, `fig2_crosstab`, `fig3_rates`, `fig4_trend`, `fig5_agreement` (`.png` 300 dpi and `.pdf`); `figure_numbers.json` | no |
+| 23 | Figures 1–5 (flow, check-only share by error type, robustness, trend, agreement) | `make figures` | `scripts/15_figures.py` (reads `results/analysis/*.csv`, `results.json` and the agreement gate tables) | `../paper/figures/fig1_flow`, `fig2_crosstab`, `fig3_rates`, `fig4_trend`, `fig5_agreement` (`.png` 300 dpi and `.pdf`); `figure_numbers.json` | no |
 | 24 | Pilot diagnosis; design decisions and deviations | – (documented, non-code source) | – | `docs/design_decisions.md` (D-001 to D-053) | – |
