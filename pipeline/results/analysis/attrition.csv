@@ -2,7 +2,7 @@ step,rule,n_in,n_removed,n_out,reason
 1_us,country column contains the configured US value (';'-separated tokens),2306,740,1566,decision not from a US court
 2_lawyer,any listed party is a configured lawyer role (exact token match; D-014),1566,945,621,no lawyer among listed parties
 3_court_scope,court_system not in filters.exclude_court_systems (D-012),621,17,604,"non-judicial body (agency, arbitration or bar discipline), out of scope [non_judicial: 17]"
-4_text_retrievable,decision text fetched and extracted with quality_flag in sampling.readable_flags,604,56,548,no decision text: source is a web page/blog (no CourtListener token): 41; no decision text: no source link (no CourtListener token): 15
+4_text_retrievable,decision text fetched and extracted with quality_flag in sampling.readable_flags,604,56,548,no decision text: source is a web page/blog: 41; no decision text: no source link: 15
 4b_english_text,removes low-quality texts whose rules include likely_non_english (English vs Spanish stopword check; D-029c),548,2,546,low-quality text whose rules include likely_non_english (stopword check; D-029c): 2
 coded,decision has final labels in the analysis table,546,3,543,"not (yet) coded, or text not retrievable (see earlier steps)"
 in_scope,not excluded under rulebook S1 (a court ruling about errors in a lawyer's filing; D-045),543,14,529,not a court ruling about a lawyer's filing (gold: both coders; LLM: its S1 answer)

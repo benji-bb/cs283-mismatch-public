@@ -26,7 +26,8 @@ Texts below 400 characters per page or with a non-dictionary-token share above 0
 - **D-029a** Sample files show coders only non-Charlotin metadata. Strata, which encode Charlotin's error profile, are kept in separate files the coding app refuses to open, keeping Step 1 blind to Charlotin.
 - **D-029c** Non-English detection compares Spanish and English stopword shares on texts of at least 200 tokens, with its own attrition row (`4b_english_text`).
 - **D-029d** The number of texts rated `low` by the characters-per-page rule alone is reported.
-- **D-029b, D-029e, D-029f** Reproducibility and fetching safeguards: top-up draws take an explicit batch number; failed HTTP responses are never cached; CourtListener's maintenance window is respected.
+- **D-029b, D-029e** Reproducibility and fetching safeguards: top-up draws take an explicit batch number; failed HTTP responses are never cached.
+- **D-029f** Removed. It covered the maintenance window of an optional CourtListener API fallback, which was never used (no token, no API request) and has been deleted from the pipeline. Generic per-host blackout support remains in `http.py`.
 
 ## Sampling
 

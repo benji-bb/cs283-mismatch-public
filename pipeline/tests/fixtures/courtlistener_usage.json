@@ -1,5 +1,0 @@
-{"current_usage": [
-  {"scope": "user", "rate": "5/min", "used": 2, "limit": 5, "remaining": 3, "window_seconds": 60, "reset_at": "2026-08-07T14:32:40+00:00", "blocked": false},
-  {"scope": "user", "rate": "50/hour", "used": 18, "limit": 50, "remaining": 32, "window_seconds": 3600, "reset_at": "2026-08-07T14:41:26+00:00", "blocked": false},
-  {"scope": "user", "rate": "125/day", "used": 63, "limit": 125, "remaining": 62, "window_seconds": 86400, "reset_at": "2026-08-07T15:03:52+00:00", "blocked": false}],
- "historical_usage": {"2026-08-07": 41, "total": 124}, "membership": null}

@@ -35,7 +35,7 @@ NEUTRAL_FILL = "#efefef"
 SEQ_RAMP = ["#ffffff", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 
 THRESHOLD = 0.7
-FIGURE_NAMES = ("fig1_flow", "fig2_crosstab", "fig3_rates", "fig4_trend", "fig5_agreement")
+FIGURE_NAMES = ("fig1_flow", "fig3_missed_errors", "fig4_robustness", "fig5_trend", "fig2_agreement")
 
 
 def apply_style() -> None:
@@ -215,7 +215,7 @@ def crosstab_matrix(ct: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
-def fig2_crosstab(crosstab_csv: Path, out_dir: Path) -> tuple[list[Path], dict[str, Any]]:
+def fig3_missed_errors(crosstab_csv: Path, out_dir: Path) -> tuple[list[Path], dict[str, Any]]:
     """How often the prescribed duty would miss the error: for duty-stating decisions with a
     misrepresented holding, a false quotation, or either, the share whose highest duty stops at
     a check (existence/citation). One accent colour for that share, grey for the rest."""
@@ -248,7 +248,7 @@ def fig2_crosstab(crosstab_csv: Path, out_dir: Path) -> tuple[list[Path], dict[s
     ax.annotate("Decisions that state a duty. Orange: the duty stops at a general check (e.g. that cases exist or are accurately "
                 "cited), which would not catch a misrepresented holding or a false quotation.", xy=(0, 0), xycoords="axes fraction",
                 xytext=(0, -10), textcoords="offset points", ha="left", va="top", fontsize=7, color=INK_2, wrap=True)
-    return _save(fig, out_dir, "fig2_crosstab"), numbers
+    return _save(fig, out_dir, "fig3_missed_errors"), numbers
 
 
 # ---------------------------------------------------------------------------
@@ -270,7 +270,7 @@ RATE_GROUPS: list[tuple[str, list[tuple[str, str]]]] = [
 RATE_NOTE_ROWS: tuple[str, ...] = ("Charlotin 'Alleged' rows excluded",)
 
 
-def fig3_rates(robustness_csv: Path, out_dir: Path) -> tuple[list[Path], dict[str, Any]]:
+def fig4_robustness(robustness_csv: Path, out_dir: Path) -> tuple[list[Path], dict[str, Any]]:
     apply_style()
     rb = pd.read_csv(robustness_csv).set_index("variant")
     rows: list[dict[str, Any]] = []
@@ -342,7 +342,7 @@ def fig3_rates(robustness_csv: Path, out_dir: Path) -> tuple[list[Path], dict[st
     # fixed distance below the axis (points), so the note never meets the x-axis label
     ax.annotate(note, xy=(0, 0), xycoords="axes fraction", xytext=(0, -34), textcoords="offset points",
                 ha="left", va="top", color=INK_2, fontsize=7, wrap=True)
-    return _save(fig, out_dir, "fig3_rates"), numbers
+    return _save(fig, out_dir, "fig4_robustness"), numbers
 
 
 # ---------------------------------------------------------------------------
@@ -363,7 +363,7 @@ def period_bounds(label: str) -> tuple[pd.Timestamp, pd.Timestamp]:
     raise ValueError(f"unrecognised period label {label!r}")
 
 
-def fig4_trend(trend_csv: Path, out_dir: Path, overall_rate: float | None = None) -> tuple[list[Path], dict[str, Any]]:
+def fig5_trend(trend_csv: Path, out_dir: Path, overall_rate: float | None = None) -> tuple[list[Path], dict[str, Any]]:
     apply_style()
     tr = pd.read_csv(trend_csv)
     bounds = [period_bounds(p) for p in tr["period"]]
@@ -411,7 +411,7 @@ def fig4_trend(trend_csv: Path, out_dir: Path, overall_rate: float | None = None
                for (_, r), lw in zip(tr.iterrows(), low)}
     if overall_rate is not None:
         numbers["_pooled_mismatch_rate_pct"] = round(100 * overall_rate, 1)
-    return _save(fig, out_dir, "fig4_trend"), numbers
+    return _save(fig, out_dir, "fig5_trend"), numbers
 
 
 # ---------------------------------------------------------------------------
@@ -425,7 +425,7 @@ GATE_STATS = [
 ]
 
 
-def fig5_agreement(rounds: Sequence[Mapping[str, Any]], out_dir: Path) -> tuple[list[Path], dict[str, Any]]:
+def fig2_agreement(rounds: Sequence[Mapping[str, Any]], out_dir: Path) -> tuple[list[Path], dict[str, Any]]:
     """``rounds``: list of {"label", "path" (gate table CSV), "kind": "human"|"llm"} in chronological order."""
     apply_style()
     tables = []
@@ -474,4 +474,4 @@ def fig5_agreement(rounds: Sequence[Mapping[str, Any]], out_dir: Path) -> tuple[
                     label="Hollow: below 0.7 (fail)")]
     fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.01, 0.955), ncol=3, fontsize=7.5)
     fig.tight_layout(rect=(0, 0.03, 1, 0.9), w_pad=0.8, h_pad=0)
-    return _save(fig, out_dir, "fig5_agreement"), numbers
+    return _save(fig, out_dir, "fig2_agreement"), numbers

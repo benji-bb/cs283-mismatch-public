@@ -265,15 +265,6 @@ def test_blackout_reached_during_throttle_wait(base_cfg):
     assert [u for u, _ in sess.calls] == ["https://cl.example/robots.txt"]
 
 
-def test_config_yaml_has_courtlistener_blackout():
-    from mismatch.config import load_config
-
-    cfg = load_config()
-    pol = mh.HostPolicy.from_dict(cfg["http"]["hosts"]["www.courtlistener.com"])
-    assert pol.blackout and pol.blackout_at(_epoch(2026, 11, 19, 22, 0)) is not None
-    assert pol.blackout_at(_epoch(2026, 11, 19, 12, 0)) is None
-
-
 @pytest.mark.parametrize("status", [401, 403, 407, 408])
 def test_auth_failures_not_cached_and_good_token_then_works(base_cfg, status):
     url = "https://cl.example/api/z"

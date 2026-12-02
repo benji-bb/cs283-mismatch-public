@@ -9,14 +9,6 @@ http:
   hosts:
     www.damiencharlotin.com:
       min_interval_seconds: 5
-    www.courtlistener.com:
-      min_interval_seconds: 12      # 5/min
-      max_per_minute: 5
-      max_per_hour: 50
-      max_per_day: 125
-      # avoid CourtListener maintenance. No live request is made inside this window;
-      # http.py raises QuotaExceeded and batch scripts stop cleanly (D-029f). A list is allowed.
-      blackout: {weekday: Thursday, start: "21:00", end: "23:59", timezone: America/Los_Angeles}
   default_host:                     # any host not listed above
     min_interval_seconds: 5
   max_retries: 4
@@ -159,13 +151,6 @@ fetch:
   decisions_dir: data/raw/decisions
   manifest: data/raw/decisions/manifest.csv
   confirm_above: 25                 # script 03 asks for --yes before more network fetches than this
-  courtlistener:
-    token_env: COURTLISTENER_TOKEN    # read from the environment only; fallback skipped if unset
-    min_remaining_quota: 5            # stop the batch when /api-usage/ remaining <= this
-    usage_check_every: 10             # re-check /api-usage/ after every N CourtListener lookups
-    date_window_days: 30              # search window around the Charlotin date
-    accept_score: 0.85                # match confidence needed to use a CourtListener text
-    review_list: results/courtlistener_review.csv
 
 extract:
   text_dir: data/interim/text

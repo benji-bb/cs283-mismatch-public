@@ -7,7 +7,7 @@
 
 **Environment.** Python 3.11, installed by `make setup`, which creates `.venv` from the pinned `requirements.lock` (pip itself pinned to 26.3) and copies `.env.example` to `.env`. System tools: Tesseract 5.5.4 and Poppler. The extraction settings hash includes the Tesseract version and the macOS word list `/usr/share/dict/words`; with a different version the quality flags can change, and the sample draw then refuses to run. `make test` runs the offline test suite; network access is mocked.
 
-**API keys.** Only the paid LLM targets (`llm-validate`, `llm-extra`, `llm-topup`, `llm-full`, and `llm-evidence` when it re-asks) need `ANTHROPIC_API_KEY` in `.env`. `COURTLISTENER_TOKEN` is optional and was not used. Every other step runs without a key.
+**API keys.** Only the paid LLM targets (`llm-validate`, `llm-extra`, `llm-topup`, `llm-full`, and `llm-evidence` when it re-asks) need `ANTHROPIC_API_KEY` in `.env`. Every other step runs without a key.
 
 **Settings and seeds.** All settings are in `config/config.yaml`. Seeds:
 - sampling: `sampling.seed` = 20261118 (`validation30` on the RNG stream [seed, 3]);
@@ -33,7 +33,7 @@
 
 **Trend specification.** Quarters with fewer than 20 duty-stating decisions are merged into half-years (D-028b); the logistic regression is of mismatch on quarters since January 2023 with a court-level control (D-028c, D-031e).
 
-**Strict-versus-lenient variant.** The planned strict (explicit duties only) robustness variant needs an explicitness field the simplified rulebook does not record, so it is undefined and is not shown in Figure 3 (D-041).
+**Strict-versus-lenient variant.** The planned strict (explicit duties only) robustness variant needs an explicitness field the simplified rulebook does not record, so it is undefined and is not shown in Figure 4 (D-041).
 
 ## Run records, nondeterminism and runs
 
@@ -62,7 +62,7 @@ Rulebook SHA-256: `8ac394c3…` for the first gate run; `5b9d8792…7e756` for t
 
 ## Minimal commands
 
-**A. Main findings from a fresh clone** (no API key, no network): recomputes the §4.1 and §4.3–4.7 results and Figures 1–4 from the committed analysis table.
+**A. Main findings from a fresh clone** (no API key, no network): recomputes the §4.1 and §4.3–4.7 results and Figures 1 and 3–5 from the committed analysis table.
 
 ```bash
 make setup && make test
@@ -70,7 +70,7 @@ make analysis                     # scripts/14_analysis.py --stretch; writes res
 make figures                      # scripts/15_figures.py; writes ../paper/figures/fig1..fig5 (.png, .pdf) and figure_numbers.json
 ```
 
-`make analysis` rebuilds the analysis table from the committed gold sets and the published label table, then writes every result; `--stretch` adds the none-as-mismatch, catch-matrix, strict/lenient and mixed-party rows of `results/analysis/robustness.csv` (Figure 3 shows the main rate and the subset checks). Verified from a fresh clone on December 1, 2026: `make analysis` and `make figures` reproduce the committed outputs exactly.
+`make analysis` rebuilds the analysis table from the committed gold sets and the published label table, then writes every result; `--stretch` adds the none-as-mismatch, catch-matrix, strict/lenient and mixed-party rows of `results/analysis/robustness.csv` (Figure 4 shows the main rate and the subset checks). Verified from a fresh clone on December 1, 2026: `make analysis` and `make figures` reproduce the committed outputs exactly.
 
 **B. Full chain, in the order we ran it** (paid steps marked $; each needs `APPROVE=<usd>` and a key):
 
@@ -116,10 +116,10 @@ Two notes. (1) `make reconcile SET=…` runs `scripts/09_reconcile.py --a-by-dis
 | 15 | Label table (515 decisions); flagged review (4) | `make flag-review RUN="<full id> <pilot20 id>"` | `scripts/13_flag_for_review.py` | `llm_runs/full_…/llm_labels.parquet`, `data/samples/flagged_review.csv` | no |
 | 16 | Flagged-review agreement and gold | `make code SET=flagged_review`; `make agreement SET=flagged_review`; `make reconcile SET=flagged_review` | `scripts/08_agreement.py`, `scripts/09_reconcile.py` | `results/agreement/flagged_review/report.md`, `data/processed/gold_flagged_review.parquet` | no |
 | 17 | Figure 1, coding steps; n by source (§4.1) | `make analysis` | `scripts/14_analysis.py` | `results/analysis/attrition.csv`, `results.json` (`n_by_source`), `data/processed/analysis_table.parquet` | no |
-| 18 | Figure 2 and §4.3 (error × duty distribution; Figure 2 shows the check-only share by error type) | same | same | `results/analysis/crosstab.csv`, `figures/crosstab.png` | no |
+| 18 | Figure 3 and §4.3 (error × duty distribution; Figure 3 shows the check-only share by error type) | same | same | `results/analysis/crosstab.csv`, `figures/crosstab.png` | no |
 | 19 | §4.4 (main and restricted rates) | same | same | `results/analysis/results.json`, `summary.md`, `figures/rates.png` | no |
-| 20 | §4.6 and Figure 4 (trend shares and logit) | same | same | `results/analysis/trend.csv`, `trend_courts_present.csv`, `regression.csv`, `figures/trend.png` | no |
-| 21 | §4.5 and Figure 3 (robustness) | same (`--stretch` needed for the stretch rows) | same | `results/analysis/robustness.csv` | no |
+| 20 | §4.6 and Figure 5 (trend shares and logit) | same | same | `results/analysis/trend.csv`, `trend_courts_present.csv`, `regression.csv`, `figures/trend.png` | no |
+| 21 | §4.5 and Figure 4 (robustness) | same (`--stretch` needed for the stretch rows) | same | `results/analysis/robustness.csv` | no |
 | 22 | `[duty_implied_only]` and `[derivative_decision]` counts | same | same | `results/analysis/summary.md`, `results.json` | no |
-| 23 | Figures 1–5 (flow, check-only share by error type, robustness, trend, agreement) | `make figures` | `scripts/15_figures.py` (reads `results/analysis/*.csv`, `results.json` and the agreement gate tables) | `../paper/figures/fig1_flow`, `fig2_crosstab`, `fig3_rates`, `fig4_trend`, `fig5_agreement` (`.png` 300 dpi and `.pdf`); `figure_numbers.json` | no |
+| 23 | Figures 1–5 (flow, check-only share by error type, robustness, trend, agreement) | `make figures` | `scripts/15_figures.py` (reads `results/analysis/*.csv`, `results.json` and the agreement gate tables) | `../paper/figures/fig1_flow`, `fig3_missed_errors`, `fig4_robustness`, `fig5_trend`, `fig2_agreement` (`.png` 300 dpi and `.pdf`); `figure_numbers.json` | no |
 | 24 | Pilot diagnosis; design decisions and deviations | – (documented, non-code source) | – | `docs/design_decisions.md` (D-001 to D-053) | – |

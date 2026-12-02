@@ -228,7 +228,7 @@ def _s04_project(tmp_path, fixtures_dir, wordlist):
     dec.mkdir()
     (dec / "1.txt").write_text(EN_TEXT)
     (dec / "2.txt").write_text(ES_TEXT)
-    pd.DataFrame({"decision_id": ["1", "2"], "source": ["courtlistener"] * 2, "url": ["u1", "u2"],
+    pd.DataFrame({"decision_id": ["1", "2"], "source": ["external"] * 2, "url": ["u1", "u2"],
                   "status": ["ok", "ok"], "file": ["1.txt", "2.txt"]}).to_csv(dec / "manifest.csv", index=False)
     cfg = {k: real[k] for k in ("charlotin", "filters", "court_overrides") if k in real}
     cfg.update({

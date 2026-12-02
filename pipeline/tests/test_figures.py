@@ -30,7 +30,7 @@ def test_figures_script_writes_all_figures(tmp_path, monkeypatch):
             assert p.exists() and p.stat().st_size > 1000, p
     nums = json.loads((tmp_path / "figure_numbers.json").read_text())
     res = json.loads((AN_DIR / "results.json").read_text())
-    main = nums["fig3_rates"]["All decisions that state a duty"]
+    main = nums["fig4_robustness"]["All decisions that state a duty"]
     assert (main["k"], main["n"]) == (res["main"]["k"], res["main"]["n"])
     assert nums["fig1_flow"]["States a verification duty"]["n"] == res["main"]["n"]
     assert written, "run record not written"

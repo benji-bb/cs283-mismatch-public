@@ -55,7 +55,7 @@ decision_id,source_kind,text_status,text_reason
 2663,charlotin_pdf,readable,readable
 2616,charlotin_pdf,readable,readable
 2621,charlotin_pdf,readable,readable
-2571,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+2571,external_other,not_readable,no decision text: source is a web page/blog
 2612,charlotin_pdf,readable,readable
 2608,charlotin_pdf,readable,readable
 2307,charlotin_pdf,readable,readable
@@ -71,7 +71,7 @@ decision_id,source_kind,text_status,text_reason
 2743,charlotin_pdf,readable,readable
 2734,charlotin_pdf,readable,readable
 2489,charlotin_pdf,readable,readable
-2513,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+2513,external_other,not_readable,no decision text: source is a web page/blog
 2522,charlotin_pdf,readable,readable
 2520,charlotin_pdf,readable,readable
 2505,charlotin_pdf,readable,readable
@@ -85,7 +85,7 @@ decision_id,source_kind,text_status,text_reason
 2423,charlotin_pdf,readable,readable
 2426,charlotin_pdf,readable,readable
 2733,charlotin_pdf,readable,readable
-2485,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+2485,external_other,not_readable,no decision text: source is a web page/blog
 2433,charlotin_pdf,readable,readable
 2418,charlotin_pdf,readable,readable
 2428,charlotin_pdf,readable,readable
@@ -108,7 +108,7 @@ decision_id,source_kind,text_status,text_reason
 2336,charlotin_pdf,readable,readable
 2345,charlotin_pdf,readable,readable
 2340,charlotin_pdf,readable,readable
-2316,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+2316,external_other,not_readable,no decision text: source is a web page/blog
 2342,charlotin_pdf,readable,readable
 2732,charlotin_pdf,readable,readable
 2310,charlotin_pdf,readable,readable
@@ -129,12 +129,12 @@ decision_id,source_kind,text_status,text_reason
 2254,charlotin_pdf,readable,readable
 2235,charlotin_pdf,readable,readable
 2259,charlotin_pdf,readable,readable
-2227,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+2227,external_other,not_readable,no decision text: source is a web page/blog
 2221,charlotin_pdf,readable,readable
 2220,charlotin_pdf,readable,readable
 2229,charlotin_pdf,readable,readable
 2222,charlotin_pdf,readable,readable
-2517,missing,not_readable,no decision text: no source link (no CourtListener token)
+2517,missing,not_readable,no decision text: no source link
 2214,charlotin_pdf,readable,readable
 2206,charlotin_pdf,readable,readable
 2727,charlotin_pdf,readable,readable
@@ -151,10 +151,10 @@ decision_id,source_kind,text_status,text_reason
 2142,charlotin_pdf,readable,readable
 2156,charlotin_pdf,readable,readable
 2064,charlotin_pdf,readable,readable
-2062,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+2062,external_other,not_readable,no decision text: source is a web page/blog
 1908,charlotin_pdf,readable,readable
 2085,charlotin_pdf,readable,readable
-2157,missing,not_readable,no decision text: no source link (no CourtListener token)
+2157,missing,not_readable,no decision text: no source link
 2216,charlotin_pdf,readable,readable
 2147,charlotin_pdf,readable,readable
 2135,charlotin_pdf,readable,readable
@@ -181,7 +181,7 @@ decision_id,source_kind,text_status,text_reason
 1943,charlotin_pdf,readable,readable
 2217,charlotin_pdf,readable,readable
 1951,charlotin_pdf,readable,readable
-1931,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1931,external_other,not_readable,no decision text: source is a web page/blog
 1940,charlotin_pdf,readable,readable
 1928,charlotin_pdf,readable,readable
 1923,charlotin_pdf,readable,readable
@@ -199,7 +199,7 @@ decision_id,source_kind,text_status,text_reason
 2043,charlotin_pdf,readable,readable
 1883,charlotin_pdf,readable,readable
 1882,charlotin_pdf,readable,readable
-1675,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1675,external_other,not_readable,no decision text: source is a web page/blog
 1947,charlotin_pdf,readable,readable
 1881,charlotin_pdf,readable,readable
 1875,charlotin_pdf,readable,readable
@@ -211,7 +211,7 @@ decision_id,source_kind,text_status,text_reason
 1862,charlotin_pdf,readable,readable
 1870,charlotin_pdf,readable,readable
 1827,charlotin_pdf,readable,readable
-1557,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1557,external_other,not_readable,no decision text: source is a web page/blog
 1855,charlotin_pdf,readable,readable
 1781,charlotin_pdf,readable,readable
 1826,charlotin_pdf,readable,readable
@@ -219,7 +219,7 @@ decision_id,source_kind,text_status,text_reason
 1819,charlotin_pdf,readable,readable
 1818,charlotin_pdf,readable,readable
 1836,charlotin_pdf,readable,readable
-1857,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1857,external_other,not_readable,no decision text: source is a web page/blog
 1494,charlotin_pdf,readable,readable
 1830,charlotin_pdf,readable,readable
 1835,charlotin_pdf,readable,readable
@@ -227,7 +227,7 @@ decision_id,source_kind,text_status,text_reason
 1992,charlotin_pdf,readable,readable
 2098,charlotin_pdf,readable,readable
 1813,charlotin_pdf,readable,readable
-1788,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1788,external_other,not_readable,no decision text: source is a web page/blog
 1806,charlotin_pdf,readable,readable
 1810,charlotin_pdf,readable,readable
 1778,charlotin_pdf,readable,readable
@@ -239,13 +239,13 @@ decision_id,source_kind,text_status,text_reason
 1770,charlotin_pdf,readable,readable
 1780,charlotin_pdf,readable,readable
 1755,charlotin_pdf,readable,readable
-2940,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+2940,external_other,not_readable,no decision text: source is a web page/blog
 1754,charlotin_pdf,readable,readable
 1815,charlotin_pdf,readable,readable
 1758,charlotin_pdf,readable,readable
 1783,charlotin_pdf,not_readable,low-quality text whose rules include likely_non_english (stopword check; D-029c)
 2207,charlotin_pdf,readable,readable
-1726,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1726,external_other,not_readable,no decision text: source is a web page/blog
 1727,charlotin_pdf,readable,readable
 1807,charlotin_pdf,readable,readable
 1707,charlotin_pdf,readable,readable
@@ -264,7 +264,7 @@ decision_id,source_kind,text_status,text_reason
 1626,charlotin_pdf,readable,readable
 1688,charlotin_pdf,readable,readable
 1686,charlotin_pdf,readable,readable
-1662,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1662,external_other,not_readable,no decision text: source is a web page/blog
 2134,charlotin_pdf,readable,readable
 1627,charlotin_pdf,readable,readable
 1619,charlotin_pdf,readable,readable
@@ -284,14 +284,14 @@ decision_id,source_kind,text_status,text_reason
 1998,charlotin_pdf,readable,readable
 1569,charlotin_pdf,readable,readable
 2204,charlotin_pdf,readable,readable
-1495,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1495,external_other,not_readable,no decision text: source is a web page/blog
 1492,charlotin_pdf,readable,readable
 1421,charlotin_pdf,readable,readable
-1411,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
-1380,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1411,external_other,not_readable,no decision text: source is a web page/blog
+1380,external_other,not_readable,no decision text: source is a web page/blog
 2000,charlotin_pdf,readable,readable
 1382,charlotin_pdf,readable,readable
-1376,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1376,external_other,not_readable,no decision text: source is a web page/blog
 1395,charlotin_pdf,readable,readable
 1389,charlotin_pdf,readable,readable
 1401,charlotin_pdf,readable,readable
@@ -314,8 +314,8 @@ decision_id,source_kind,text_status,text_reason
 977,charlotin_pdf,readable,readable
 1309,charlotin_pdf,readable,readable
 1328,charlotin_pdf,readable,readable
-1302,missing,not_readable,no decision text: no source link (no CourtListener token)
-1335,missing,not_readable,no decision text: no source link (no CourtListener token)
+1302,missing,not_readable,no decision text: no source link
+1335,missing,not_readable,no decision text: no source link
 1270,charlotin_pdf,readable,readable
 1292,charlotin_pdf,readable,readable
 1293,charlotin_pdf,readable,readable
@@ -323,7 +323,7 @@ decision_id,source_kind,text_status,text_reason
 2287,charlotin_pdf,readable,readable
 1250,charlotin_pdf,readable,readable
 1304,charlotin_pdf,readable,readable
-1419,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1419,external_other,not_readable,no decision text: source is a web page/blog
 1264,charlotin_pdf,readable,readable
 1263,charlotin_pdf,readable,readable
 1233,charlotin_pdf,readable,readable
@@ -338,7 +338,7 @@ decision_id,source_kind,text_status,text_reason
 1209,charlotin_pdf,readable,readable
 1218,charlotin_pdf,readable,readable
 1245,charlotin_pdf,readable,readable
-1208,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1208,external_other,not_readable,no decision text: source is a web page/blog
 1193,charlotin_pdf,readable,readable
 894,charlotin_pdf,readable,readable
 1203,charlotin_pdf,readable,readable
@@ -366,7 +366,7 @@ decision_id,source_kind,text_status,text_reason
 1093,charlotin_pdf,readable,readable
 1045,charlotin_pdf,readable,readable
 1117,charlotin_pdf,readable,readable
-1210,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1210,external_other,not_readable,no decision text: source is a web page/blog
 2004,charlotin_pdf,readable,readable
 2006,charlotin_pdf,readable,readable
 1130,charlotin_pdf,readable,readable
@@ -378,7 +378,7 @@ decision_id,source_kind,text_status,text_reason
 1011,charlotin_pdf,readable,readable
 1008,charlotin_pdf,readable,readable
 1012,charlotin_pdf,readable,readable
-2971,missing,not_readable,no decision text: no source link (no CourtListener token)
+2971,missing,not_readable,no decision text: no source link
 1025,charlotin_pdf,readable,readable
 1120,charlotin_pdf,readable,readable
 974,charlotin_pdf,readable,readable
@@ -399,10 +399,10 @@ decision_id,source_kind,text_status,text_reason
 1418,charlotin_pdf,readable,readable
 921,charlotin_pdf,readable,readable
 900,charlotin_pdf,readable,readable
-890,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+890,external_other,not_readable,no decision text: source is a web page/blog
 895,charlotin_pdf,readable,readable
-886,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
-891,missing,not_readable,no decision text: no source link (no CourtListener token)
+886,external_other,not_readable,no decision text: source is a web page/blog
+891,missing,not_readable,no decision text: no source link
 892,charlotin_pdf,readable,readable
 917,charlotin_pdf,readable,readable
 878,charlotin_pdf,readable,readable
@@ -428,7 +428,7 @@ decision_id,source_kind,text_status,text_reason
 790,charlotin_pdf,readable,readable
 512,charlotin_pdf,readable,readable
 769,charlotin_pdf,readable,readable
-608,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+608,external_other,not_readable,no decision text: source is a web page/blog
 916,charlotin_pdf,readable,readable
 764,charlotin_pdf,readable,readable
 763,charlotin_pdf,readable,readable
@@ -443,7 +443,7 @@ decision_id,source_kind,text_status,text_reason
 713,charlotin_pdf,readable,readable
 2009,charlotin_pdf,readable,readable
 712,charlotin_pdf,readable,readable
-981,missing,not_readable,no decision text: no source link (no CourtListener token)
+981,missing,not_readable,no decision text: no source link
 745,charlotin_pdf,readable,readable
 733,charlotin_pdf,readable,readable
 637,charlotin_pdf,readable,readable
@@ -452,7 +452,7 @@ decision_id,source_kind,text_status,text_reason
 695,charlotin_pdf,readable,readable
 744,charlotin_pdf,readable,readable
 2014,charlotin_pdf,readable,readable
-662,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+662,external_other,not_readable,no decision text: source is a web page/blog
 2015,charlotin_pdf,readable,readable
 705,charlotin_pdf,readable,readable
 2016,charlotin_pdf,readable,readable
@@ -460,21 +460,21 @@ decision_id,source_kind,text_status,text_reason
 639,charlotin_pdf,readable,readable
 640,charlotin_pdf,readable,readable
 638,charlotin_pdf,readable,readable
-1598,missing,not_readable,no decision text: no source link (no CourtListener token)
+1598,missing,not_readable,no decision text: no source link
 716,charlotin_pdf,readable,readable
 1663,charlotin_pdf,readable,readable
 621,charlotin_pdf,readable,readable
-653,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+653,external_other,not_readable,no decision text: source is a web page/blog
 604,charlotin_pdf,readable,readable
 597,charlotin_pdf,readable,readable
 602,charlotin_pdf,readable,readable
-591,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+591,external_other,not_readable,no decision text: source is a web page/blog
 571,charlotin_pdf,readable,readable
-615,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+615,external_other,not_readable,no decision text: source is a web page/blog
 1398,charlotin_pdf,readable,readable
 332,charlotin_pdf,readable,readable
 652,charlotin_pdf,readable,readable
-587,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+587,external_other,not_readable,no decision text: source is a web page/blog
 573,charlotin_pdf,readable,readable
 590,charlotin_pdf,readable,readable
 599,charlotin_pdf,readable,readable
@@ -497,14 +497,14 @@ decision_id,source_kind,text_status,text_reason
 524,charlotin_pdf,readable,readable
 513,charlotin_pdf,readable,readable
 1924,charlotin_pdf,readable,readable
-1003,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1003,external_other,not_readable,no decision text: source is a web page/blog
 710,charlotin_pdf,readable,readable
 521,charlotin_pdf,readable,readable
 565,charlotin_pdf,readable,readable
 525,charlotin_pdf,readable,readable
 442,charlotin_pdf,readable,readable
 517,charlotin_pdf,readable,readable
-440,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+440,external_other,not_readable,no decision text: source is a web page/blog
 438,charlotin_pdf,readable,readable
 437,charlotin_pdf,readable,readable
 2021,charlotin_pdf,readable,readable
@@ -513,7 +513,7 @@ decision_id,source_kind,text_status,text_reason
 572,charlotin_pdf,not_readable,low-quality text whose rules include likely_non_english (stopword check; D-029c)
 463,charlotin_pdf,readable,readable
 422,charlotin_pdf,readable,readable
-373,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+373,external_other,not_readable,no decision text: source is a web page/blog
 431,charlotin_pdf,readable,readable
 415,charlotin_pdf,readable,readable
 362,charlotin_pdf,readable,readable
@@ -522,7 +522,7 @@ decision_id,source_kind,text_status,text_reason
 2019,charlotin_pdf,readable,readable
 356,charlotin_pdf,readable,readable
 301,charlotin_pdf,readable,readable
-338,missing,not_readable,no decision text: no source link (no CourtListener token)
+338,missing,not_readable,no decision text: no source link
 1828,charlotin_pdf,readable,readable
 1847,charlotin_pdf,readable,readable
 340,charlotin_pdf,readable,readable
@@ -530,32 +530,32 @@ decision_id,source_kind,text_status,text_reason
 175,charlotin_pdf,readable,readable
 419,charlotin_pdf,readable,readable
 343,charlotin_pdf,readable,readable
-368,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+368,external_other,not_readable,no decision text: source is a web page/blog
 346,charlotin_pdf,readable,readable
 177,charlotin_pdf,readable,readable
 309,charlotin_pdf,readable,readable
 310,charlotin_pdf,readable,readable
-304,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+304,external_other,not_readable,no decision text: source is a web page/blog
 2022,charlotin_pdf,readable,readable
 314,charlotin_pdf,readable,readable
-2128,missing,not_readable,no decision text: no source link (no CourtListener token)
+2128,missing,not_readable,no decision text: no source link
 298,charlotin_pdf,readable,readable
 296,charlotin_pdf,readable,readable
 285,charlotin_pdf,readable,readable
 16,charlotin_pdf,readable,readable
-260,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+260,external_other,not_readable,no decision text: source is a web page/blog
 258,charlotin_pdf,readable,readable
-240,missing,not_readable,no decision text: no source link (no CourtListener token)
+240,missing,not_readable,no decision text: no source link
 235,charlotin_pdf,readable,readable
 510,charlotin_pdf,readable,readable
 289,charlotin_pdf,readable,readable
-312,missing,not_readable,no decision text: no source link (no CourtListener token)
+312,missing,not_readable,no decision text: no source link
 266,charlotin_pdf,readable,readable
-265,missing,not_readable,no decision text: no source link (no CourtListener token)
+265,missing,not_readable,no decision text: no source link
 208,charlotin_pdf,readable,readable
 2045,charlotin_pdf,readable,readable
 2948,charlotin_pdf,readable,readable
-2358,missing,not_readable,no decision text: no source link (no CourtListener token)
+2358,missing,not_readable,no decision text: no source link
 203,charlotin_pdf,readable,readable
 190,charlotin_pdf,readable,readable
 25,charlotin_pdf,readable,readable
@@ -566,40 +566,40 @@ decision_id,source_kind,text_status,text_reason
 82,charlotin_pdf,readable,readable
 78,charlotin_pdf,readable,readable
 176,charlotin_pdf,readable,readable
-76,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+76,external_other,not_readable,no decision text: source is a web page/blog
 333,charlotin_pdf,readable,readable
 24,charlotin_pdf,readable,readable
 313,charlotin_pdf,readable,readable
 77,charlotin_pdf,readable,readable
 2564,charlotin_pdf,readable,readable
-337,missing,not_readable,no decision text: no source link (no CourtListener token)
+337,missing,not_readable,no decision text: no source link
 404,charlotin_pdf,readable,readable
 2027,charlotin_pdf,readable,readable
 105,charlotin_pdf,readable,readable
 27,charlotin_pdf,readable,readable
 4,external_pdf,readable,readable
-1507,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+1507,external_other,not_readable,no decision text: source is a web page/blog
 1831,charlotin_pdf,readable,readable
 280,charlotin_pdf,readable,readable
 101,charlotin_pdf,readable,readable
 120,charlotin_pdf,readable,readable
 147,charlotin_pdf,readable,readable
-14,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+14,external_other,not_readable,no decision text: source is a web page/blog
 17,charlotin_pdf,readable,readable
 193,charlotin_pdf,readable,readable
 209,charlotin_pdf,readable,readable
 26,charlotin_pdf,readable,readable
 355,charlotin_pdf,readable,readable
-18,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+18,external_other,not_readable,no decision text: source is a web page/blog
 202,charlotin_pdf,readable,readable
 171,charlotin_pdf,readable,readable
 106,charlotin_pdf,readable,readable
-154,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+154,external_other,not_readable,no decision text: source is a web page/blog
 15,charlotin_pdf,readable,readable
 3,external_pdf,readable,readable
 22,charlotin_pdf,readable,readable
 13,charlotin_pdf,readable,readable
-7,external_other,not_readable,no decision text: source is a web page/blog (no CourtListener token)
+7,external_other,not_readable,no decision text: source is a web page/blog
 1845,charlotin_pdf,readable,readable
 30,charlotin_pdf,readable,readable
 1,external_pdf,readable,readable

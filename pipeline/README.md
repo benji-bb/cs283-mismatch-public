@@ -25,7 +25,6 @@ make help               # every target
 - **`.env`** (gitignored; `.env.example` lists the names). Only these steps need it:
   - `CONTACT_EMAIL`: inserted into the HTTP User-Agent for the network steps (`snapshot`, `fetch-*`).
   - `ANTHROPIC_API_KEY`: the paid LLM steps.
-  - `COURTLISTENER_TOKEN`: optional CourtListener API fallback. It was not used for the paper.
 
 ## Code layout
 
@@ -97,9 +96,7 @@ make passages
 
 `make snapshot` is needed only for a new snapshot. It writes a new dated directory and never replaces the committed 2026-11-17 copy. If Charlotin has since replaced a document, its hash will differ from the manifest. `docs/data_provenance.md` §5 explains what to do then.
 
-All network requests go through `src/mismatch/http.py`, which honours robots.txt, caches every response (`data/cache/http/`), retries with backoff, and enforces per-host limits from `config.yaml`:
-- `www.damiencharlotin.com` and any other host: at least 5 s between requests;
-- `www.courtlistener.com` (API fallback only): 5/min, 50/h, 125/day, and no requests on Thursdays 21:00–23:59 Pacific (maintenance window).
+All network requests go through `src/mismatch/http.py`, which honours robots.txt, caches every response (`data/cache/http/`), retries with backoff, and enforces per-host limits from `config.yaml` (`www.damiencharlotin.com` and every other host: at least 5 s between requests).
 
 ## LLM labelling
 

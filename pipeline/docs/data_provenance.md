@@ -33,14 +33,13 @@ The snapshot files are read-only (`chmod 444`) and are never overwritten. Git do
   - **Never cached:** responses with status 401, 403, 407 or 408, and the retryable 429/5xx, so a fixed token or a later retry works (D-029e). Older cache entries with those statuses are ignored.
   - **Budget:** `--max-requests N` is a global budget of live requests (all hosts, including robots.txt, retries and redirect hops), enforced inside `HttpClient`.
   - **Throttle state** (`data/cache/http/_throttle/<host>.json`) is written atomically. If it cannot be parsed, the run stops with an explanation rather than silently resetting the rate-limit history. Script 03 checks every state file before the batch and stops before writing any manifest row.
-- For a CourtListener text already on disk, the manifest row that script 03 records keeps the source, URL and match score of that decision's last `ok` row (not the Charlotin link).
 - `scripts/03_fetch_texts.py --refresh-failed` fetches again, bypassing the cache, every decision whose current manifest status is `http_error` or `not_pdf`.
 - Saved as `data/raw/decisions/<decision_id>.pdf`, read-only and never overwritten.
-- **Manifest:** `data/raw/decisions/manifest.csv` is an append-only log with columns `decision_id, source, url, status, bytes, sha256, retrieved_at, error, file, match_score`. A decision's current status is its last row. Each PDF's SHA-256 and retrieval time are recorded there, so this document does not repeat them.
+- **Manifest:** `data/raw/decisions/manifest.csv` is an append-only log with columns `decision_id, source, url, status, bytes, sha256, retrieved_at, error, file, match_score` (`match_score` is a legacy column and is always blank). A decision's current status is its last row. Each PDF's SHA-256 and retrieval time are recorded there, so this document does not repeat them.
 - **Status after the Phase 5 fetch** (manifest current rows, verified 2026-11-18). Retrievals ran from 2026-11-18T00:34Z to 18:19Z UTC.
   - 604 frame decisions in total.
   - 548 `ok`: 544 Charlotin-hosted PDFs and 4 external PDFs (§2.2). This includes the 4 docketing-prefix PDFs recovered from the cache (D-035).
-  - 56 `not_retrievable`: 41 web page/blog sources and 15 with no link (the CourtListener API fallback was not run; there is no token).
+  - 56 `not_retrievable`: 41 web page/blog sources and 15 with no link.
   - 0 `not_pdf`. The 4 earlier `not_pdf` rows (2728, 1956, 1881, 1601) were recovered (see below; D-035).
   - The probe also downloaded `1610.pdf`, an ASBCA decision outside the frame, so `data/raw/decisions/` holds 545 decision files.
 - **The 4 `not_pdf` rows are real PDFs.** Inspected offline from the HTTP cache: each body is HTTP 200, `Content-Type: application/pdf`, 196–330 kB, ending in `%%EOF`. Each starts with a one-line docketing prefix of 131–145 bytes (e.g. `Cas:25-2021:Typ:bkbk:Dat:07/16/2026:Jud:…:Doc:FinalOpinion:…:Cap:<caption>`) before `%PDF-1.6`. PyMuPDF opens all four (14–32 pages, 21k–53k characters).
@@ -59,22 +58,11 @@ Five US-lawyer rows link to a PDF on another site, and four of them survive the 
 | 1, 4, 371 | `storage.courtlistener.com` | RECAP archive: PACER docket documents that Free Law Project stores on its own storage host (`/recap/gov.uscourts.<court>.<case>/…pdf`) |
 | 3 | `masslawyersweekly.com` | a PDF under `/wp-content/blogs.dir/…` |
 
-These are plain HTTPS downloads of public files. They did not use the CourtListener API, so they needed no token and no API quota.
-- **`storage.courtlistener.com`**: its robots.txt returned HTTP 404 (an S3-style `NoSuchKey` error, cached 2026-11-18), which is treated as "no restrictions". The documents are federal court filings, which are not copyrighted as government edicts. Free Law Project's terms for RECAP storage downloads are **[UNVERIFIED offline; check https://www.courtlistener.com/terms/]**.
+These are plain HTTPS downloads of public files.
+- **RECAP storage host** (decisions 1, 4, 371): its robots.txt returned HTTP 404 (an S3-style `NoSuchKey` error, cached 2026-11-18), which is treated as "no restrictions". The documents are federal court filings, which are not copyrighted as government edicts. Free Law Project's download terms are **[UNVERIFIED]**.
 - **`masslawyersweekly.com`**: its robots.txt (cached 2026-11-18) allows `/` for `User-agent: *` and does not disallow `/wp-content/blogs.dir/`. It carries `Content-Signal: search=yes, ai-train=no, use=reference` and blocks named AI crawlers (ClaudeBot, GPTBot, …). Our User-Agent matches only the `*` groups, and the text is used for classification, not training (D-019). The site's terms of use for that PDF are **[UNVERIFIED offline]**. The decision itself is a court record, but the hosting publisher may claim rights in its own formatting or headnotes **[UNVERIFIED]**.
 
-### 2.3 CourtListener API (fallback; not used so far)
-
-The API fallback has not been run, because no `COURTLISTENER_TOKEN` exists. CourtListener's RECAP *storage* host was used only as an external PDF host (§2.2).
-- API: `https://www.courtlistener.com/api/rest/v4/` (Free Law Project). Token auth: `Authorization: Token <token>`. The token is read only from the environment variable `COURTLISTENER_TOKEN` and is never written to the cache, logs or files.
-- Limits (verified from the CourtListener API overview, 2026-11-18): "By default, authenticated users may make up to 5 requests per minute, 50 requests per hour, and 125 requests per day." These limits are enforced in `http.py` via `config.http.hosts.www.courtlistener.com`.
-- **Quota checks.** Before any batch, and again after every `fetch.courtlistener.usage_check_every` (10) lookups, the pipeline calls `GET /api/rest/v4/api-usage/` (fields `current_usage[].remaining`, `limit`, `window_seconds`, `blocked`, per the API-usage help page; field names **[UNVERIFIED] against a live response**). If no usage row has `window_seconds`, the CourtListener part stops with an error listing the keys actually received. It stops the CourtListener part of the run when a window is `blocked`, or when the smallest `remaining` among windows of one hour or longer is ≤ `fetch.courtlistener.min_remaining_quota` (5). The per-minute window is left out because it never has more than 5 left; the client-side throttle already respects it. A 429 from CourtListener means the server-side quota is used up: it stops the CourtListener part at once, with no retries.
-- **Maintenance blackout** (D-029f): `http.hosts.www.courtlistener.com.blackout` = Thursday 21:00–23:59 America/Los_Angeles. Inside that window `http.py` makes no live request to CourtListener and raises `QuotaExceeded`. Script 03 then stops only the CourtListener lookups; Charlotin PDF fetches continue, and cached responses are still served.
-- **Failures** (robots.txt refusal, connection errors, non-JSON or malformed JSON) become manifest rows with status `robots_disallowed` or `http_error` instead of crashing script 03.
-- Matching: v4 search (`type=o`) using `caseName:(…)` and a `dateFiled:[a TO b]` window of ±30 days. Each result gets a confidence score: 0.6 × case-name similarity (rapidfuzz token-set ratio), plus 0.25 × date proximity, plus 0.15 × state appearing in the court name. Only matches scoring ≥ 0.85 are used. Lower scores go to `results/courtlistener_review.csv` for a human to check. The query operator syntax is taken from the search help page and is **[UNVERIFIED] against a live response**, because there is no token yet (D-008).
-- Licence: CourtListener's case-law data is generally described as public domain / free to use **[UNVERIFIED for any specific opinion; check the terms at https://www.courtlistener.com/terms/ before first use]**.
-
-### 2.4 Copyright note on the decision files
+### 2.3 Copyright note on the decision files
 US court opinions themselves are not protected by copyright (government edicts doctrine). However, 20 of the first 25 texts (checked in Phase 3; not re-counted for all 544) are Westlaw or Lexis printouts that carry "© Thomson Reuters" or LexisNexis notices and may include publisher editorial matter, such as headnotes or synopses. This is one more reason the raw PDFs stay out of git (D-003), and why only extracted text for the sample decisions is planned to be committed. **[UNVERIFIED legal conclusion; not legal advice.]**
 
 ## 3. robots.txt findings (www.damiencharlotin.com, fetched 2026-11-18T00:27:50Z; cached body SHA-256 `a8ac89cb2f9cda53c9671b28b626cd4219a2000284da04abda84f6530e4f9a37`)

@@ -37,7 +37,7 @@
       "removed": 261
     }
   },
-  "fig2_crosstab": {
+  "fig3_missed_errors": {
     "Misrepresented holding or false quotation": {
       "check_only": 79,
       "duty_stating": 198,
@@ -54,7 +54,7 @@
       "pct": 35.7
     }
   },
-  "fig3_rates": {
+  "fig4_robustness": {
     "All decisions that state a duty": {
       "rate_pct": 29.5,
       "ci_pct": [
@@ -128,7 +128,7 @@
       "n": 265
     }
   },
-  "fig4_trend": {
+  "fig5_trend": {
     "2023H1": {
       "n": 1,
       "low_n": true,
@@ -191,7 +191,7 @@
     },
     "_pooled_mismatch_rate_pct": 29.5
   },
-  "fig5_agreement": {
+  "fig2_agreement": {
     "Two coders, pilot (n = 20)\nfirst codebook, calibration only": {
       "Duty level (3-level B)": {
         "kappa": 0.144,

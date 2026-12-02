@@ -5,7 +5,7 @@
   PyMuPDF and read with Tesseract (``pytesseract``). If the Tesseract binary is missing,
   nothing crashes: the decision is flagged (``failed`` when there is no usable text layer,
   ``low`` when only some pages could not be read) with the reason recorded.
-* CourtListener ``.txt`` / ``.html`` files are read directly (HTML tags stripped).
+* Raw ``.txt`` / ``.html`` files are read directly (HTML tags stripped).
 * :func:`normalise` is the single normalisation used for matching; the evidence checker
   imports it, so coder/LLM quotes and decision text are normalised identically.
 
@@ -466,14 +466,8 @@ def text_availability(frame: pd.DataFrame, manifest_current: pd.DataFrame, quali
                     status, reason = "pending", "pending: fetched, not yet extracted"
             elif ms == "not_retrievable":
                 status = "not_readable"
-                if m.get("source") == "courtlistener":
-                    reason = f"not retrievable via CourtListener: {str(m.get('error', ''))[:60]}"
-                else:
-                    reason = {"external_other": "no decision text: source is a web page/blog (no CourtListener token)",
-                              "missing": "no decision text: no source link (no CourtListener token)"}.get(
-                        kind, f"not retrievable ({kind})")
-            elif ms == "needs_review":
-                status, reason = "pending", "pending: CourtListener match needs manual review"
+                reason = {"external_other": "no decision text: source is a web page/blog",
+                          "missing": "no decision text: no source link"}.get(kind, f"not retrievable ({kind})")
             else:
                 status, reason = "not_readable", f"fetch failed: {ms}"
         recs.append({"decision_id": did, "source_kind": kind, "text_status": status, "text_reason": reason})

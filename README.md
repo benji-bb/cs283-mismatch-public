@@ -42,7 +42,7 @@ From a fresh checkout, with no key and no network:
 cd pipeline
 make setup
 make analysis     # about 10 s; writes results/analysis/ (rates, crosstab, trend, regression, robustness)
-make figures      # writes paper/figures/fig1_flow … fig5_agreement (.png 300 dpi, .pdf) and figure_numbers.json
+make figures      # writes paper/figures/fig1_flow … fig5_trend (.png 300 dpi, .pdf) and figure_numbers.json
 ```
 
 These steps reproduce `pipeline/results/analysis/*` and `paper/figures/*` byte for byte from committed inputs. Agreement and gold sets can be recomputed the same way with `make agreement SET=validation30`, `make reconcile SET=validation30` and `make reconcile SET=flagged_review`. The upstream steps (snapshot, fetching texts, hand-coding, paid LLM labelling) are listed in [`pipeline/README.md`](pipeline/README.md).
@@ -57,10 +57,10 @@ These steps reproduce `pipeline/results/analysis/*` and `paper/figures/*` byte f
 | Table 1, human columns (pilot20 calibration; validation30 κ: B 0.51, fabricated 0.60, misrepresented 0.73, false quote 0.80) | `make agreement SET=pilot20`, `make agreement SET=validation30` | `results/agreement/<set>/gate_table.csv`, `report.md` |
 | Table 1, model columns (re-gate κ: B 0.75, fabricated 0.77, misrepresented 0.86, false quote 0.73; PASS) | `make llm-gate RUN=<run id>` | `results/llm_vs_gold/<run id>/gate.csv`, `gate.json` |
 | Figure 1 (sample flow) | `make figures` | `paper/figures/fig1_flow.{png,pdf}` (from `results/analysis/attrition.csv`) |
-| Figure 2 (share of duty-stating decisions whose duty would miss the error found) | `make figures` | `paper/figures/fig2_crosstab.{png,pdf}` (from `results/analysis/crosstab.csv`) |
-| Figure 3 (main mismatch rate and subset robustness checks) | `make figures` | `paper/figures/fig3_rates.{png,pdf}` (from `results/analysis/robustness.csv`) |
-| Figure 4 (trend) | `make figures` | `paper/figures/fig4_trend.{png,pdf}` (from `results/analysis/trend.csv`) |
-| Figure 5 (agreement by round) | `make figures` | `paper/figures/fig5_agreement.{png,pdf}` (from the four gate tables above) |
+| Figure 2 (agreement by round) | `make figures` | `paper/figures/fig2_agreement.{png,pdf}` (from the four gate tables above) |
+| Figure 3 (share of duty-stating decisions whose duty would miss the error found) | `make figures` | `paper/figures/fig3_missed_errors.{png,pdf}` (from `results/analysis/crosstab.csv`) |
+| Figure 4 (main mismatch rate and subset robustness checks) | `make figures` | `paper/figures/fig4_robustness.{png,pdf}` (from `results/analysis/robustness.csv`) |
+| Figure 5 (trend) | `make figures` | `paper/figures/fig5_trend.{png,pdf}` (from `results/analysis/trend.csv`) |
 | LLM cost, $11.35 in total | logged by the paid steps | `results/llm_spend.csv` |
 
 The full claim-by-claim map, including upstream steps, is in [`pipeline/docs/reproducibility.md`](pipeline/docs/reproducibility.md).
@@ -69,7 +69,7 @@ The full claim-by-claim map, including upstream steps, is in [`pipeline/docs/rep
 
 - **Charlotin AI Hallucination Cases database** (https://www.damiencharlotin.com/hallucinations/). Licensed **CC BY 4.0**. Attribution: "AI Hallucination Cases Database, Damien Charlotin, https://www.damiencharlotin.com/hallucinations/". The 2026-11-17 snapshot is committed at `pipeline/data/raw/charlotin/2026-11-17/` with its SHA-256 in `pipeline/docs/data_provenance.md`.
 - **Court decision texts.** US court opinions are public records and are not protected by copyright. Many of the copies linked from the database are Westlaw or Lexis printouts, which carry publisher notices and may contain editorial matter. We therefore do **not** redistribute the PDFs, the extracted texts or the passages. The repository includes each decision's ID, source URL and SHA-256 (`pipeline/data/raw/decisions/manifest.csv`) and the scripts to re-fetch them (see [`pipeline/README.md`](pipeline/README.md#re-fetching-decision-texts)).
-- **CourtListener / RECAP.** A few PDFs came from `storage.courtlistener.com` (Free Law Project's RECAP storage) as plain downloads. The optional CourtListener API fallback was not used. `data_provenance.md` describes CourtListener's case-law data as generally public domain but leaves its terms unchecked: **[UNVERIFIED; see https://www.courtlistener.com/terms/]**.
+- **RECAP storage.** Three linked PDFs are hosted on CourtListener's RECAP storage (`storage.courtlistener.com`) and were downloaded as plain files; Free Law Project's terms for them are **[UNVERIFIED]**.
 - **Our own data** (hand-coded labels, LLM labels, results, figures, rulebook) is licensed **CC BY 4.0** ([`LICENSE-DATA`](LICENSE-DATA)); the code is **MIT** ([`LICENSE`](LICENSE)).
 
 ## Runtime, hardware and storage

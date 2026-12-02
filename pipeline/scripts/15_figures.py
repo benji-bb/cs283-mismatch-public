@@ -6,10 +6,10 @@ Usage:
 
 Reads only stored results (nothing is re-estimated):
     results/analysis/attrition.csv      -> fig1_flow
-    results/analysis/crosstab.csv       -> fig2_crosstab
-    results/analysis/robustness.csv     -> fig3_rates
-    results/analysis/trend.csv          -> fig4_trend (pooled rate from results.json)
-    agreement gate tables (figures.agreement_rounds in config, or the defaults below) -> fig5_agreement
+    results/analysis/crosstab.csv       -> fig3_missed_errors
+    results/analysis/robustness.csv     -> fig4_robustness
+    results/analysis/trend.csv          -> fig5_trend (pooled rate from results.json)
+    agreement gate tables (figures.agreement_rounds in config, or the defaults below) -> fig2_agreement
 Writes <name>.png (300 dpi) and <name>.pdf for each figure to figures.output_dir
 (default ../paper/figures), plus figure_numbers.json with every number drawn, and appends a
 run record to results/run_log.jsonl. Idempotent: rerunning overwrites the same files.
@@ -65,10 +65,10 @@ def main(argv: list[str] | None = None) -> int:
     numbers: dict[str, object] = {}
     for name, (fn, a) in {
         "fig1_flow": (FG.fig1_flow, (inputs["attrition"], out_dir)),
-        "fig2_crosstab": (FG.fig2_crosstab, (inputs["crosstab"], out_dir)),
-        "fig3_rates": (FG.fig3_rates, (inputs["robustness"], out_dir)),
-        "fig4_trend": (FG.fig4_trend, (inputs["trend"], out_dir, main_rate)),
-        "fig5_agreement": (FG.fig5_agreement, (rounds, out_dir)),
+        "fig3_missed_errors": (FG.fig3_missed_errors, (inputs["crosstab"], out_dir)),
+        "fig4_robustness": (FG.fig4_robustness, (inputs["robustness"], out_dir)),
+        "fig5_trend": (FG.fig5_trend, (inputs["trend"], out_dir, main_rate)),
+        "fig2_agreement": (FG.fig2_agreement, (rounds, out_dir)),
     }.items():
         p, nums = fn(*a)
         paths += p

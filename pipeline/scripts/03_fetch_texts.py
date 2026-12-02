@@ -12,15 +12,13 @@ What it does, per frame decision:
   * raw file already in data/raw/decisions/  -> recorded in the manifest, nothing fetched
   * Charlotin-hosted or external PDF          -> fetched through mismatch.http (throttled, cached,
                                                 robots.txt checked) and saved read-only
-  * web page / no link                         -> CourtListener fallback if COURTLISTENER_TOKEN is
-                                                set, otherwise status "not_retrievable" with reason
+  * web page / no link                         -> status "not_retrievable" with a reason
 Re-running is safe: files on disk are never fetched again and never overwritten, and the
 HTTP cache means a URL is never requested twice (auth failures such as 401/403 are never
 cached, and --refresh-failed bypasses the cache for decisions whose current manifest status
 is http_error or not_pdf). Network work stops cleanly (progress kept) when the --max-requests
-budget is used up (all hosts together, enforced inside mismatch.http), when a host's rate
-limit or maintenance window is hit (only that host stops), or when CourtListener's
-/api-usage/ quota (re-checked every fetch.courtlistener.usage_check_every lookups) is low.
+budget is used up (all hosts together, enforced inside mismatch.http), or when a host's rate
+limit or maintenance window is hit (only that host stops).
 """
 from __future__ import annotations
 
@@ -35,7 +33,7 @@ import pandas as pd  # noqa: E402
 from mismatch import fetch  # noqa: E402
 from mismatch.config import load_config, resolve, write_run_record  # noqa: E402
 from mismatch.config import load_ids as config_load_ids  # noqa: E402
-from mismatch.http import BudgetExceeded, HttpClient, HttpError, QuotaExceeded, ThrottleStateError  # noqa: E402
+from mismatch.http import BudgetExceeded, HttpClient, QuotaExceeded, ThrottleStateError  # noqa: E402
 
 
 def load_ids(path: str) -> list[str]:
@@ -76,19 +74,12 @@ def main(argv: list[str] | None = None) -> None:
     man_path = resolve(fcfg.get("manifest", "data/raw/decisions/manifest.csv"))
     full_manifest = fetch.read_manifest(man_path)
     cur = fetch.current_manifest(full_manifest).set_index("decision_id")
-    last_ok = fetch.last_ok_rows(full_manifest)
 
-    cl_cfg = fcfg.get("courtlistener") or {}
-    token = fetch.courtlistener_token()
-    if token is None:
-        print(f"Note: {fetch.TOKEN_ENV} is not set, so the CourtListener fallback is skipped; web-page and "
-              f"no-link rows are recorded as not_retrievable (D-015). Add the token to .env to enable it.")
-
-    tasks = fetch.plan_tasks(frame, dec_dir, courtlistener_available=token is not None)
+    tasks = fetch.plan_tasks(frame, dec_dir)
     refresh_ids: set[str] = set()
     if args.refresh_failed and not cur.empty:
         refresh_ids = set(cur.index[cur["status"].isin(fetch.REFRESHABLE_STATUSES)])
-        refresh_ids &= {t.decision_id for t in tasks if t.action in ("fetch", "courtlistener")}
+        refresh_ids &= {t.decision_id for t in tasks if t.action == "fetch"}
         print(f"--refresh-failed: {len(refresh_ids)} decisions with status http_error/not_pdf will be fetched "
               f"again, bypassing the HTTP cache.")
     client = HttpClient(cfg, max_requests=args.max_requests)
@@ -96,8 +87,7 @@ def main(argv: list[str] | None = None) -> None:
     need_net = sum(1 for t in tasks if t.action == "fetch"
                    and (t.decision_id in refresh_ids or client.cached(t.url) is None))
     print(f"Plan for {len(tasks)} decisions: {by_action}")
-    print(f"PDF fetches needing the network (not in HTTP cache): {need_net}"
-          + (f"; CourtListener lookups: {by_action.get('courtlistener', 0)} (2+ requests each)" if token else ""))
+    print(f"PDF fetches needing the network (not in HTTP cache): {need_net}")
 
     if args.dry_run:
         for t in tasks[:40]:
@@ -110,11 +100,9 @@ def main(argv: list[str] | None = None) -> None:
         return
 
     confirm_above = int(fcfg.get("confirm_above", 25))
-    n_cl = by_action.get("courtlistener", 0) if token else 0
-    if need_net + n_cl > confirm_above and args.max_requests is None and not args.yes:
-        sys.exit(f"This run would make about {need_net + n_cl} network fetches (at >= 5 s each for Charlotin; "
-                 f"CourtListener is limited to 125/day). Re-run with --yes to confirm, or limit it with "
-                 f"--max-requests N or --ids-from <csv>.")
+    if need_net > confirm_above and args.max_requests is None and not args.yes:
+        sys.exit(f"This run would make about {need_net} network fetches (at >= 5 s each for Charlotin). "
+                 f"Re-run with --yes to confirm, or limit it with --max-requests N or --ids-from <csv>.")
 
     def throttle_stop(exc: ThrottleStateError) -> None:
         sys.exit(f"ERROR: {exc}\nScript 03 stopped before making further requests; no manifest rows were "
@@ -132,68 +120,25 @@ def main(argv: list[str] | None = None) -> None:
         old = cur.loc[row["decision_id"]]
         return all(str(old.get(k, "")) == str(row.get(k, "") or "") for k in ("status", "url", "sha256", "error", "file"))
 
-    cl_host = fetch.host_of(fetch.COURTLISTENER_BASE)
     stopped: dict[str, str] = {}          # host (or "*" for all) -> reason network work stopped
-    min_remaining = int(cl_cfg.get("min_remaining_quota", 5))
-    check_every = max(1, int(cl_cfg.get("usage_check_every", 10)))
-
-    def check_cl_quota(when: str) -> None:
-        try:
-            ok, remaining, _ = fetch.check_courtlistener_quota(client, token, min_remaining)
-        except ThrottleStateError as exc:
-            throttle_stop(exc)
-        except fetch.UsageFormatError as exc:
-            stopped.setdefault(cl_host, f"unexpected CourtListener /api-usage/ format ({when}): {exc}")
-            return
-        except (QuotaExceeded, BudgetExceeded) as exc:
-            stopped.setdefault(cl_host if isinstance(exc, QuotaExceeded) else "*", str(exc))
-            return
-        except (HttpError, ValueError, KeyError, TypeError) as exc:
-            stopped.setdefault(cl_host, f"could not read CourtListener /api-usage/ ({when}): {exc}. "
-                                        f"Check {fetch.TOKEN_ENV}.")
-            return
-        print(f"CourtListener quota ({when}): smallest remaining window = {remaining}")
-        if not ok:
-            stopped.setdefault(cl_host, f"CourtListener quota is (nearly) used up (remaining {remaining} "
-                                        f"<= fetch.courtlistener.min_remaining_quota {min_remaining})")
-
-    if token is not None and any(t.action == "courtlistener" for t in tasks):
-        check_cl_quota("before the batch")
 
     counts = {"recorded_existing": 0, "fetched_ok": 0, "fetch_failed": 0, "not_retrievable": 0,
-              "courtlistener_ok": 0, "courtlistener_review": 0, "unchanged": 0}
-    review_rows: list[dict] = []
+              "unchanged": 0}
     skipped_network = 0
-    cl_done = 0
     for t in tasks:
-        network_task = t.action in ("fetch", "courtlistener")
-        host = cl_host if t.action == "courtlistener" else fetch.host_of(t.url)
-        if network_task and ("*" in stopped or host in stopped):
+        host = fetch.host_of(t.url)
+        if t.action == "fetch" and ("*" in stopped or host in stopped):
             skipped_network += 1          # keep recording offline rows; skip further network work
             continue
-        if t.action == "courtlistener" and cl_done and cl_done % check_every == 0:
-            check_cl_quota(f"after {cl_done} lookups")
-            if "*" in stopped or cl_host in stopped:
-                skipped_network += 1
-                continue
         refresh = t.decision_id in refresh_ids
         try:
             if t.action == "have_file":
-                row = fetch.record_existing(t, fetch.existing_raw_file(dec_dir, t.decision_id), client,
-                                            last_ok.get(t.decision_id))
+                row = fetch.record_existing(t, fetch.existing_raw_file(dec_dir, t.decision_id), client)
                 key = "recorded_existing"
             elif t.action == "fetch":
                 row = fetch.fetch_pdf(client, t, dec_dir, refresh=refresh)
                 key = "fetched_ok" if row["status"] == "ok" else "fetch_failed"
                 print(f"  {t.decision_id}: {row['status']} {row['error']}")
-            elif t.action == "courtlistener":
-                cl_done += 1
-                row, review = fetch.fetch_courtlistener(client, token, t, dec_dir, cl_cfg, refresh=refresh)
-                if review is not None and row["status"] == "needs_review":
-                    review_rows.append(review)
-                key = "courtlistener_ok" if row["status"] == "ok" else (
-                    "courtlistener_review" if row["status"] == "needs_review" else "not_retrievable")
-                print(f"  {t.decision_id}: CourtListener {row['status']} score={row.get('match_score')} {row['error']}")
             else:
                 row = {"decision_id": t.decision_id, "source": fetch.source_label(t.source_kind), "url": t.url,
                        "status": "not_retrievable", "retrieved_at": fetch.now_iso(), "error": t.reason}
@@ -214,11 +159,6 @@ def main(argv: list[str] | None = None) -> None:
         fetch.append_manifest(man_path, [row])
         counts[key] += 1
 
-    if review_rows:
-        rp = resolve(cl_cfg.get("review_list", "results/courtlistener_review.csv"))
-        rp.parent.mkdir(parents=True, exist_ok=True)
-        pd.DataFrame(review_rows).to_csv(rp, mode="a", header=not rp.exists(), index=False)
-        print(f"{len(review_rows)} low-confidence CourtListener matches written to {rp} for manual review.")
     stop_reason = "; ".join(f"{'all hosts' if h == '*' else h}: {r}" for h, r in stopped.items())
     if stopped:
         print(f"Stopped network work early: {stop_reason}. {skipped_network} fetches left for a later run; "
@@ -229,7 +169,7 @@ def main(argv: list[str] | None = None) -> None:
                              "network_tasks_left": skipped_network},
                      extra={"dry_run": False, "stop_reason": stop_reason, "ids_from": args.ids_from,
                             "max_requests": args.max_requests, "refresh_failed": bool(args.refresh_failed),
-                            "refreshed": len(refresh_ids), "courtlistener_enabled": token is not None})
+                            "refreshed": len(refresh_ids)})
 
 
 if __name__ == "__main__":

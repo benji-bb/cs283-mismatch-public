@@ -4,17 +4,17 @@ Features (spec section 2):
 
 * **Per-host throttle** shared across processes. Request timestamps per host live in a
   small JSON file guarded by a file lock, so two scripts running at once still respect
-  the minimum interval and the rolling-window limits (CourtListener: 5/min, 50/h, 125/day
-  by default; Charlotin: at least 5 s between requests). Values come from config.
-* **Maintenance blackout**: a host policy may list weekly windows (CourtListener:
-  Thursday 21:00-23:59 America/Los_Angeles) during which no live request is made;
+  the minimum interval and any optional rolling-window limits (per minute / hour / day;
+  Charlotin: at least 5 s between requests). Values come from config.
+* **Maintenance blackout**: a host policy may list weekly windows (e.g. Thursday
+  21:00-23:59 America/Los_Angeles) during which no live request is made;
   :class:`QuotaExceeded` is raised instead, so batch jobs stop cleanly.
 * **robots.txt** is fetched per host (through the same throttle and cache), re-fetched when
   the cached copy is older than ``http.robots_ttl_hours`` (default 24), and checked before
   every request. A ``Crawl-delay`` larger than the configured interval wins.
 * **Retries** with exponential backoff on 429 / 5xx / connection errors; ``Retry-After``
-  is honoured. On hosts with rolling-window limits (e.g. CourtListener) a 429 means the
-  server-side quota is used up, so it raises :class:`QuotaExceeded` at once (no retry).
+  is honoured. On hosts with rolling-window limits a 429 means the server-side quota is
+  used up, so it raises :class:`QuotaExceeded` at once (no retry).
 * **Redirects** are followed manually (``allow_redirects=False``), each hop going through
   ``_get`` so robots.txt and the throttle apply per host; at most ``http.max_redirects``
   hops; auth headers are only forwarded to the same host.
@@ -244,8 +244,7 @@ class _Throttle:
                 f"Cannot read the throttle state file {state_path} ({type(exc).__name__}: {exc}). "
                 f"It records recent request times so rate limits hold across runs; it is not reset "
                 f"automatically. If no other script is running, inspect it, then delete it to start "
-                f"over (rate-limit history for {host} is then lost; wait a day before a big "
-                f"CourtListener batch)."
+                f"over (rate-limit history for {host} is then lost)."
             ) from exc
 
     def verify_all(self) -> None:
@@ -520,7 +519,7 @@ class HttpClient:
             if status == 429 and policy.windows():
                 raise QuotaExceeded(
                     f"{host} answered HTTP 429 (Too Many Requests): its server-side quota is used up. "
-                    f"Stopping cleanly; re-run later (check /api-usage/ for CourtListener)."
+                    f"Stopping cleanly; re-run later."
                 )
             if status is not None and status not in RETRYABLE_STATUS:
                 break
@@ -574,17 +573,3 @@ def _parse_retry_after(value: str, now: float) -> float:
         dt = email.utils.parsedate_to_datetime(value)
         return max(0.0, dt.timestamp() - now) if dt else 0.0
 
-
-# ---------------------------------------------------------------------- CourtListener
-COURTLISTENER_BASE = "https://www.courtlistener.com/api/rest/v4/"
-
-
-def courtlistener_usage(client: HttpClient, token: str) -> dict[str, Any]:
-    """Return CourtListener's ``/api-usage/`` JSON (never cached; token not stored).
-
-    Call this before any batch and stop if the remaining quota is near zero.
-    """
-    resp = client.get(COURTLISTENER_BASE + "api-usage/", headers={"Authorization": f"Token {token}"}, cache=False)
-    if not resp.ok:
-        raise HttpError(f"CourtListener api-usage returned HTTP {resp.status_code}")
-    return resp.json()
